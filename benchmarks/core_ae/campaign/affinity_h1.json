@@ -1,0 +1,71 @@
+{
+ "time": 1796805576.7634537,
+ "solver_processes": [
+  {
+   "pid": 3831888,
+   "exe": "h1_engine",
+   "logical_cpu": 1,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3831956,
+   "exe": "h1_engine",
+   "logical_cpu": 10,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3831957,
+   "exe": "h1_engine",
+   "logical_cpu": 4,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3831958,
+   "exe": "h1_engine",
+   "logical_cpu": 3,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3831959,
+   "exe": "h1_engine",
+   "logical_cpu": 0,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3832058,
+   "exe": "cbc",
+   "logical_cpu": 2,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": "0"
+  }
+ ]
+}

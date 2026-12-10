@@ -1,0 +1,1 @@
+{"id":"RF-deep-02","suite":"full","model":"r1","g":5,"core":40,"started_utc":"2026-12-09T08:24:11.452854+00:00","status":"infeasible","route":"rf::Engine","cut":[0,5],"sec":0.006044948007911444}

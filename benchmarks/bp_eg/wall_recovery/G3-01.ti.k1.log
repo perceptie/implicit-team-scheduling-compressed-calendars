@@ -1,0 +1,67 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpz0wg04yl/dc42c71fefea48a78e62c19687b092d5-pulp.mps -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260302 -maxSolutions 1 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpz0wg04yl/dc42c71fefea48a78e62c19687b092d5-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 55883 COLUMNS
+At line 311890 RHS
+At line 367769 BOUNDS
+At line 378840 ENDATA
+Problem MODEL has 55878 rows, 11070 columns and 226892 elements
+Coin0008I MODEL read with 0 errors
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260302
+maxSolutions was changed from 2147483647 to 1
+Continuous objective value is -46 - 1.72 seconds
+Cgl0003I 102 fixed, 0 tightened bounds, 2704 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15732 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5151 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6354 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6522 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7438 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7891 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8570 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 9741 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 10548 strengthened rows, 0 substitutions
+Cgl0004I processed model has 47163 rows, 10968 columns (10968 integer (10968 of which binary)) and 296770 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0038I Initial state - 1100 integers unsatisfied sum - 536
+Cbc0038I Pass   1: (24.64 seconds) suminf.  105.66667 (287) obj. 296.833 iterations 2791
+Cbc0038I Pass   2: (24.79 seconds) suminf.   69.00000 (138) obj. 295.5 iterations 466
+Cbc0038I Pass   3: (24.87 seconds) suminf.   69.00000 (138) obj. 295.5 iterations 46
+Cbc0038I Pass   4: (24.97 seconds) suminf.   61.00000 (122) obj. 290.5 iterations 36
+Cbc0038I Pass   5: (25.04 seconds) suminf.   61.00000 (122) obj. 290.5 iterations 35
+Cbc0038I Pass   6: (25.14 seconds) suminf.    0.00000 (0) obj. 303 iterations 70
+Cbc0038I Solution found of 303
+Cbc0038I After 25.20 seconds - Feasibility pump exiting with objective of 303 (stopping after 1 solutions) - took 1.37 seconds
+Cbc0012I Integer solution of 303 found by feasibility pump after 0 iterations and 0 nodes (25.25 seconds)
+Cbc0019I Exiting on maximum solutions
+Cbc0005I Partial search - best objective 303 (best possible -46), took 0 iterations and 0 nodes (25.38 seconds)
+Cbc0035I Maximum depth 0, 0 variables fixed on reduced cost
+Cuts at root node changed objective from -46 to -46
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Stopped on solution limit
+
+Objective value:                303.00000000
+Lower bound:                    -46.000
+Gap:                            7.59
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             24.70
+Time (Wallclock seconds):       26.51
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       25.23   (Wallclock seconds):       27.09
+

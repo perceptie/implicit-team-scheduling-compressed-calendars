@@ -1,0 +1,35 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpdq3f3tik/2b3c2ae508924bedb6de5eea5c97383d-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmpdq3f3tik/2b3c2ae508924bedb6de5eea5c97383d-pulp.mst -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260306 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpdq3f3tik/2b3c2ae508924bedb6de5eea5c97383d-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 83723 COLUMNS
+At line 466718 RHS
+At line 550437 BOUNDS
+At line 566988 ENDATA
+Problem MODEL has 83718 rows, 16550 columns and 340052 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmpdq3f3tik/2b3c2ae508924bedb6de5eea5c97383d-pulp.mst.
+MIPStart values read for 16550 variables.
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260306
+Continuous objective value is -87 - 4.13 seconds
+Cgl0003I 142 fixed, 0 tightened bounds, 2698 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 19572 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4655 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5890 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6296 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7257 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7743 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8686 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8581 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 9399 strengthened rows, 0 substitutions
+Cgl0004I processed model has 70831 rows, 16408 columns (16408 integer (16408 of which binary)) and 405742 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost 237
+Cbc0012I Integer solution of 237 found by Reduced search after 0 iterations and 0 nodes (17.39 seconds)
+Cbc0038I Full problem 70831 rows 16408 columns, reduced to 4961 rows 1703 columns

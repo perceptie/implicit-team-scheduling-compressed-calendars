@@ -1,0 +1,1 @@
+{"ti":{"status":"NO_INCUMBENT","schedule_verified":false,"mipstart":false},"start":{"status":"FEASIBLE","schedule_verified":true,"mipstart":true},"et":{"status":"MENU_OVERFLOW","schedule_verified":false,"mipstart":false},"mode":{"status":"MENU_OVERFLOW","threshold":5000,"verified":true}}

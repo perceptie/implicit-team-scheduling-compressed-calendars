@@ -1,0 +1,648 @@
+{
+  "instance_counts": {
+    "A1": 40,
+    "A2": 40,
+    "A3": 40,
+    "B1": 80,
+    "B2_cost": 180,
+    "B2_forest": 40,
+    "B3_forced": 50,
+    "B3_copies": 50,
+    "B3_rank": 50,
+    "C1": 60,
+    "C2_e2e": 45,
+    "C2_micro": 120,
+    "D": 50,
+    "E": 50
+  },
+  "statuses": {
+    "OPTIMAL": 2577,
+    "FIXED_TEAMS_INFEASIBLE": 73,
+    "FEASIBLE": 788,
+    "NO_INCUMBENT": 70,
+    "TIME_LIMIT": 67,
+    "HORIZON_LIMIT": 30,
+    "MENU_OVERFLOW": 10
+  },
+  "strict_nonadditive_A3_witnesses": {
+    "A3-0080": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0081": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0082": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0083": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0084": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0085": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0086": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0087": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0088": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0089": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0090": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "4",
+        "5"
+      ]
+    },
+    "A3-0091": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0092": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0093": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "4",
+        "5"
+      ]
+    },
+    "A3-0094": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0095": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "4",
+        "5"
+      ]
+    },
+    "A3-0096": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0097": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0098": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0099": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0100": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "0",
+        "1"
+      ]
+    },
+    "A3-0101": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0102": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0103": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0104": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0105": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0106": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "4",
+        "5"
+      ]
+    },
+    "A3-0107": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0108": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0109": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0110": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "4",
+        "5"
+      ]
+    },
+    "A3-0111": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "4",
+        "5"
+      ]
+    },
+    "A3-0112": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0113": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0114": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0115": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    },
+    "A3-0116": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "1",
+        "2"
+      ]
+    },
+    "A3-0117": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0118": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "2",
+        "3"
+      ]
+    },
+    "A3-0119": {
+      "users": [
+        0,
+        1
+      ],
+      "copies": [
+        0,
+        1
+      ],
+      "shift": "0",
+      "price_differences": [
+        "3",
+        "4"
+      ]
+    }
+  },
+  "B1_matched_input_without_runs": {
+    "0": "90a7eb1ed99a2cd63e554fee079f869e6c28c10e93a9f8150822a9f80d2d48cd",
+    "1": "710f44021866f68f371db012361817d675f5ccc23b2a61faedf516a5f3475cb9",
+    "2": "9e80eb0d1db9165c07b02504e6e461ba1dfb572d155af705bb4670b3943c05f7",
+    "3": "60edde401dfb008c1eb70ff9648b4e5797752df45567056ea167f13e8962c3be",
+    "4": "9749b492f4edb709dd0477e6bad00e0d764f34abe6bf68902ad75dc1d66e070a",
+    "5": "67a7fbae13e648023dab7be3bddf2c35188c08f6401731c49a9c6002e7999106",
+    "6": "fd178edd7b14638fd4d31d22347b3ae157d9d1c270e3546d4ab44da62d0f685c",
+    "7": "8bc4abe0cd48bf9e83671328855f0c31b38e37cd439b3cc3a641d77f395318ed",
+    "8": "9e72a906289c149df0e0582cef3972153a2b3e7ee79d62bd471b89c4e87eaf1f",
+    "9": "4fbd2d394c7214d535557cf2ee05c053b596f303f01266553d27ae3ae2308863"
+  },
+  "anytime_series": {
+    "RF-LNS": 50,
+    "MS-LS": 50
+  },
+  "suite_design_checks_passed": true,
+  "csv_and_json_matched": true,
+  "raw_and_input_hashes_verified": 1790
+}

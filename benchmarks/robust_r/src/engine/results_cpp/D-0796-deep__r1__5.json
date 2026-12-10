@@ -1,0 +1,1 @@
+{"id":"D-0796-deep","suite":"reg","model":"r1","g":5,"core":33,"started_utc":"2026-12-09T08:23:51.431434+00:00","status":"optimal","objective":93,"nominal":93,"plan":[[2,[0,3]],[0,[0]],[1,[0]],[3,[0]]],"copies":[[5,23],[0],[0],[5]],"route":"rf::Engine","cut":[],"sec":0.009617444011382759}

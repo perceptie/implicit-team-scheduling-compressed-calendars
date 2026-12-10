@@ -1,0 +1,27 @@
+{
+  "returned_plans": 1372,
+  "witnesses": 1692,
+  "additional_policy_revaluations": 320,
+  "replay_errors": 0,
+  "missing_witnesses": 0,
+  "breakdown": {
+    "full|cbc|returned_plan": 208,
+    "full|cpp|returned_plan": 226,
+    "horizon|cbc|returned_plan": 39,
+    "horizon|cpp|returned_plan": 100,
+    "m1|cpp|returned_plan": 317,
+    "m2|cpp|heuristic_at_actual_budget": 320,
+    "m2|cpp|returned_plan": 240,
+    "reg|cpp|returned_plan": 63,
+    "scale|cbc|returned_plan": 89,
+    "scale|cpp|returned_plan": 90
+  },
+  "witness_schema": [
+    "task",
+    "physical_slot",
+    "profile",
+    "nominal_local_copy",
+    "surviving_local_copy"
+  ],
+  "costs": "Integer cost units. failed uses [profile,local_copy]. evaluated_g is the budget for the witness; g is the generating optimization budget."
+}

@@ -1,0 +1,64 @@
+{
+  "utc": "2026-12-09T08:31:39.141709+00:00",
+  "host": "linux-workstation",
+  "uid": 1005,
+  "root": "<repo_root>/benchmarks/robust_r",
+  "scope": "Current UID, cwd, executable or command referencing this run, excludes inspector and ancestors.",
+  "lingering": 0,
+  "matches": [],
+  "tmp_removed": true,
+  "scratch_files_removed": [
+    {
+      "name": "tmpihgms7d0/9b9ce55305b244a48a81d3d7e201e73f-pulp.mps",
+      "bytes": 2644385
+    },
+    {
+      "name": "tmpihgms7d0/cbc.log",
+      "bytes": 8192
+    },
+    {
+      "name": "tmpuj06iphz/cbc.log",
+      "bytes": 8192
+    },
+    {
+      "name": "tmpuj06iphz/ed249ad20bfb453db07fe75895c48fb4-pulp.mps",
+      "bytes": 9969599
+    }
+  ],
+  "residual_mps": 0,
+  "source_files_verified": 240,
+  "verification": {
+    "raw_solver_records": 1861,
+    "verified_cores": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "physical_plans": 1372,
+    "heuristic_reevaluations": 320,
+    "first_solve_utc": "2026-12-09T08:23:51.333399+00:00",
+    "paired_statuses": {
+      "full|infeasible": 92,
+      "full|optimal": 208,
+      "horizon|horizon_guard": 60,
+      "horizon|limit": 1,
+      "horizon|optimal": 39,
+      "scale|infeasible": 18,
+      "scale|limit": 1,
+      "scale|optimal": 89
+    }
+  }
+}

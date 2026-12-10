@@ -1,0 +1,332 @@
+[
+ {
+  "id": "D-0796-tiny",
+  "model": "r1",
+  "g": 0,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r1",
+  "g": 1,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r1",
+  "g": 2,
+  "examined_plans": 512,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r1",
+  "g": 3,
+  "examined_plans": 512,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r1",
+  "g": 5,
+  "examined_plans": 512,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r2",
+  "g": 0,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r2",
+  "g": 1,
+  "examined_plans": 512,
+  "brute": [
+   103,
+   93
+  ],
+  "dp": [
+   103,
+   93
+  ],
+  "cbc": 103,
+  "cbc_status": "optimal",
+  "cpp": [
+   103,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r2",
+  "g": 2,
+  "examined_plans": 512,
+  "brute": [
+   109,
+   93
+  ],
+  "dp": [
+   109,
+   93
+  ],
+  "cbc": 109,
+  "cbc_status": "optimal",
+  "cpp": [
+   109,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r2",
+  "g": 3,
+  "examined_plans": 512,
+  "brute": [
+   109,
+   93
+  ],
+  "dp": [
+   109,
+   93
+  ],
+  "cbc": 109,
+  "cbc_status": "optimal",
+  "cpp": [
+   109,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "r2",
+  "g": 5,
+  "examined_plans": 512,
+  "brute": [
+   109,
+   93
+  ],
+  "dp": [
+   109,
+   93
+  ],
+  "cbc": 109,
+  "cbc_status": "optimal",
+  "cpp": [
+   109,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "multi",
+  "g": 0,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "multi",
+  "g": 1,
+  "examined_plans": 512,
+  "brute": [
+   103,
+   93
+  ],
+  "dp": [
+   103,
+   93
+  ],
+  "cbc": 103,
+  "cbc_status": "optimal",
+  "cpp": [
+   103,
+   93
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "multi",
+  "g": 2,
+  "examined_plans": 512,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "multi",
+  "g": 3,
+  "examined_plans": 512,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "D-0796-tiny",
+  "model": "multi",
+  "g": 5,
+  "examined_plans": 512,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ }
+]

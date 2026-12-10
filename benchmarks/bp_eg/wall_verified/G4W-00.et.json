@@ -1,0 +1,1 @@
+{"status":"MENU_OVERFLOW","menu_cap":5000,"method":"et","instance":"G4W-00","cpu":[22],"budget_s":60,"wall_s":0.07595177902840078,"input_plant_sha256":"639189a89d152ddd305e524490164ea0fb76ab1180da8386fef35f90c4fa1bd9","cbc_result":null,"logged_incumbents":[],"clock_cutoff":false,"incumbent_provenance":null,"recovery_path":null,"precutoff_best_log_cost":null}

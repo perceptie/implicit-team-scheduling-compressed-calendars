@@ -1,0 +1,20 @@
+# Compiled binaries and build artifacts
+*.o
+*.so
+*.dylib
+*.exe
+benchmarks/core_ae/build/
+benchmarks/core_ae/h1/diagnostics/h1_engine
+benchmarks/bp_eg/rf_bp
+benchmarks/bp_eg/node_regression
+benchmarks/bp_eg/rmp_bench
+benchmarks/bp_eg/frozen/h1/h1_engine
+benchmarks/bp_eg/frozen/r2/libvl1.so
+benchmarks/robust_r/src/engine/robust_rf
+benchmarks/robust_r/src/engine/robust_rf_wide
+
+# Scratch and Python caches
+__pycache__/
+*.py[cod]
+tmp/
+.DS_Store

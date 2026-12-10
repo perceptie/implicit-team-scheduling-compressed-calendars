@@ -1,0 +1,342 @@
+{
+ "pareto": [
+  {
+   "id": "A1-0000-tiny",
+   "g": 0,
+   "examined": 40,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "A1-0000-tiny",
+   "g": 1,
+   "examined": 40,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0000-tiny",
+   "g": 2,
+   "examined": 40,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0000-tiny",
+   "g": 3,
+   "examined": 40,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0000-tiny",
+   "g": 5,
+   "examined": 40,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0001-tiny",
+   "g": 0,
+   "examined": 768,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "A1-0001-tiny",
+   "g": 1,
+   "examined": 768,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "A1-0001-tiny",
+   "g": 2,
+   "examined": 768,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0001-tiny",
+   "g": 3,
+   "examined": 768,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0001-tiny",
+   "g": 5,
+   "examined": 768,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0002-tiny",
+   "g": 0,
+   "examined": 3456,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "A1-0002-tiny",
+   "g": 1,
+   "examined": 3456,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "A1-0002-tiny",
+   "g": 2,
+   "examined": 3456,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0002-tiny",
+   "g": 3,
+   "examined": 3456,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A1-0002-tiny",
+   "g": 5,
+   "examined": 3456,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A2-0040-tiny",
+   "g": 0,
+   "examined": 144,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "A2-0040-tiny",
+   "g": 1,
+   "examined": 144,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "A2-0040-tiny",
+   "g": 2,
+   "examined": 144,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A2-0040-tiny",
+   "g": 3,
+   "examined": 144,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "A2-0040-tiny",
+   "g": 5,
+   "examined": 144,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "D-0795-tiny",
+   "g": 0,
+   "examined": 1024,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "D-0795-tiny",
+   "g": 1,
+   "examined": 1024,
+   "reference_size": 2,
+   "reported_size": 2,
+   "match": true
+  },
+  {
+   "id": "D-0795-tiny",
+   "g": 2,
+   "examined": 1024,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "D-0795-tiny",
+   "g": 3,
+   "examined": 1024,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "D-0795-tiny",
+   "g": 5,
+   "examined": 1024,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "D-0796-deep",
+   "g": 0,
+   "examined": 512,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "D-0796-deep",
+   "g": 1,
+   "examined": 512,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "D-0796-deep",
+   "g": 2,
+   "examined": 512,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "D-0796-deep",
+   "g": 3,
+   "examined": 512,
+   "reference_size": 3,
+   "reported_size": 3,
+   "match": true
+  },
+  {
+   "id": "D-0796-deep",
+   "g": 5,
+   "examined": 512,
+   "reference_size": 3,
+   "reported_size": 3,
+   "match": true
+  },
+  {
+   "id": "D-0796-tiny",
+   "g": 0,
+   "examined": 512,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "D-0796-tiny",
+   "g": 1,
+   "examined": 512,
+   "reference_size": 1,
+   "reported_size": 1,
+   "match": true
+  },
+  {
+   "id": "D-0796-tiny",
+   "g": 2,
+   "examined": 512,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "D-0796-tiny",
+   "g": 3,
+   "examined": 512,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  },
+  {
+   "id": "D-0796-tiny",
+   "g": 5,
+   "examined": 512,
+   "reference_size": 0,
+   "reported_size": 0,
+   "match": true
+  }
+ ],
+ "rational": [
+  {
+   "id": "short",
+   "mode": "r2",
+   "route": "general",
+   "expected": [
+    "5/2",
+    "-5/6"
+   ],
+   "observed": [
+    "5/2",
+    "-5/6"
+   ],
+   "match": true
+  },
+  {
+   "id": "short",
+   "mode": "r2-mip",
+   "route": "general",
+   "expected": [
+    "5/2",
+    "-5/6"
+   ],
+   "observed": [
+    "5/2",
+    "-5/6"
+   ],
+   "match": true
+  },
+  {
+   "id": "long",
+   "mode": "r2",
+   "route": "general",
+   "expected": [
+    "5/2",
+    "-5/6"
+   ],
+   "observed": [
+    "5/2",
+    "-5/6"
+   ],
+   "match": true
+  },
+  {
+   "id": "long",
+   "mode": "r2-mip",
+   "route": "general",
+   "expected": [
+    "5/2",
+    "-5/6"
+   ],
+   "observed": [
+    "5/2",
+    "-5/6"
+   ],
+   "match": true
+  }
+ ]
+}

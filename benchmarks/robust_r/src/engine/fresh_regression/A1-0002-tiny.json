@@ -1,0 +1,332 @@
+[
+ {
+  "id": "A1-0002-tiny",
+  "model": "r1",
+  "g": 0,
+  "examined_plans": 3456,
+  "brute": [
+   80,
+   80
+  ],
+  "dp": [
+   80,
+   80
+  ],
+  "cbc": 80,
+  "cbc_status": "optimal",
+  "cpp": [
+   80,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r1",
+  "g": 1,
+  "examined_plans": 3456,
+  "brute": [
+   80,
+   80
+  ],
+  "dp": [
+   80,
+   80
+  ],
+  "cbc": 80,
+  "cbc_status": "optimal",
+  "cpp": [
+   80,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r1",
+  "g": 2,
+  "examined_plans": 3456,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r1",
+  "g": 3,
+  "examined_plans": 3456,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r1",
+  "g": 5,
+  "examined_plans": 3456,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r2",
+  "g": 0,
+  "examined_plans": 3456,
+  "brute": [
+   80,
+   80
+  ],
+  "dp": [
+   80,
+   80
+  ],
+  "cbc": 80,
+  "cbc_status": "optimal",
+  "cpp": [
+   80,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r2",
+  "g": 1,
+  "examined_plans": 3456,
+  "brute": [
+   90,
+   80
+  ],
+  "dp": [
+   90,
+   80
+  ],
+  "cbc": 90,
+  "cbc_status": "optimal",
+  "cpp": [
+   90,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r2",
+  "g": 2,
+  "examined_plans": 3456,
+  "brute": [
+   97,
+   80
+  ],
+  "dp": [
+   97,
+   80
+  ],
+  "cbc": 97,
+  "cbc_status": "optimal",
+  "cpp": [
+   97,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r2",
+  "g": 3,
+  "examined_plans": 3456,
+  "brute": [
+   97,
+   80
+  ],
+  "dp": [
+   97,
+   80
+  ],
+  "cbc": 97,
+  "cbc_status": "optimal",
+  "cpp": [
+   97,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "r2",
+  "g": 5,
+  "examined_plans": 3456,
+  "brute": [
+   97,
+   80
+  ],
+  "dp": [
+   97,
+   80
+  ],
+  "cbc": 97,
+  "cbc_status": "optimal",
+  "cpp": [
+   97,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "multi",
+  "g": 0,
+  "examined_plans": 3456,
+  "brute": [
+   80,
+   80
+  ],
+  "dp": [
+   80,
+   80
+  ],
+  "cbc": 80,
+  "cbc_status": "optimal",
+  "cpp": [
+   80,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "multi",
+  "g": 1,
+  "examined_plans": 3456,
+  "brute": [
+   90,
+   80
+  ],
+  "dp": [
+   90,
+   80
+  ],
+  "cbc": 90,
+  "cbc_status": "optimal",
+  "cpp": [
+   90,
+   80
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "multi",
+  "g": 2,
+  "examined_plans": 3456,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "multi",
+  "g": 3,
+  "examined_plans": 3456,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ },
+ {
+  "id": "A1-0002-tiny",
+  "model": "multi",
+  "g": 5,
+  "examined_plans": 3456,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 46
+ }
+]

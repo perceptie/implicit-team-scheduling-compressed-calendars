@@ -1,0 +1,1 @@
+{"id":"A1-0000-tiny","suite":"reg","model":"r2","g":0,"core":37,"started_utc":"2026-12-09T08:23:51.341599+00:00","status":"optimal","objective":99,"nominal":99,"plan":[[0,[1,3]],[0,[4]],[0,[0]],[0,[0]]],"copies":[[2,6],[8],[0],[1]],"route":"rf::Engine","cut":[],"sec":0.006411741953343153}

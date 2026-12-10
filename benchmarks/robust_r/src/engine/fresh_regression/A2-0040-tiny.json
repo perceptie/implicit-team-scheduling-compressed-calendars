@@ -1,0 +1,332 @@
+[
+ {
+  "id": "A2-0040-tiny",
+  "model": "r1",
+  "g": 0,
+  "examined_plans": 144,
+  "brute": [
+   94,
+   94
+  ],
+  "dp": [
+   94,
+   94
+  ],
+  "cbc": 94,
+  "cbc_status": "optimal",
+  "cpp": [
+   94,
+   94
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r1",
+  "g": 1,
+  "examined_plans": 144,
+  "brute": [
+   94,
+   94
+  ],
+  "dp": [
+   94,
+   94
+  ],
+  "cbc": 94,
+  "cbc_status": "optimal",
+  "cpp": [
+   94,
+   94
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r1",
+  "g": 2,
+  "examined_plans": 144,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r1",
+  "g": 3,
+  "examined_plans": 144,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r1",
+  "g": 5,
+  "examined_plans": 144,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r2",
+  "g": 0,
+  "examined_plans": 144,
+  "brute": [
+   94,
+   94
+  ],
+  "dp": [
+   94,
+   94
+  ],
+  "cbc": 94,
+  "cbc_status": "optimal",
+  "cpp": [
+   94,
+   94
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r2",
+  "g": 1,
+  "examined_plans": 144,
+  "brute": [
+   104,
+   94
+  ],
+  "dp": [
+   104,
+   94
+  ],
+  "cbc": 104,
+  "cbc_status": "optimal",
+  "cpp": [
+   104,
+   94
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r2",
+  "g": 2,
+  "examined_plans": 144,
+  "brute": [
+   112,
+   96
+  ],
+  "dp": [
+   112,
+   96
+  ],
+  "cbc": 112,
+  "cbc_status": "optimal",
+  "cpp": [
+   112,
+   96
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r2",
+  "g": 3,
+  "examined_plans": 144,
+  "brute": [
+   116,
+   96
+  ],
+  "dp": [
+   116,
+   96
+  ],
+  "cbc": 116,
+  "cbc_status": "optimal",
+  "cpp": [
+   116,
+   96
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "r2",
+  "g": 5,
+  "examined_plans": 144,
+  "brute": [
+   119,
+   96
+  ],
+  "dp": [
+   119,
+   96
+  ],
+  "cbc": 119,
+  "cbc_status": "optimal",
+  "cpp": [
+   119,
+   96
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "multi",
+  "g": 0,
+  "examined_plans": 144,
+  "brute": [
+   94,
+   94
+  ],
+  "dp": [
+   94,
+   94
+  ],
+  "cbc": 94,
+  "cbc_status": "optimal",
+  "cpp": [
+   94,
+   94
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "multi",
+  "g": 1,
+  "examined_plans": 144,
+  "brute": [
+   104,
+   94
+  ],
+  "dp": [
+   104,
+   94
+  ],
+  "cbc": 104,
+  "cbc_status": "optimal",
+  "cpp": [
+   104,
+   94
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "multi",
+  "g": 2,
+  "examined_plans": 144,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "multi",
+  "g": 3,
+  "examined_plans": 144,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 47
+ },
+ {
+  "id": "A2-0040-tiny",
+  "model": "multi",
+  "g": 5,
+  "examined_plans": 144,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 47
+ }
+]

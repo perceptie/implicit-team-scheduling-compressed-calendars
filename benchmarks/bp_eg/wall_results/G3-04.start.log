@@ -1,0 +1,35 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpi7wqwp1r/98b28e7498b8426896824096c9e56336-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmpi7wqwp1r/98b28e7498b8426896824096c9e56336-pulp.mst -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260305 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpi7wqwp1r/98b28e7498b8426896824096c9e56336-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 55775 COLUMNS
+At line 311288 RHS
+At line 367059 BOUNDS
+At line 378070 ENDATA
+Problem MODEL has 55770 rows, 11010 columns and 226580 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmpi7wqwp1r/98b28e7498b8426896824096c9e56336-pulp.mst.
+MIPStart values read for 11010 variables.
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260305
+Continuous objective value is -2 - 5.61 seconds
+Cgl0003I 90 fixed, 0 tightened bounds, 2686 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15883 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5352 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6258 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6647 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7014 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7405 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8347 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 9322 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 10097 strengthened rows, 0 substitutions
+Cgl0004I processed model has 47047 rows, 10920 columns (10920 integer (10920 of which binary)) and 294693 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost 152
+Cbc0012I Integer solution of 152 found by Reduced search after 0 iterations and 0 nodes (27.69 seconds)
+Cbc0038I Full problem 47047 rows 10920 columns, reduced to 3182 rows 1092 columns

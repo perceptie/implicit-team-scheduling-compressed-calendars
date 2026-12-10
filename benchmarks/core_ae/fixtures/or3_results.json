@@ -1,0 +1,5423 @@
+{
+  "counts": {
+    "cyclic_inputs": 25,
+    "deadline_comparisons": 102,
+    "distinct_candidate_solves": 143,
+    "fixed_inputs": 10,
+    "infeasible_deadline_results": 59,
+    "lexicographic_comparisons": 28,
+    "optimal_deadline_plans_checked": 43,
+    "optimal_lexicographic_plans_checked": 24,
+    "positive_D_inputs": 24,
+    "returned_plan_checks": 67,
+    "seeded_inputs": 18
+  },
+  "files_sha256": {
+    "additive_flow.py": "ba18fff37b51b57706dcccb96af4e5c5ef1bd13c00a1fd30d699e52fd5e81b30",
+    "flow_input.py": "fe4ef2f29d046cb30a1bebdca0fc442fcab2f3073064fa18346efa84e7004533",
+    "flow_oracle.py": "55d99f2e8ed87e154a540ddcb7401b11a354903049136cbf0c1be002330faba9",
+    "inputs.json": "60c60d28a76de186fe13a306721a620244ca36fe8db19f91693e379f2d1d187b",
+    "make_inputs.py": "68ee36d6bb32e39f0d746f830f3c0bef772faadfce00beac412759e7bb3ba3db",
+    "reference/available_run_reference.py": "119ed18f2e961cae647e6ad20b0c867615f7bc580419257531b381349a675546",
+    "reference/independent_check.py": "c0b5240f599755c4f58fedd7e5b0e6a8898a1b17fb39fc7c278fc338ae937987",
+    "reference/raw_reference.py": "e478d86901f01bcf3a3167d522dec59bcc0a9c3118fb669a82bbe33b873c1571",
+    "verify_prototype.py": "face1b2a96e2a96cec362de445bfc61a5114d9382d944200fbe0084bed838b15"
+  },
+  "machine": "arm64",
+  "python_version": "3.9.6",
+  "records": [
+    {
+      "D": 3,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -47
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                3,
+                4
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                3
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1,
+                4
+              ],
+              "slot": 1,
+              "task": 3,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1,
+                5
+              ],
+              "slot": 0,
+              "task": 4,
+              "type": "A"
+            },
+            {
+              "robots": [
+                2,
+                6
+              ],
+              "slot": 1,
+              "task": 5,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -47
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 864,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_candidate_statistics": {
+        "central_width": 3,
+        "cut_size": 1,
+        "flow_augmentations": 528,
+        "flow_networks": 105,
+        "outer_choices": 7
+      },
+      "full_horizon_mechanism": {
+        "central_selected_ids": [
+          3,
+          4
+        ],
+        "supplier_counts_for_a_b_c": [
+          1,
+          1,
+          2
+        ]
+      },
+      "id": "private_a_b_and_repeated_c",
+      "lex_requested_prefixes": [
+        2,
+        1,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": -47
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              3,
+              4
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              3
+            ],
+            "slot": 1,
+            "task": 2,
+            "type": "A"
+          },
+          {
+            "robots": [
+              1,
+              4
+            ],
+            "slot": 1,
+            "task": 3,
+            "type": "A"
+          },
+          {
+            "robots": [
+              1,
+              5
+            ],
+            "slot": 0,
+            "task": 4,
+            "type": "A"
+          },
+          {
+            "robots": [
+              2,
+              6
+            ],
+            "slot": 1,
+            "task": 5,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": -47
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 3,
+      "winning_trace": {
+        "buckets": [
+          {
+            "first_slot": 0,
+            "label": "A",
+            "size": 1,
+            "special": true
+          },
+          {
+            "first_slot": 1,
+            "label": "A",
+            "size": 1,
+            "special": false
+          }
+        ],
+        "central_blocks": {
+          "0": 0
+        },
+        "private": 6,
+        "profiles": [
+          {
+            "central_calls": [],
+            "children": [
+              {
+                "bucket": 1,
+                "group": 3,
+                "mask": 3,
+                "task": 2
+              },
+              {
+                "bucket": 1,
+                "group": 4,
+                "mask": 5,
+                "task": 3
+              },
+              {
+                "bucket": 0,
+                "group": 0,
+                "mask": 0,
+                "task": 4
+              },
+              {
+                "bucket": 1,
+                "group": 0,
+                "mask": 0,
+                "task": 5
+              }
+            ],
+            "fixed_mask": 0,
+            "group_buckets": [
+              1,
+              1
+            ],
+            "groups": [
+              3,
+              4
+            ],
+            "parent_bucket": 0,
+            "parent_seat": {
+              "first_in_bucket": 0,
+              "robot": 0,
+              "slot": 0
+            },
+            "parent_task": 1,
+            "private": 6,
+            "profile_skill": 8,
+            "target": 7
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 3,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 1,
+            "parent_seat": {
+              "first_in_bucket": 1,
+              "robot": 3,
+              "slot": 1
+            },
+            "parent_task": 2,
+            "private": 6,
+            "profile_skill": 21,
+            "target": 3
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 5,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 1,
+            "parent_seat": {
+              "first_in_bucket": 1,
+              "robot": 4,
+              "slot": 1
+            },
+            "parent_task": 3,
+            "private": 6,
+            "profile_skill": 38,
+            "target": 5
+          },
+          {
+            "central_calls": [],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 0,
+            "parent_seat": {
+              "first_in_bucket": 0,
+              "robot": 5,
+              "slot": 0
+            },
+            "parent_task": 4,
+            "private": 6,
+            "profile_skill": 65,
+            "target": 0
+          },
+          {
+            "central_calls": [],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 1,
+            "parent_seat": {
+              "first_in_bucket": 1,
+              "robot": 6,
+              "slot": 1
+            },
+            "parent_task": 5,
+            "private": 6,
+            "profile_skill": 130,
+            "target": 0
+          }
+        ]
+      }
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 4,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -3
+          },
+          "deadline": 6,
+          "makespan": 6,
+          "plan": [
+            {
+              "robots": [
+                0,
+                2,
+                3
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2,
+                4
+              ],
+              "slot": 3,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2
+              ],
+              "slot": 5,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 1,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -3
+            },
+            "errors": [],
+            "makespan": 6,
+            "valid": true
+          },
+          "reference_complete_schedules": 576,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -13
+          },
+          "deadline": 8,
+          "makespan": 8,
+          "plan": [
+            {
+              "robots": [
+                0,
+                2,
+                3
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2,
+                4
+              ],
+              "slot": 3,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2
+              ],
+              "slot": 5,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 7,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -13
+            },
+            "errors": [],
+            "makespan": 8,
+            "valid": true
+          },
+          "reference_complete_schedules": 3840,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 7,
+      "full_graph_is_forest": false,
+      "full_horizon_candidate_statistics": {
+        "central_width": 2,
+        "cut_size": 2,
+        "flow_augmentations": 8,
+        "flow_networks": 8,
+        "outer_choices": 2
+      },
+      "full_horizon_mechanism": {
+        "central_slots": [
+          1,
+          3
+        ],
+        "cheap_copy_used_by_all_calls": 0,
+        "forest_slots": [
+          5,
+          7
+        ]
+      },
+      "id": "separate_specials_short",
+      "lex_requested_prefixes": [
+        8,
+        4,
+        6,
+        5,
+        6
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": -3
+        },
+        "makespan": 6,
+        "plan": [
+          {
+            "robots": [
+              0,
+              2,
+              3
+            ],
+            "slot": 1,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              2,
+              4
+            ],
+            "slot": 3,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              2
+            ],
+            "slot": 5,
+            "task": 2,
+            "type": "A"
+          },
+          {
+            "robots": [
+              1
+            ],
+            "slot": 1,
+            "task": 3,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": -3
+          },
+          "errors": [],
+          "makespan": 6,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 2,
+      "w": 1,
+      "winning_trace": {
+        "buckets": [
+          {
+            "first_slot": 1,
+            "label": "A",
+            "size": 1,
+            "special": true
+          },
+          {
+            "first_slot": 3,
+            "label": "A",
+            "size": 1,
+            "special": true
+          },
+          {
+            "first_slot": 0,
+            "label": "X",
+            "size": 4,
+            "special": false
+          },
+          {
+            "first_slot": 5,
+            "label": "A",
+            "size": 2,
+            "special": false
+          }
+        ],
+        "central_blocks": {
+          "0": 0,
+          "1": 1
+        },
+        "private": 3,
+        "profiles": [
+          {
+            "central_calls": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "bucket": 3,
+                "group": 0,
+                "mask": 0,
+                "task": 3
+              }
+            ],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 3,
+            "parent_seat": {
+              "first_in_bucket": 5,
+              "robot": 0,
+              "slot": 5
+            },
+            "parent_task": 2,
+            "private": 3,
+            "profile_skill": 1,
+            "target": 0
+          },
+          {
+            "central_calls": [
+              0,
+              1
+            ],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 3,
+            "parent_seat": {
+              "first_in_bucket": 5,
+              "robot": 2,
+              "slot": 5
+            },
+            "parent_task": 2,
+            "private": 3,
+            "profile_skill": 2,
+            "target": 0
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 1,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 3,
+            "profile_skill": 12,
+            "target": 1
+          },
+          {
+            "central_calls": [
+              1
+            ],
+            "children": [],
+            "fixed_mask": 2,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 3,
+            "profile_skill": 20,
+            "target": 2
+          }
+        ]
+      }
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1099511627776,
+          "reference_complete_schedules": 0,
+          "reference_mode": "all_actual_slots_available_to_at_least_one_task",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1099511627777,
+          "reference_complete_schedules": 0,
+          "reference_mode": "all_actual_slots_available_to_at_least_one_task",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2199023255554,
+          "reference_complete_schedules": 0,
+          "reference_mode": "all_actual_slots_available_to_at_least_one_task",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -3
+          },
+          "deadline": 3298534883331,
+          "makespan": 3298534883331,
+          "plan": [
+            {
+              "robots": [
+                0,
+                2,
+                3
+              ],
+              "slot": 1099511627776,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2,
+                4
+              ],
+              "slot": 2199023255553,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2
+              ],
+              "slot": 3298534883330,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 1099511627776,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -3
+            },
+            "errors": [],
+            "makespan": 3298534883331,
+            "valid": true
+          },
+          "reference_complete_schedules": 576,
+          "reference_mode": "all_actual_slots_available_to_at_least_one_task",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -13
+          },
+          "deadline": 4398046511108,
+          "makespan": 4398046511108,
+          "plan": [
+            {
+              "robots": [
+                0,
+                2,
+                3
+              ],
+              "slot": 1099511627776,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2,
+                4
+              ],
+              "slot": 2199023255553,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2
+              ],
+              "slot": 3298534883330,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 4398046511107,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -13
+            },
+            "errors": [],
+            "makespan": 4398046511108,
+            "valid": true
+          },
+          "reference_complete_schedules": 3840,
+          "reference_mode": "all_actual_slots_available_to_at_least_one_task",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 46,
+      "full_graph_is_forest": false,
+      "full_horizon_candidate_statistics": {
+        "central_width": 2,
+        "cut_size": 2,
+        "flow_augmentations": 8,
+        "flow_networks": 8,
+        "outer_choices": 2
+      },
+      "full_horizon_mechanism": {
+        "central_slots": [
+          1099511627776,
+          2199023255553
+        ],
+        "cheap_copy_used_by_all_calls": 0,
+        "forest_slots": [
+          3298534883330,
+          4398046511107
+        ]
+      },
+      "id": "separate_specials_binary",
+      "lex_requested_prefixes": [
+        4398046511108,
+        2199023255554,
+        3298534883331,
+        2748779069443,
+        3023656976387,
+        3161095929859,
+        3229815406595,
+        3264175144963,
+        3281355014147,
+        3289944948739,
+        3294239916035,
+        3296387399683,
+        3297461141507,
+        3297998012419,
+        3298266447875,
+        3298400665603,
+        3298467774467,
+        3298501328899,
+        3298518106115,
+        3298526494723,
+        3298530689027,
+        3298532786179,
+        3298533834755,
+        3298534359043,
+        3298534621187,
+        3298534752259,
+        3298534817795,
+        3298534850563,
+        3298534866947,
+        3298534875139,
+        3298534879235,
+        3298534881283,
+        3298534882307,
+        3298534882819,
+        3298534883075,
+        3298534883203,
+        3298534883267,
+        3298534883299,
+        3298534883315,
+        3298534883323,
+        3298534883327,
+        3298534883329,
+        3298534883330,
+        3298534883331
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": -3
+        },
+        "makespan": 3298534883331,
+        "plan": [
+          {
+            "robots": [
+              0,
+              2,
+              3
+            ],
+            "slot": 1099511627776,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              2,
+              4
+            ],
+            "slot": 2199023255553,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              2
+            ],
+            "slot": 3298534883330,
+            "task": 2,
+            "type": "A"
+          },
+          {
+            "robots": [
+              1
+            ],
+            "slot": 1099511627776,
+            "task": 3,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": -3
+          },
+          "errors": [],
+          "makespan": 3298534883331,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 2,
+      "w": 1,
+      "winning_trace": {
+        "buckets": [
+          {
+            "first_slot": 1099511627776,
+            "label": "A",
+            "size": 1,
+            "special": true
+          },
+          {
+            "first_slot": 2199023255553,
+            "label": "A",
+            "size": 1,
+            "special": true
+          },
+          {
+            "first_slot": 0,
+            "label": "X",
+            "size": 4398046511104,
+            "special": false
+          },
+          {
+            "first_slot": 3298534883330,
+            "label": "A",
+            "size": 2,
+            "special": false
+          }
+        ],
+        "central_blocks": {
+          "0": 0,
+          "1": 1
+        },
+        "private": 3,
+        "profiles": [
+          {
+            "central_calls": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "bucket": 3,
+                "group": 0,
+                "mask": 0,
+                "task": 3
+              }
+            ],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 3,
+            "parent_seat": {
+              "first_in_bucket": 3298534883330,
+              "robot": 0,
+              "slot": 3298534883330
+            },
+            "parent_task": 2,
+            "private": 3,
+            "profile_skill": 1,
+            "target": 0
+          },
+          {
+            "central_calls": [
+              0,
+              1
+            ],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 3,
+            "parent_seat": {
+              "first_in_bucket": 3298534883330,
+              "robot": 2,
+              "slot": 3298534883330
+            },
+            "parent_task": 2,
+            "private": 3,
+            "profile_skill": 2,
+            "target": 0
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 1,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 3,
+            "profile_skill": 12,
+            "target": 1
+          },
+          {
+            "central_calls": [
+              1
+            ],
+            "children": [],
+            "fixed_mask": 2,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 3,
+            "profile_skill": 20,
+            "target": 2
+          }
+        ]
+      }
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -10
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -10
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 2,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 2,
+      "full_graph_is_forest": true,
+      "full_horizon_candidate_statistics": {
+        "central_width": 2,
+        "cut_size": 1,
+        "flow_augmentations": 0,
+        "flow_networks": 0,
+        "outer_choices": 3
+      },
+      "full_horizon_mechanism": {
+        "optimal_original_team": [
+          2
+        ]
+      },
+      "id": "negative_redundancy",
+      "lex_requested_prefixes": [
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": -10
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              2
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": -10
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 2,
+      "winning_trace": {
+        "buckets": [
+          {
+            "first_slot": 0,
+            "label": "A",
+            "size": 1,
+            "special": true
+          }
+        ],
+        "central_blocks": {
+          "0": 0
+        },
+        "private": 1,
+        "profiles": [
+          {
+            "central_calls": [],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 1,
+            "profile_skill": 1,
+            "target": 0
+          },
+          {
+            "central_calls": [],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 1,
+            "profile_skill": 2,
+            "target": 0
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 3,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 1,
+            "profile_skill": 3,
+            "target": 3
+          }
+        ]
+      }
+    },
+    {
+      "D": 4,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 2,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 2,
+      "full_graph_is_forest": false,
+      "full_horizon_candidate_statistics": {
+        "central_width": 4,
+        "cut_size": 2,
+        "flow_augmentations": 0,
+        "flow_networks": 0,
+        "outer_choices": 9
+      },
+      "full_horizon_mechanism": {
+        "single_special_slot": 0
+      },
+      "id": "same_special_slot_ties",
+      "lex_requested_prefixes": [
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              2
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 2,
+      "w": 2,
+      "winning_trace": {
+        "buckets": [
+          {
+            "first_slot": 0,
+            "label": "A",
+            "size": 1,
+            "special": true
+          }
+        ],
+        "central_blocks": {
+          "0": 0,
+          "1": 0
+        },
+        "private": 7,
+        "profiles": [
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 1,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 7,
+            "profile_skill": 5,
+            "target": 1
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 2,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 7,
+            "profile_skill": 10,
+            "target": 2
+          },
+          {
+            "central_calls": [
+              1
+            ],
+            "children": [],
+            "fixed_mask": 12,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 7,
+            "profile_skill": 19,
+            "target": 12
+          }
+        ]
+      }
+    },
+    {
+      "D": 0,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "two_specials_no_synchronous_slot",
+      "lex_requested_prefixes": [
+        2
+      ],
+      "lexicographic": {
+        "cost": null,
+        "status": "INFEASIBLE"
+      },
+      "returned_plans_checked": 0,
+      "t": 2,
+      "w": 0
+    },
+    {
+      "D": 0,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "deadline": 3,
+          "makespan": 3,
+          "plan": [
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1,
+                2
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                2
+              ],
+              "slot": 2,
+              "task": 2,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "errors": [],
+            "makespan": 3,
+            "valid": true
+          },
+          "reference_complete_schedules": 6,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "third_slot_synchronizes",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "makespan": 3,
+        "plan": [
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              1,
+              2
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              2
+            ],
+            "slot": 2,
+            "task": 2,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "errors": [],
+          "makespan": 3,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 2,
+      "w": 0
+    },
+    {
+      "D": 1,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 3,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -14
+          },
+          "deadline": 4,
+          "makespan": 4,
+          "plan": [
+            {
+              "robots": [
+                0,
+                1,
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                3
+              ],
+              "slot": 2,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                4
+              ],
+              "slot": 3,
+              "task": 3,
+              "type": "A"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 4,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -14
+            },
+            "errors": [],
+            "makespan": 4,
+            "valid": true
+          },
+          "reference_complete_schedules": 96,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 5,
+      "full_graph_is_forest": false,
+      "full_horizon_candidate_statistics": {
+        "central_width": 1,
+        "cut_size": 1,
+        "flow_augmentations": 6,
+        "flow_networks": 4,
+        "outer_choices": 1
+      },
+      "full_horizon_mechanism": {
+        "child_slot": 1,
+        "first_anonymous_slot": 1,
+        "parent_copy": 3,
+        "parent_slot": 2
+      },
+      "id": "nonfirst_anonymous_parent",
+      "lex_requested_prefixes": [
+        4,
+        2,
+        3,
+        4
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": -14
+        },
+        "makespan": 4,
+        "plan": [
+          {
+            "robots": [
+              0,
+              1,
+              3
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              3
+            ],
+            "slot": 2,
+            "task": 2,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              4
+            ],
+            "slot": 3,
+            "task": 3,
+            "type": "A"
+          },
+          {
+            "robots": [
+              3
+            ],
+            "slot": 1,
+            "task": 4,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": -14
+          },
+          "errors": [],
+          "makespan": 4,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 1,
+      "winning_trace": {
+        "buckets": [
+          {
+            "first_slot": 0,
+            "label": "A",
+            "size": 1,
+            "special": true
+          },
+          {
+            "first_slot": 1,
+            "label": "A",
+            "size": 3,
+            "special": false
+          }
+        ],
+        "central_blocks": {
+          "0": 0
+        },
+        "private": 1,
+        "profiles": [
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [
+              {
+                "bucket": 1,
+                "group": 0,
+                "mask": 0,
+                "task": 2
+              },
+              {
+                "bucket": 1,
+                "group": 0,
+                "mask": 0,
+                "task": 3
+              }
+            ],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 1,
+            "parent_seat": {
+              "first_in_bucket": 1,
+              "robot": 0,
+              "slot": 1
+            },
+            "parent_task": 1,
+            "private": 1,
+            "profile_skill": 1,
+            "target": 0
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [
+              {
+                "bucket": 1,
+                "group": 0,
+                "mask": 0,
+                "task": 4
+              }
+            ],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 1,
+            "parent_seat": {
+              "first_in_bucket": 1,
+              "robot": 3,
+              "slot": 2
+            },
+            "parent_task": 2,
+            "private": 1,
+            "profile_skill": 4,
+            "target": 0
+          },
+          {
+            "central_calls": [],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": 1,
+            "parent_seat": {
+              "first_in_bucket": 1,
+              "robot": 4,
+              "slot": 3
+            },
+            "parent_task": 3,
+            "private": 1,
+            "profile_skill": 32,
+            "target": 0
+          },
+          {
+            "central_calls": [
+              0
+            ],
+            "children": [],
+            "fixed_mask": 1,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 1,
+            "profile_skill": 10,
+            "target": 1
+          },
+          {
+            "central_calls": [],
+            "children": [],
+            "fixed_mask": 0,
+            "group_buckets": [],
+            "groups": [],
+            "parent_bucket": -1,
+            "parent_seat": null,
+            "parent_task": null,
+            "private": 1,
+            "profile_skill": 18,
+            "target": 0
+          }
+        ]
+      }
+    },
+    {
+      "D": 0,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": true,
+      "full_horizon_mechanism": null,
+      "id": "uncoverable",
+      "lex_requested_prefixes": [
+        2
+      ],
+      "lexicographic": {
+        "cost": null,
+        "status": "INFEASIBLE"
+      },
+      "returned_plans_checked": 0,
+      "t": 0,
+      "w": 0
+    },
+    {
+      "D": 0,
+      "deadline_results": [
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "deadline": 0,
+          "makespan": 0,
+          "plan": [],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "errors": [],
+            "makespan": 0,
+            "valid": true
+          },
+          "reference_complete_schedules": 1,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "deadline": 1,
+          "makespan": 0,
+          "plan": [],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "errors": [],
+            "makespan": 0,
+            "valid": true
+          },
+          "reference_complete_schedules": 1,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 2,
+      "full_graph_is_forest": true,
+      "full_horizon_mechanism": null,
+      "id": "empty_task_set",
+      "lex_requested_prefixes": [
+        1,
+        0,
+        0
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "makespan": 0,
+        "plan": [],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "errors": [],
+          "makespan": 0,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 0,
+      "w": 0
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -89
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                4
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -89
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 144,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_00",
+      "lex_requested_prefixes": [
+        2,
+        1,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 6,
+          "numerator": -89
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              3
+            ],
+            "slot": 1,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "B"
+          },
+          {
+            "robots": [
+              0
+            ],
+            "slot": 1,
+            "task": 2,
+            "type": "A"
+          },
+          {
+            "robots": [
+              4
+            ],
+            "slot": 0,
+            "task": 3,
+            "type": "B"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 6,
+            "numerator": -89
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 3,
+            "numerator": 46
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 3,
+              "numerator": 46
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 2,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -5
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -5
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 40,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -9
+          },
+          "deadline": 3,
+          "makespan": 3,
+          "plan": [
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 2,
+              "task": 2,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -9
+            },
+            "errors": [],
+            "makespan": 3,
+            "valid": true
+          },
+          "reference_complete_schedules": 168,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_01",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 3,
+          "numerator": 46
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              2
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              3
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              1
+            ],
+            "slot": 0,
+            "task": 2,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 3,
+            "numerator": 46
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 4,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -37
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -37
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 2,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -37
+          },
+          "deadline": 3,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -37
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 2,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_02",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 6,
+          "numerator": -37
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              2
+            ],
+            "slot": 1,
+            "task": 0,
+            "type": "B"
+          },
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "B"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 6,
+            "numerator": -37
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -79
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -79
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 12,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_03",
+      "lex_requested_prefixes": [
+        2,
+        1,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 6,
+          "numerator": -79
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              2
+            ],
+            "slot": 1,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              2
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "B"
+          },
+          {
+            "robots": [
+              1
+            ],
+            "slot": 0,
+            "task": 2,
+            "type": "B"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 6,
+            "numerator": -79
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 3,
+            "numerator": -82
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "B"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 3,
+              "numerator": -82
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 40,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -61
+          },
+          "deadline": 3,
+          "makespan": 3,
+          "plan": [
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 2,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "B"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -61
+            },
+            "errors": [],
+            "makespan": 3,
+            "valid": true
+          },
+          "reference_complete_schedules": 228,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_04",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 3,
+          "numerator": -82
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              3
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              3
+            ],
+            "slot": 1,
+            "task": 2,
+            "type": "B"
+          },
+          {
+            "robots": [
+              2
+            ],
+            "slot": 0,
+            "task": 3,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 3,
+            "numerator": -82
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 3,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_05",
+      "lex_requested_prefixes": [
+        3
+      ],
+      "lexicographic": {
+        "cost": null,
+        "status": "INFEASIBLE"
+      },
+      "returned_plans_checked": 0,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -17
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -17
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 6,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_06",
+      "lex_requested_prefixes": [
+        2,
+        1,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 2,
+          "numerator": -17
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              2
+            ],
+            "slot": 1,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0
+            ],
+            "slot": 0,
+            "task": 2,
+            "type": "B"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 2,
+            "numerator": -17
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 3,
+            "numerator": -11
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                1,
+                2
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "B"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 3,
+              "numerator": -11
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 40,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 3,
+            "numerator": -11
+          },
+          "deadline": 3,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                1,
+                2
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "B"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 3,
+              "numerator": -11
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 228,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_07",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 3,
+          "numerator": -11
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              1,
+              2
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              3
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "B"
+          },
+          {
+            "robots": [
+              1
+            ],
+            "slot": 1,
+            "task": 2,
+            "type": "B"
+          },
+          {
+            "robots": [
+              3
+            ],
+            "slot": 0,
+            "task": 3,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 3,
+            "numerator": -11
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -149
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                1,
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                4
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                5
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -149
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 16,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -149
+          },
+          "deadline": 2,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                1,
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                4
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                5
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -149
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 992,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -63
+          },
+          "deadline": 3,
+          "makespan": 3,
+          "plan": [
+            {
+              "robots": [
+                1,
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1,
+                3
+              ],
+              "slot": 2,
+              "task": 1,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "A"
+            },
+            {
+              "robots": [
+                4
+              ],
+              "slot": 0,
+              "task": 3,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -63
+            },
+            "errors": [],
+            "makespan": 3,
+            "valid": true
+          },
+          "reference_complete_schedules": 6912,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_08",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 6,
+          "numerator": -149
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              1,
+              3
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              4
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0
+            ],
+            "slot": 0,
+            "task": 2,
+            "type": "A"
+          },
+          {
+            "robots": [
+              5
+            ],
+            "slot": 0,
+            "task": 3,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 6,
+            "numerator": -149
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 4,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": 35
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                5
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1,
+                3
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                4
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": 35
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 24,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -35
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                5
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1,
+                3
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                5
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -35
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 188,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_09",
+      "lex_requested_prefixes": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 6,
+          "numerator": 35
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              5
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "B"
+          },
+          {
+            "robots": [
+              1,
+              3
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "B"
+          },
+          {
+            "robots": [
+              4
+            ],
+            "slot": 0,
+            "task": 2,
+            "type": "B"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 6,
+            "numerator": 35
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 3,
+            "numerator": -25
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                4
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 3,
+              "numerator": -25
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 10,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -59
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                4
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -59
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 26,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -59
+          },
+          "deadline": 3,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                4
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -59
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 84,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_10",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 3,
+          "numerator": -25
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              4
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 3,
+            "numerator": -25
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 4,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -35
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -35
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 6,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 3,
+            "numerator": -52
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 3,
+              "numerator": -52
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 30,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 3,
+            "numerator": -52
+          },
+          "deadline": 3,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                0,
+                1
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 3,
+              "numerator": -52
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 72,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_11",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 6,
+          "numerator": -35
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              0,
+              1
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              2
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 6,
+            "numerator": -35
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 4,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": -5
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                4
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                1,
+                2
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": -5
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 18,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_12",
+      "lex_requested_prefixes": [
+        2,
+        1,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": -5
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              4
+            ],
+            "slot": 1,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              1,
+              2
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "B"
+          },
+          {
+            "robots": [
+              2
+            ],
+            "slot": 1,
+            "task": 2,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": -5
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 2,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 3,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_13",
+      "lex_requested_prefixes": [
+        3
+      ],
+      "lexicographic": {
+        "cost": null,
+        "status": "INFEASIBLE"
+      },
+      "returned_plans_checked": 0,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -17
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -17
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 12,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -17
+          },
+          "deadline": 3,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                2
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                2
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 1,
+              "task": 2,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -17
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 60,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_14",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 2,
+          "numerator": -17
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              2
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              2
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "B"
+          },
+          {
+            "robots": [
+              1
+            ],
+            "slot": 1,
+            "task": 2,
+            "type": "B"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 2,
+            "numerator": -17
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 6,
+            "numerator": -29
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                4
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 6,
+              "numerator": -29
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 16,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 3,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_15",
+      "lex_requested_prefixes": [
+        2,
+        1,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 6,
+          "numerator": -29
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              3
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "B"
+          },
+          {
+            "robots": [
+              4
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 6,
+            "numerator": -29
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 2,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": null,
+          "deadline": 1,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                0,
+                2
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": 2
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 36,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "deadline": 3,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                0,
+                2
+              ],
+              "slot": 1,
+              "task": 0,
+              "type": "B"
+            },
+            {
+              "robots": [
+                3
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            },
+            {
+              "robots": [
+                1
+              ],
+              "slot": 0,
+              "task": 2,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 1,
+              "numerator": 2
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 104,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_16",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "makespan": 2,
+        "plan": [
+          {
+            "robots": [
+              0,
+              2
+            ],
+            "slot": 1,
+            "task": 0,
+            "type": "B"
+          },
+          {
+            "robots": [
+              3
+            ],
+            "slot": 1,
+            "task": 1,
+            "type": "B"
+          },
+          {
+            "robots": [
+              1
+            ],
+            "slot": 0,
+            "task": 2,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "errors": [],
+          "makespan": 2,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 3,
+      "t": 1,
+      "w": 2
+    },
+    {
+      "D": 2,
+      "deadline_results": [
+        {
+          "cost": null,
+          "deadline": 0,
+          "reference_complete_schedules": 0,
+          "reference_mode": "literal_actual_slots",
+          "status": "INFEASIBLE"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -13
+          },
+          "deadline": 1,
+          "makespan": 1,
+          "plan": [
+            {
+              "robots": [
+                4
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                3
+              ],
+              "slot": 0,
+              "task": 1,
+              "type": "A"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -13
+            },
+            "errors": [],
+            "makespan": 1,
+            "valid": true
+          },
+          "reference_complete_schedules": 12,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -23
+          },
+          "deadline": 2,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                0,
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                3
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -23
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 37,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        },
+        {
+          "cost": {
+            "denominator": 2,
+            "numerator": -23
+          },
+          "deadline": 3,
+          "makespan": 2,
+          "plan": [
+            {
+              "robots": [
+                0,
+                3
+              ],
+              "slot": 0,
+              "task": 0,
+              "type": "A"
+            },
+            {
+              "robots": [
+                0,
+                3
+              ],
+              "slot": 1,
+              "task": 1,
+              "type": "B"
+            }
+          ],
+          "plan_validation": {
+            "checks": [
+              "task_once",
+              "coverage",
+              "each_member_necessary",
+              "actual_copy_conflicts",
+              "integer_slots",
+              "calendar_availability",
+              "exact_cost",
+              "makespan"
+            ],
+            "cost": {
+              "denominator": 2,
+              "numerator": -23
+            },
+            "errors": [],
+            "makespan": 2,
+            "valid": true
+          },
+          "reference_complete_schedules": 124,
+          "reference_mode": "literal_actual_slots",
+          "status": "OPTIMAL"
+        }
+      ],
+      "distinct_candidate_calls": 4,
+      "full_graph_is_forest": false,
+      "full_horizon_mechanism": null,
+      "id": "seeded_17",
+      "lex_requested_prefixes": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "lexicographic": {
+        "cost": {
+          "denominator": 2,
+          "numerator": -13
+        },
+        "makespan": 1,
+        "plan": [
+          {
+            "robots": [
+              4
+            ],
+            "slot": 0,
+            "task": 0,
+            "type": "A"
+          },
+          {
+            "robots": [
+              0,
+              3
+            ],
+            "slot": 0,
+            "task": 1,
+            "type": "A"
+          }
+        ],
+        "plan_validation": {
+          "checks": [
+            "task_once",
+            "coverage",
+            "each_member_necessary",
+            "actual_copy_conflicts",
+            "integer_slots",
+            "calendar_availability",
+            "exact_cost",
+            "makespan"
+          ],
+          "cost": {
+            "denominator": 2,
+            "numerator": -13
+          },
+          "errors": [],
+          "makespan": 1,
+          "valid": true
+        },
+        "status": "OPTIMAL"
+      },
+      "returned_plans_checked": 4,
+      "t": 1,
+      "w": 2
+    }
+  ],
+  "seed": 20261127,
+  "system": "Darwin"
+}

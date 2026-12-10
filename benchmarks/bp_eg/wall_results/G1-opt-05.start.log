@@ -1,0 +1,52 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpwx18i9yp/5eafc6f70619411fad4d896b34112ce0-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmpwx18i9yp/5eafc6f70619411fad4d896b34112ce0-pulp.mst -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260106 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpwx18i9yp/5eafc6f70619411fad4d896b34112ce0-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 1286 COLUMNS
+At line 6805 RHS
+At line 8087 BOUNDS
+At line 8804 ENDATA
+Problem MODEL has 1281 rows, 716 columns and 3688 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmpwx18i9yp/5eafc6f70619411fad4d896b34112ce0-pulp.mst.
+MIPStart values read for 716 variables.
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260106
+Continuous objective value is -3 - 0.01 seconds
+Cgl0003I 62 fixed, 0 tightened bounds, 108 strengthened rows, 716 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 93 strengthened rows, 146 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 87 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 50 strengthened rows, 0 substitutions
+Cgl0004I processed model has 501 rows, 360 columns (360 integer (360 of which binary)) and 1856 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost 42
+Cbc0012I Integer solution of 42 found by Reduced search after 0 iterations and 0 nodes (0.06 seconds)
+Cbc0012I Integer solution of 26 found by DiveCoefficient after 0 iterations and 0 nodes (0.06 seconds)
+Cbc0001I Search completed - best objective 26, took 0 iterations and 0 nodes (0.06 seconds)
+Cbc0035I Maximum depth 0, 99 variables fixed on reduced cost
+Cuts at root node changed objective from 26 to 26
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                26.00000000
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             0.06
+Time (Wallclock seconds):       0.07
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.07   (Wallclock seconds):       0.08
+

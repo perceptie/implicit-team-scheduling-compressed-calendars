@@ -1,0 +1,144 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmph92ih7ti/4d684b7b422e4758bf0040b1001eeb4e-pulp.mps -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260305 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmph92ih7ti/4d684b7b422e4758bf0040b1001eeb4e-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 55775 COLUMNS
+At line 311288 RHS
+At line 367059 BOUNDS
+At line 378070 ENDATA
+Problem MODEL has 55770 rows, 11010 columns and 226580 elements
+Coin0008I MODEL read with 0 errors
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260305
+Continuous objective value is -2 - 5.64 seconds
+Cgl0003I 90 fixed, 0 tightened bounds, 2686 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15883 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5352 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6258 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6647 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7014 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7405 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8347 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 9322 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 10097 strengthened rows, 0 substitutions
+Cgl0004I processed model has 47047 rows, 10920 columns (10920 integer (10920 of which binary)) and 294693 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0038I Initial state - 958 integers unsatisfied sum - 465
+Cbc0038I Pass   1: (28.67 seconds) suminf.  161.00000 (353) obj. 252.833 iterations 2246
+Cbc0038I Pass   2: (28.79 seconds) suminf.  137.00000 (274) obj. 254 iterations 375
+Cbc0038I Pass   3: (28.87 seconds) suminf.  137.00000 (274) obj. 254 iterations 12
+Cbc0038I Pass   4: (28.94 seconds) suminf.  133.00000 (266) obj. 255.5 iterations 95
+Cbc0038I Pass   5: (29.02 seconds) suminf.  133.00000 (266) obj. 255.5 iterations 65
+Cbc0038I Pass   6: (29.11 seconds) suminf.  130.00000 (260) obj. 256 iterations 98
+Cbc0038I Pass   7: (29.19 seconds) suminf.  130.00000 (260) obj. 256 iterations 75
+Cbc0038I Pass   8: (29.26 seconds) suminf.  129.00000 (258) obj. 255 iterations 73
+Cbc0038I Pass   9: (29.35 seconds) suminf.  129.00000 (258) obj. 255 iterations 57
+Cbc0038I Pass  10: (29.43 seconds) suminf.  127.00000 (254) obj. 256.5 iterations 67
+Cbc0038I Pass  11: (29.53 seconds) suminf.  127.00000 (254) obj. 256.5 iterations 51
+Cbc0038I Pass  12: (29.62 seconds) suminf.  120.00000 (240) obj. 255 iterations 59
+Cbc0038I Pass  13: (29.71 seconds) suminf.  120.00000 (240) obj. 255 iterations 52
+Cbc0038I Pass  14: (29.80 seconds) suminf.  120.00000 (240) obj. 255 iterations 48
+Cbc0038I Pass  15: (29.92 seconds) suminf.   95.00000 (190) obj. 264.5 iterations 387
+Cbc0038I Pass  16: (30.06 seconds) suminf.   94.00000 (188) obj. 263 iterations 438
+Cbc0038I Pass  17: (30.13 seconds) suminf.   82.00000 (164) obj. 263.5 iterations 65
+Cbc0038I Pass  18: (30.21 seconds) suminf.   82.00000 (164) obj. 263.5 iterations 54
+Cbc0038I Pass  19: (30.31 seconds) suminf.   80.00000 (160) obj. 263 iterations 60
+Cbc0038I Pass  20: (30.39 seconds) suminf.   80.00000 (160) obj. 263 iterations 44
+Cbc0038I Pass  21: (30.47 seconds) suminf.   80.00000 (160) obj. 263 iterations 52
+Cbc0038I Pass  22: (30.62 seconds) suminf.   83.00000 (166) obj. 266 iterations 671
+Cbc0038I Pass  23: (30.77 seconds) suminf.   81.00000 (162) obj. 264.5 iterations 684
+Cbc0038I Pass  24: (30.83 seconds) suminf.   79.00000 (158) obj. 266 iterations 56
+Cbc0038I Pass  25: (30.89 seconds) suminf.   79.00000 (158) obj. 266 iterations 44
+Cbc0038I Pass  26: (30.97 seconds) suminf.   77.00000 (154) obj. 266.5 iterations 40
+Cbc0038I Pass  27: (31.05 seconds) suminf.   77.00000 (154) obj. 266.5 iterations 23
+Cbc0038I Pass  28: (31.15 seconds) suminf.   74.00000 (148) obj. 267.5 iterations 46
+Cbc0038I Pass  29: (31.23 seconds) suminf.   74.00000 (148) obj. 267.5 iterations 29
+Cbc0038I Pass  30: (31.33 seconds) suminf.    0.00000 (0) obj. 268 iterations 66
+Cbc0038I Rounding solution of 268 is better than previous of 1e+50
+
+Cbc0038I Before mini branch and bound, 9483 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 47047 rows 10920 columns, reduced to 4491 rows 1392 columns
+Cbc0038I Mini branch and bound improved solution from 268 to 121 (33.63 seconds)
+Cbc0038I Round again with cutoff of 107.8
+Cbc0038I Pass  30: (35.28 seconds) suminf.  209.76685 (512) obj. 107.8 iterations 909
+Cbc0038I Pass  31: (36.09 seconds) suminf.    9.20036 (20) obj. 107.8 iterations 1286
+Cbc0038I Pass  32: (36.31 seconds) suminf.    0.79964 (4) obj. 107.8 iterations 500
+Cbc0038I Pass  33: (36.81 seconds) suminf.    0.39982 (4) obj. 107.8 iterations 1418
+Cbc0038I Solution found of 106
+Cbc0038I Before mini branch and bound, 9548 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 47047 rows 10920 columns, reduced to 4152 rows 1297 columns
+Cbc0038I Mini branch and bound improved solution from 106 to 78 (38.62 seconds)
+Cbc0038I Round again with cutoff of 61.2001
+Cbc0038I Pass  34: (39.76 seconds) suminf.  229.80032 (462) obj. 61.2001 iterations 511
+Cbc0038I Pass  35: (40.90 seconds) suminf.   73.36648 (150) obj. 61.2001 iterations 1764
+Cbc0038I Pass  36: (41.00 seconds) suminf.   73.36648 (150) obj. 61.2001 iterations 121
+Cbc0038I Pass  37: (41.17 seconds) suminf.   24.89976 (60) obj. 61.2001 iterations 272
+Cbc0038I Pass  38: (41.28 seconds) suminf.   23.89976 (58) obj. 61.2001 iterations 37
+Cbc0038I Pass  39: (41.35 seconds) suminf.   23.89976 (58) obj. 61.2001 iterations 24
+Cbc0038I Pass  40: (41.59 seconds) suminf.   25.19968 (52) obj. 61.2001 iterations 858
+Cbc0038I Pass  41: (41.95 seconds) suminf.   21.19968 (44) obj. 61.2001 iterations 1007
+Cbc0038I Pass  42: (42.13 seconds) suminf.   19.59984 (40) obj. 61.2001 iterations 438
+Cbc0038I Pass  43: (42.22 seconds) suminf.   19.59984 (40) obj. 61.2001 iterations 31
+Cbc0038I Pass  44: (42.37 seconds) suminf.   21.59984 (44) obj. 61.2001 iterations 425
+Cbc0038I Pass  45: (42.48 seconds) suminf.   19.59984 (40) obj. 61.2001 iterations 350
+Cbc0038I Pass  46: (42.56 seconds) suminf.   19.59984 (40) obj. 61.2001 iterations 26
+Cbc0038I Pass  47: (42.92 seconds) suminf.   20.39976 (42) obj. 61.2001 iterations 1273
+Cbc0038I Pass  48: (43.38 seconds) suminf.   17.89976 (46) obj. 61.2001 iterations 1382
+Cbc0038I Pass  49: (43.47 seconds) suminf.   17.89976 (46) obj. 61.2001 iterations 29
+Cbc0038I Pass  50: (43.68 seconds) suminf.   16.80032 (36) obj. 61.2001 iterations 521
+Cbc0038I Pass  51: (43.94 seconds) suminf.   15.59984 (32) obj. 61.2001 iterations 624
+Cbc0038I Pass  52: (44.03 seconds) suminf.   15.59984 (32) obj. 61.2001 iterations 32
+Cbc0038I Pass  53: (44.50 seconds) suminf.   19.33307 (40) obj. 61.2001 iterations 1126
+Cbc0038I Pass  54: (44.95 seconds) suminf.   15.19968 (32) obj. 61.2001 iterations 1200
+Cbc0038I Pass  55: (45.09 seconds) suminf.   14.39976 (36) obj. 61.2001 iterations 163
+Cbc0038I Pass  56: (45.20 seconds) suminf.   14.39976 (36) obj. 61.2001 iterations 24
+Cbc0038I Pass  57: (45.54 seconds) suminf.   15.59984 (32) obj. 61.2001 iterations 783
+Cbc0038I Pass  58: (45.72 seconds) suminf.   15.59984 (32) obj. 61.2001 iterations 453
+Cbc0038I Pass  59: (45.81 seconds) suminf.   15.59984 (32) obj. 61.2001 iterations 15
+Cbc0038I Pass  60: (46.01 seconds) suminf.   18.79952 (40) obj. 61.2001 iterations 501
+Cbc0038I Pass  61: (46.24 seconds) suminf.   18.59984 (38) obj. 61.2001 iterations 654
+Cbc0038I Pass  62: (46.42 seconds) suminf.   15.59984 (32) obj. 61.2001 iterations 463
+Cbc0038I Pass  63: (46.56 seconds) suminf.   16.59984 (34) obj. 61.2001 iterations 388
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 9610 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 47047 rows 10920 columns, reduced to 3885 rows 1214 columns
+Cbc0038I Mini branch and bound improved solution from 78 to 65 (48.76 seconds)
+Cbc0038I Round again with cutoff of 42.2401
+Cbc0038I Pass  63: (50.10 seconds) suminf.  345.51989 (692) obj. 42.2401 iterations 764
+Cbc0038I Pass  64: (50.72 seconds) suminf.  131.22060 (453) obj. 42.2401 iterations 867
+Cbc0038I Pass  65: (50.95 seconds) suminf.   85.59944 (223) obj. 42.2401 iterations 356
+Cbc0038I Pass  66: (51.06 seconds) suminf.   63.77983 (138) obj. 42.2401 iterations 91
+Cbc0038I Pass  67: (51.15 seconds) suminf.   63.77983 (138) obj. 42.2401 iterations 21
+Cbc0038I Pass  68: (51.23 seconds) suminf.   63.77983 (138) obj. 42.2401 iterations 11
+Cbc0038I Pass  69: (51.31 seconds) suminf.   63.77983 (138) obj. 42.2401 iterations 11
+Cbc0038I Pass  70: (51.38 seconds) suminf.   63.77983 (138) obj. 42.2401 iterations 2
+Cbc0038I Pass  71: (51.46 seconds) suminf.   63.77983 (138) obj. 42.2401 iterations 14
+Cbc0038I Pass  72: (51.57 seconds) suminf.   66.77983 (144) obj. 42.2401 iterations 388
+Cbc0038I Pass  73: (51.68 seconds) suminf.   63.77983 (132) obj. 42.2401 iterations 387
+Cbc0038I Pass  74: (51.76 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 35
+Cbc0038I Pass  75: (51.86 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 18
+Cbc0038I Pass  76: (51.90 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 0
+Cbc0038I Pass  77: (51.98 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 16
+Cbc0038I Pass  78: (52.07 seconds) suminf.   64.51989 (130) obj. 42.2401 iterations 382
+Cbc0038I Pass  79: (52.14 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 339
+Cbc0038I Pass  80: (52.21 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 53
+Cbc0038I Pass  81: (52.29 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 20
+Cbc0038I Pass  82: (52.44 seconds) suminf.   63.51989 (128) obj. 42.2401 iterations 442
+Cbc0038I Pass  83: (52.56 seconds) suminf.   63.51989 (128) obj. 42.2401 iterations 390
+Cbc0038I Pass  84: (52.65 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 43
+Cbc0038I Pass  85: (52.76 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 47
+Cbc0038I Pass  86: (52.84 seconds) suminf.   62.77983 (130) obj. 42.2401 iterations 13
+Cbc0038I Pass  87: (52.97 seconds) suminf.   63.51989 (128) obj. 42.2401 iterations 409
+Cbc0038I Pass  88: (53.08 seconds) suminf.   63.51989 (128) obj. 42.2401 iterations 379
+Cbc0038I Pass  89: (53.17 seconds) suminf.   63.51989 (128) obj. 42.2401 iterations 23
+Cbc0038I Pass  90: (53.32 seconds) suminf.   66.51989 (134) obj. 42.2401 iterations 448
+Cbc0038I Pass  91: (53.48 seconds) suminf.   67.51989 (136) obj. 42.2401 iterations 568
+Cbc0038I Pass  92: (53.60 seconds) suminf.   63.51989 (128) obj. 42.2401 iterations 401
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 9482 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 47047 rows 10920 columns, reduced to 4253 rows 1350 columns

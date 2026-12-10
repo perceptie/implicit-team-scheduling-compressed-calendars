@@ -1,0 +1,49 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpml_h750t/91bbbc103dc54488991b7974fc36bf0b-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmpml_h750t/91bbbc103dc54488991b7974fc36bf0b-pulp.mst -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 734904 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpml_h750t/91bbbc103dc54488991b7974fc36bf0b-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 11290 COLUMNS
+At line 62891 RHS
+At line 74177 BOUNDS
+At line 76994 ENDATA
+Problem MODEL has 11285 rows, 2816 columns and 44236 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmpml_h750t/91bbbc103dc54488991b7974fc36bf0b-pulp.mst.
+MIPStart values read for 2816 variables.
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 734904
+Continuous objective value is -202.5 - 0.20 seconds
+Cgl0003I 126 fixed, 0 tightened bounds, 2499 strengthened rows, 1371 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2707 strengthened rows, 58 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4260 strengthened rows, 48 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4497 strengthened rows, 4 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4493 strengthened rows, 16 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4408 strengthened rows, 16 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4392 strengthened rows, 8 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4287 strengthened rows, 4 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4142 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 3900 strengthened rows, 0 substitutions
+Cgl0004I processed model has 8756 rows, 2378 columns (2378 integer (2378 of which binary)) and 78172 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost -5
+Cbc0012I Integer solution of -5 found by Reduced search after 0 iterations and 0 nodes (5.11 seconds)
+Cbc0038I Full problem 8756 rows 2378 columns, reduced to 1307 rows 392 columns
+Cbc0031I 83 added rows had average density of 156.48193
+Cbc0013I At root node, 83 cuts changed objective from -150.8 to -113.8974 in 72 passes
+Cbc0014I Cut generator 0 (Probing) - 501 row cuts average 10.4 elements, 0 column cuts (0 active)  in 4.417 seconds - new frequency is 1
+Cbc0014I Cut generator 1 (Gomory) - 2665 row cuts average 492.7 elements, 0 column cuts (0 active)  in 8.941 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.300 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 1587 row cuts average 7.1 elements, 0 column cuts (0 active)  in 0.861 seconds - new frequency is 1
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 6 row cuts average 41.5 elements, 0 column cuts (0 active)  in 0.975 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.072 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 976 row cuts average 91.7 elements, 0 column cuts (0 active)  in 0.961 seconds - new frequency is 1
+Cbc0010I After 0 nodes, 1 on tree, -5 best solution, best possible -113.8974 (40.56 seconds)
+Cbc0012I Integer solution of -60 found by DiveCoefficient after 34084 iterations and 9 nodes (55.36 seconds)
+Cbc0012I Integer solution of -61 found by DiveCoefficient after 34184 iterations and 11 nodes (55.78 seconds)
+Cbc0004I Integer solution of -62 found after 34451 iterations and 26 nodes (57.06 seconds)
+Cbc0038I Full problem 8756 rows 2378 columns, reduced to 228 rows 60 columns

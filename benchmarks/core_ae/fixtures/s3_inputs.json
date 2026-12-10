@@ -1,0 +1,4068 @@
+{
+  "cases": [
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "negative_redundancy",
+      "known_lexicographic_expectation": {
+        "cost": "-19/2",
+        "makespan": 1
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": -3
+            },
+            {
+              "A": -3
+            },
+            {
+              "A": -10
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/2"
+          }
+        ],
+        "requirements": [
+          3
+        ],
+        "robot_skills": [
+          1,
+          2,
+          3
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "signed",
+        "original_minimality",
+        "forest"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "nonadditive_same_slot",
+      "known_lexicographic_expectation": {
+        "cost": "1",
+        "makespan": 1
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          },
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": 100
+            }
+          ],
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": 1
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0
+          },
+          {
+            "A": 0
+          }
+        ],
+        "requirements": [
+          1,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "nonadditive",
+        "forest",
+        "copy_assignment"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": [
+        0,
+        1
+      ],
+      "id": "two_fixed_central_calls",
+      "known_lexicographic_expectation": {
+        "cost": "-1/6",
+        "makespan": 1
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          },
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": "2/3"
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": "-1/2"
+            }
+          ],
+          [
+            {
+              "A": 1
+            },
+            {
+              "A": 100
+            },
+            {
+              "A": -1
+            },
+            {
+              "A": 2
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/3"
+          },
+          {
+            "A": "-2/3"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "D0",
+        "fixed_central_calls",
+        "same_special_slot",
+        "signed"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": [
+        0
+      ],
+      "id": "mixed_zero_central_positive_forest_width",
+      "known_lexicographic_expectation": null,
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          },
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": -1
+            },
+            {
+              "A": "1/2"
+            },
+            {
+              "A": -2
+            }
+          ],
+          [
+            {
+              "A": -3
+            },
+            {
+              "A": 2
+            },
+            {
+              "A": -3
+            },
+            {
+              "A": -10
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/3"
+          },
+          {
+            "A": "-1/2"
+          }
+        ],
+        "requirements": [
+          28,
+          3
+        ],
+        "robot_skills": [
+          5,
+          5,
+          10,
+          19
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "D0",
+        "positive_wF",
+        "signed"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "given_cut": [
+        0
+      ],
+      "id": "positive_choice_cycle_additive",
+      "known_lexicographic_expectation": null,
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          },
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": -5
+            },
+            {
+              "A": -1
+            },
+            {
+              "A": 4
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": -4
+            },
+            {
+              "A": 3
+            }
+          ],
+          [
+            {
+              "A": -1
+            },
+            {
+              "A": 3
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": -4
+            },
+            {
+              "A": -3
+            },
+            {
+              "A": 4
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/3"
+          },
+          {
+            "A": "-1/2"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 3,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "D_positive",
+        "additive_diagnostic",
+        "class_rejection",
+        "signed"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "incompatible_leaf_availability",
+      "known_lexicographic_expectation": null,
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": false
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0,
+            "B": 0
+          },
+          {
+            "A": 0,
+            "B": 0
+          },
+          {
+            "A": 0,
+            "B": 0
+          }
+        ],
+        "requirements": [
+          3,
+          1,
+          2
+        ],
+        "robot_skills": [
+          1,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          }
+        ]
+      },
+      "tags": [
+        "forest",
+        "infeasible",
+        "synchronization"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "synchronizable_leaf_availability",
+      "known_lexicographic_expectation": {
+        "cost": "0",
+        "makespan": 2
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": false
+          },
+          {
+            "A": true,
+            "B": false
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0,
+            "B": 0
+          },
+          {
+            "A": 0,
+            "B": 0
+          },
+          {
+            "A": 0,
+            "B": 0
+          }
+        ],
+        "requirements": [
+          3,
+          1,
+          2
+        ],
+        "robot_skills": [
+          1,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          }
+        ]
+      },
+      "tags": [
+        "forest",
+        "synchronization"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "execution_only_blocking",
+      "known_lexicographic_expectation": {
+        "cost": "1",
+        "makespan": 2
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": false
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            },
+            {
+              "A": 0,
+              "B": 0
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0,
+            "B": 0
+          },
+          {
+            "A": 0,
+            "B": 1
+          },
+          {
+            "A": 0,
+            "B": 1
+          },
+          {
+            "A": 0,
+            "B": 1
+          }
+        ],
+        "requirements": [
+          3,
+          4,
+          8,
+          16
+        ],
+        "robot_skills": [
+          5,
+          11,
+          18
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          }
+        ]
+      },
+      "tags": [
+        "forest",
+        "execution_only",
+        "capacity_blocking"
+      ]
+    },
+    {
+      "analytic": "one_late_slot",
+      "deadlines": [
+        0,
+        1099511627776,
+        1099511627777
+      ],
+      "given_cut": null,
+      "id": "late_binary_forest",
+      "known_lexicographic_expectation": {
+        "cost": "-83/7",
+        "makespan": 1099511627777
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0,
+              "B": -8
+            },
+            {
+              "A": 0,
+              "B": -1
+            },
+            {
+              "A": 0,
+              "B": -4
+            },
+            {
+              "A": 0,
+              "B": -10
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0,
+            "B": "1/7"
+          }
+        ],
+        "requirements": [
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1099511627776,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          }
+        ]
+      },
+      "tags": [
+        "forest",
+        "huge_calendar",
+        "signed"
+      ]
+    },
+    {
+      "analytic": "one_late_slot",
+      "deadlines": [
+        0,
+        1099511627776,
+        1099511627777
+      ],
+      "given_cut": [
+        0,
+        1
+      ],
+      "id": "late_binary_fixed_central",
+      "known_lexicographic_expectation": {
+        "cost": "-954/35",
+        "makespan": 1099511627777
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0,
+              "B": -8
+            },
+            {
+              "A": 0,
+              "B": -1
+            },
+            {
+              "A": 0,
+              "B": -4
+            },
+            {
+              "A": 0,
+              "B": -10
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": -7
+            },
+            {
+              "A": 0,
+              "B": -3
+            },
+            {
+              "A": 0,
+              "B": -6
+            },
+            {
+              "A": 0,
+              "B": -2
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0,
+            "B": "1/7"
+          },
+          {
+            "A": 0,
+            "B": "-2/5"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1099511627776,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          }
+        ]
+      },
+      "tags": [
+        "D0",
+        "huge_calendar",
+        "two_fixed_central_calls",
+        "nonadditive"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "noneligible_price_difference",
+      "known_lexicographic_expectation": null,
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          },
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": 100
+            },
+            {
+              "A": 0
+            }
+          ],
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": 0
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0
+          },
+          {
+            "A": 0
+          }
+        ],
+        "requirements": [
+          3,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1,
+          3
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "forest",
+        "eligibility_filter",
+        "additive"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "empty_task_set",
+      "known_lexicographic_expectation": {
+        "cost": "0",
+        "makespan": 0
+      },
+      "origin": "fixed",
+      "problem": {
+        "availability": [],
+        "c": [],
+        "d": [],
+        "requirements": [],
+        "robot_skills": [
+          1
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "empty_tasks"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": null,
+      "id": "uncoverable",
+      "known_lexicographic_expectation": null,
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0
+          }
+        ],
+        "requirements": [
+          2
+        ],
+        "robot_skills": [
+          1
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "infeasible",
+        "raw_coverage_failure"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2
+      ],
+      "given_cut": [
+        0
+      ],
+      "id": "nonadditive_positive_choice_cycle",
+      "known_lexicographic_expectation": null,
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true
+          },
+          {
+            "A": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": 0
+            }
+          ],
+          [
+            {
+              "A": 0
+            },
+            {
+              "A": 1
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": 2
+            },
+            {
+              "A": 0
+            },
+            {
+              "A": 3
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": 0
+          },
+          {
+            "A": 0
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 2,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "D_positive",
+        "nonadditive",
+        "class_rejection"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "given_cut": null,
+      "id": "repeat_type_and_lex_priority",
+      "known_lexicographic_expectation": null,
+      "origin": "fixed",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": -1,
+              "B": -8
+            },
+            {
+              "A": 4,
+              "B": -5
+            }
+          ],
+          [
+            {
+              "A": 2,
+              "B": -7
+            },
+            {
+              "A": -1,
+              "B": -6
+            }
+          ],
+          [
+            {
+              "A": 0,
+              "B": -4
+            },
+            {
+              "A": 3,
+              "B": -9
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/2",
+            "B": "-1/3"
+          },
+          {
+            "A": "1/2",
+            "B": "-1/3"
+          },
+          {
+            "A": "1/2",
+            "B": "-1/3"
+          }
+        ],
+        "requirements": [
+          1,
+          1,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "tags": [
+        "forest",
+        "repeated_type",
+        "lexicographic",
+        "signed"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_00",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "3",
+              "B": "3/2"
+            },
+            {
+              "A": "5",
+              "B": "5/2"
+            },
+            {
+              "A": "2/3",
+              "B": "0"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "0",
+            "B": "3/2"
+          }
+        ],
+        "requirements": [
+          3
+        ],
+        "robot_skills": [
+          1,
+          2,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_01",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "1/2",
+              "B": "-4/3"
+            },
+            {
+              "A": "-2",
+              "B": "0"
+            },
+            {
+              "A": "2/3",
+              "B": "-2"
+            }
+          ],
+          [
+            {
+              "A": "0",
+              "B": "-4"
+            },
+            {
+              "A": "1",
+              "B": "-5/2"
+            },
+            {
+              "A": "4/3",
+              "B": "-1/2"
+            }
+          ],
+          [
+            {
+              "A": "1/2",
+              "B": "-2"
+            },
+            {
+              "A": "-1/2",
+              "B": "1"
+            },
+            {
+              "A": "4",
+              "B": "-3"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-1/2",
+            "B": "-5/2"
+          },
+          {
+            "A": "-3",
+            "B": "-2"
+          },
+          {
+            "A": "-1/3",
+            "B": "3"
+          }
+        ],
+        "requirements": [
+          1,
+          1,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1,
+          1
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_02",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": false
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-2",
+              "B": "-3"
+            },
+            {
+              "A": "-5/2",
+              "B": "3/2"
+            }
+          ],
+          [
+            {
+              "A": "-5",
+              "B": "-1"
+            },
+            {
+              "A": "2",
+              "B": "-1"
+            }
+          ],
+          [
+            {
+              "A": "-5",
+              "B": "-2"
+            },
+            {
+              "A": "-5/3",
+              "B": "-4/3"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "4/3",
+            "B": "-2"
+          },
+          {
+            "A": "-4/3",
+            "B": "-1"
+          },
+          {
+            "A": "3/2",
+            "B": "3"
+          }
+        ],
+        "requirements": [
+          3,
+          1,
+          2
+        ],
+        "robot_skills": [
+          1,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_03",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": false
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "2/3",
+              "B": "0"
+            },
+            {
+              "A": "2/3",
+              "B": "-4"
+            },
+            {
+              "A": "-5/2",
+              "B": "2/3"
+            },
+            {
+              "A": "1",
+              "B": "5/3"
+            },
+            {
+              "A": "-1",
+              "B": "-3"
+            }
+          ],
+          [
+            {
+              "A": "-1",
+              "B": "1"
+            },
+            {
+              "A": "1/2",
+              "B": "-3/2"
+            },
+            {
+              "A": "0",
+              "B": "0"
+            },
+            {
+              "A": "4",
+              "B": "2"
+            },
+            {
+              "A": "1/2",
+              "B": "1/2"
+            }
+          ],
+          [
+            {
+              "A": "1",
+              "B": "-2"
+            },
+            {
+              "A": "1",
+              "B": "3"
+            },
+            {
+              "A": "1/3",
+              "B": "1/3"
+            },
+            {
+              "A": "-1",
+              "B": "-5"
+            },
+            {
+              "A": "1/2",
+              "B": "-3"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/2",
+            "B": "-1/3"
+          },
+          {
+            "A": "-2/3",
+            "B": "0"
+          },
+          {
+            "A": "-2",
+            "B": "-1"
+          }
+        ],
+        "requirements": [
+          3,
+          4,
+          4
+        ],
+        "robot_skills": [
+          1,
+          2,
+          3,
+          4,
+          4
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_04",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "4",
+              "B": "4/3"
+            },
+            {
+              "A": "5",
+              "B": "-4/3"
+            },
+            {
+              "A": "2",
+              "B": "0"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "2",
+            "B": "-3/2"
+          }
+        ],
+        "requirements": [
+          3
+        ],
+        "robot_skills": [
+          1,
+          2,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_05",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "2",
+              "B": "-2"
+            },
+            {
+              "A": "-4",
+              "B": "3/2"
+            },
+            {
+              "A": "-3/2",
+              "B": "0"
+            }
+          ],
+          [
+            {
+              "A": "0",
+              "B": "5"
+            },
+            {
+              "A": "-2",
+              "B": "-4/3"
+            },
+            {
+              "A": "-1",
+              "B": "1"
+            }
+          ],
+          [
+            {
+              "A": "-4/3",
+              "B": "1"
+            },
+            {
+              "A": "-1",
+              "B": "2"
+            },
+            {
+              "A": "1",
+              "B": "2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-1/2",
+            "B": "-3"
+          },
+          {
+            "A": "-2/3",
+            "B": "-5/3"
+          },
+          {
+            "A": "4",
+            "B": "-4/3"
+          }
+        ],
+        "requirements": [
+          1,
+          1,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1,
+          1
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_06",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-5/3",
+              "B": "0"
+            },
+            {
+              "A": "-5/2",
+              "B": "1/3"
+            }
+          ],
+          [
+            {
+              "A": "4",
+              "B": "1/3"
+            },
+            {
+              "A": "4",
+              "B": "-4"
+            }
+          ],
+          [
+            {
+              "A": "-1",
+              "B": "-2"
+            },
+            {
+              "A": "0",
+              "B": "-5/2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "5/2",
+            "B": "1"
+          },
+          {
+            "A": "-3",
+            "B": "3/2"
+          },
+          {
+            "A": "-3",
+            "B": "-1"
+          }
+        ],
+        "requirements": [
+          3,
+          1,
+          2
+        ],
+        "robot_skills": [
+          1,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "forest",
+      "given_cut": null,
+      "id": "seed_forest_07",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-3",
+              "B": "-5/3"
+            },
+            {
+              "A": "-3/2",
+              "B": "-1/2"
+            },
+            {
+              "A": "2",
+              "B": "5"
+            },
+            {
+              "A": "-5/2",
+              "B": "1/3"
+            },
+            {
+              "A": "-1",
+              "B": "-5/2"
+            }
+          ],
+          [
+            {
+              "A": "1",
+              "B": "-1/2"
+            },
+            {
+              "A": "2",
+              "B": "-4"
+            },
+            {
+              "A": "-4/3",
+              "B": "2"
+            },
+            {
+              "A": "-5/3",
+              "B": "0"
+            },
+            {
+              "A": "5/3",
+              "B": "-4"
+            }
+          ],
+          [
+            {
+              "A": "0",
+              "B": "5/2"
+            },
+            {
+              "A": "-1/2",
+              "B": "1/3"
+            },
+            {
+              "A": "0",
+              "B": "-3/2"
+            },
+            {
+              "A": "2",
+              "B": "-1"
+            },
+            {
+              "A": "1",
+              "B": "-3/2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-3",
+            "B": "4"
+          },
+          {
+            "A": "0",
+            "B": "-1/2"
+          },
+          {
+            "A": "-4",
+            "B": "1/3"
+          }
+        ],
+        "requirements": [
+          3,
+          4,
+          4
+        ],
+        "robot_skills": [
+          1,
+          2,
+          3,
+          4,
+          4
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "forest",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_00",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-3",
+              "B": "-1"
+            },
+            {
+              "A": "1/2",
+              "B": "-1"
+            },
+            {
+              "A": "-2",
+              "B": "-2"
+            },
+            {
+              "A": "-4",
+              "B": "1/3"
+            }
+          ],
+          [
+            {
+              "A": "0",
+              "B": "0"
+            },
+            {
+              "A": "-2/3",
+              "B": "-3"
+            },
+            {
+              "A": "1/3",
+              "B": "-2/3"
+            },
+            {
+              "A": "1/2",
+              "B": "-1"
+            }
+          ],
+          [
+            {
+              "A": "0",
+              "B": "3"
+            },
+            {
+              "A": "1",
+              "B": "1/2"
+            },
+            {
+              "A": "-1/2",
+              "B": "-4"
+            },
+            {
+              "A": "-5",
+              "B": "5/2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1",
+            "B": "4"
+          },
+          {
+            "A": "-3/2",
+            "B": "-3/2"
+          },
+          {
+            "A": "-5/3",
+            "B": "0"
+          }
+        ],
+        "requirements": [
+          3,
+          3,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_01",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-5",
+              "B": "-4/3"
+            },
+            {
+              "A": "5",
+              "B": "1"
+            },
+            {
+              "A": "2/3",
+              "B": "-2/3"
+            },
+            {
+              "A": "-5/2",
+              "B": "1"
+            }
+          ],
+          [
+            {
+              "A": "-1/2",
+              "B": "-2"
+            },
+            {
+              "A": "-4",
+              "B": "1/2"
+            },
+            {
+              "A": "3",
+              "B": "0"
+            },
+            {
+              "A": "1",
+              "B": "4/3"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1",
+            "B": "0"
+          },
+          {
+            "A": "3/2",
+            "B": "-4/3"
+          }
+        ],
+        "requirements": [
+          28,
+          3
+        ],
+        "robot_skills": [
+          5,
+          5,
+          10,
+          19
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_02",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": false
+          },
+          {
+            "A": true,
+            "B": false
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "2",
+              "B": "-1/3"
+            },
+            {
+              "A": "4",
+              "B": "3"
+            },
+            {
+              "A": "-5/2",
+              "B": "-1"
+            },
+            {
+              "A": "0",
+              "B": "-4"
+            }
+          ],
+          [
+            {
+              "A": "5",
+              "B": "-2"
+            },
+            {
+              "A": "-3/2",
+              "B": "-4"
+            },
+            {
+              "A": "3/2",
+              "B": "2"
+            },
+            {
+              "A": "-1",
+              "B": "2/3"
+            }
+          ],
+          [
+            {
+              "A": "3/2",
+              "B": "2"
+            },
+            {
+              "A": "5",
+              "B": "-1"
+            },
+            {
+              "A": "-1",
+              "B": "-1/3"
+            },
+            {
+              "A": "3/2",
+              "B": "3/2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-2",
+            "B": "-1/3"
+          },
+          {
+            "A": "-2",
+            "B": "-3"
+          },
+          {
+            "A": "-5/3",
+            "B": "1"
+          }
+        ],
+        "requirements": [
+          3,
+          3,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_03",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "2",
+              "B": "5"
+            },
+            {
+              "A": "0",
+              "B": "4"
+            },
+            {
+              "A": "1",
+              "B": "-1"
+            },
+            {
+              "A": "5",
+              "B": "2"
+            }
+          ],
+          [
+            {
+              "A": "4/3",
+              "B": "4/3"
+            },
+            {
+              "A": "3",
+              "B": "-4/3"
+            },
+            {
+              "A": "1",
+              "B": "1"
+            },
+            {
+              "A": "0",
+              "B": "-5"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "4",
+            "B": "0"
+          },
+          {
+            "A": "-4",
+            "B": "0"
+          }
+        ],
+        "requirements": [
+          28,
+          3
+        ],
+        "robot_skills": [
+          5,
+          5,
+          10,
+          19
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_04",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": false
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "5",
+              "B": "2"
+            },
+            {
+              "A": "1/2",
+              "B": "2"
+            },
+            {
+              "A": "1/2",
+              "B": "-1"
+            },
+            {
+              "A": "5/2",
+              "B": "2"
+            }
+          ],
+          [
+            {
+              "A": "5",
+              "B": "2"
+            },
+            {
+              "A": "-3",
+              "B": "2"
+            },
+            {
+              "A": "0",
+              "B": "3/2"
+            },
+            {
+              "A": "1/2",
+              "B": "-2"
+            }
+          ],
+          [
+            {
+              "A": "1/3",
+              "B": "-5/3"
+            },
+            {
+              "A": "4",
+              "B": "5/3"
+            },
+            {
+              "A": "1",
+              "B": "5/2"
+            },
+            {
+              "A": "-5",
+              "B": "0"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-2/3",
+            "B": "1"
+          },
+          {
+            "A": "2",
+            "B": "-5"
+          },
+          {
+            "A": "-1/2",
+            "B": "1/2"
+          }
+        ],
+        "requirements": [
+          3,
+          3,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_05",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "1",
+              "B": "-1"
+            },
+            {
+              "A": "-1",
+              "B": "-2"
+            },
+            {
+              "A": "-1/3",
+              "B": "-1/2"
+            },
+            {
+              "A": "-2",
+              "B": "1/2"
+            }
+          ],
+          [
+            {
+              "A": "1",
+              "B": "-5"
+            },
+            {
+              "A": "-4",
+              "B": "1"
+            },
+            {
+              "A": "3",
+              "B": "3/2"
+            },
+            {
+              "A": "3/2",
+              "B": "-1"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "2",
+            "B": "-2/3"
+          },
+          {
+            "A": "-4",
+            "B": "2/3"
+          }
+        ],
+        "requirements": [
+          28,
+          3
+        ],
+        "robot_skills": [
+          5,
+          5,
+          10,
+          19
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_06",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": false,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-1/2",
+              "B": "-2"
+            },
+            {
+              "A": "5",
+              "B": "2"
+            },
+            {
+              "A": "4",
+              "B": "5"
+            },
+            {
+              "A": "-4",
+              "B": "5"
+            }
+          ],
+          [
+            {
+              "A": "1/3",
+              "B": "1"
+            },
+            {
+              "A": "-2",
+              "B": "-2/3"
+            },
+            {
+              "A": "1",
+              "B": "5"
+            },
+            {
+              "A": "-3",
+              "B": "-1"
+            }
+          ],
+          [
+            {
+              "A": "0",
+              "B": "-3/2"
+            },
+            {
+              "A": "-4/3",
+              "B": "-2/3"
+            },
+            {
+              "A": "-3/2",
+              "B": "-2/3"
+            },
+            {
+              "A": "-3",
+              "B": "-1"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "0",
+            "B": "1"
+          },
+          {
+            "A": "-5/3",
+            "B": "-5/2"
+          },
+          {
+            "A": "-1",
+            "B": "0"
+          }
+        ],
+        "requirements": [
+          3,
+          3,
+          1
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "zero_choice_cut",
+      "given_cut": null,
+      "id": "seed_zero_choice_cut_07",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-1",
+              "B": "1/2"
+            },
+            {
+              "A": "1/2",
+              "B": "1"
+            },
+            {
+              "A": "-1",
+              "B": "3"
+            },
+            {
+              "A": "3",
+              "B": "1/3"
+            }
+          ],
+          [
+            {
+              "A": "2",
+              "B": "3"
+            },
+            {
+              "A": "-1",
+              "B": "1"
+            },
+            {
+              "A": "-1/2",
+              "B": "1/3"
+            },
+            {
+              "A": "-2",
+              "B": "-1"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-1",
+            "B": "5/3"
+          },
+          {
+            "A": "-4",
+            "B": "0"
+          }
+        ],
+        "requirements": [
+          28,
+          3
+        ],
+        "robot_skills": [
+          5,
+          5,
+          10,
+          19
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "zero_choice_cut",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_00",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-5",
+              "B": "3"
+            },
+            {
+              "A": "-7/2",
+              "B": "1"
+            },
+            {
+              "A": "-4",
+              "B": "-13/3"
+            },
+            {
+              "A": "-7/3",
+              "B": "-9/2"
+            },
+            {
+              "A": "3",
+              "B": "-7/6"
+            },
+            {
+              "A": "8/3",
+              "B": "1/3"
+            }
+          ],
+          [
+            {
+              "A": "-5/2",
+              "B": "-3"
+            },
+            {
+              "A": "-1",
+              "B": "-5"
+            },
+            {
+              "A": "-5",
+              "B": "-2/3"
+            },
+            {
+              "A": "-10/3",
+              "B": "-5/6"
+            },
+            {
+              "A": "8/3",
+              "B": "-2"
+            },
+            {
+              "A": "7/3",
+              "B": "-1/2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/3",
+            "B": "-3"
+          },
+          {
+            "A": "-3/2",
+            "B": "2"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_01",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": false
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "1/2",
+              "B": "-3"
+            },
+            {
+              "A": "11/6",
+              "B": "-1/2"
+            },
+            {
+              "A": "0",
+              "B": "5/2"
+            },
+            {
+              "A": "-2",
+              "B": "5"
+            },
+            {
+              "A": "1/2",
+              "B": "4/3"
+            },
+            {
+              "A": "7/3",
+              "B": "8/3"
+            }
+          ],
+          [
+            {
+              "A": "-1",
+              "B": "3/2"
+            },
+            {
+              "A": "1/3",
+              "B": "4"
+            },
+            {
+              "A": "9/2",
+              "B": "-1"
+            },
+            {
+              "A": "5/2",
+              "B": "3/2"
+            },
+            {
+              "A": "0",
+              "B": "4/3"
+            },
+            {
+              "A": "11/6",
+              "B": "8/3"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/3",
+            "B": "-3"
+          },
+          {
+            "A": "-1/2",
+            "B": "-1"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_02",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": false
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "0",
+              "B": "2/3"
+            },
+            {
+              "A": "-8/3",
+              "B": "-1"
+            },
+            {
+              "A": "1/3",
+              "B": "1/3"
+            },
+            {
+              "A": "-1/3",
+              "B": "19/6"
+            },
+            {
+              "A": "2",
+              "B": "13/6"
+            },
+            {
+              "A": "-3",
+              "B": "-4/3"
+            }
+          ],
+          [
+            {
+              "A": "0",
+              "B": "2/3"
+            },
+            {
+              "A": "-8/3",
+              "B": "-1"
+            },
+            {
+              "A": "1",
+              "B": "-1/3"
+            },
+            {
+              "A": "1/3",
+              "B": "5/2"
+            },
+            {
+              "A": "0",
+              "B": "2"
+            },
+            {
+              "A": "-5",
+              "B": "-3/2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "1/2",
+            "B": "-5/3"
+          },
+          {
+            "A": "-4",
+            "B": "-1/2"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_03",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "0",
+              "B": "-1"
+            },
+            {
+              "A": "5/3",
+              "B": "-1"
+            },
+            {
+              "A": "20/3",
+              "B": "-1/3"
+            },
+            {
+              "A": "16/3",
+              "B": "4/3"
+            },
+            {
+              "A": "-1",
+              "B": "14/3"
+            },
+            {
+              "A": "-2",
+              "B": "7/3"
+            }
+          ],
+          [
+            {
+              "A": "1/3",
+              "B": "-4"
+            },
+            {
+              "A": "2",
+              "B": "-4"
+            },
+            {
+              "A": "17/3",
+              "B": "-5/6"
+            },
+            {
+              "A": "13/3",
+              "B": "5/6"
+            },
+            {
+              "A": "8/3",
+              "B": "7/2"
+            },
+            {
+              "A": "5/3",
+              "B": "7/6"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-1",
+            "B": "-1"
+          },
+          {
+            "A": "5/3",
+            "B": "-3"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_04",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": false
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-13/2",
+              "B": "7/3"
+            },
+            {
+              "A": "-13/2",
+              "B": "10/3"
+            },
+            {
+              "A": "-11/6",
+              "B": "13/3"
+            },
+            {
+              "A": "1/2",
+              "B": "1/3"
+            },
+            {
+              "A": "2/3",
+              "B": "3/2"
+            },
+            {
+              "A": "-1",
+              "B": "2"
+            }
+          ],
+          [
+            {
+              "A": "-14/3",
+              "B": "1/3"
+            },
+            {
+              "A": "-14/3",
+              "B": "4/3"
+            },
+            {
+              "A": "1/6",
+              "B": "-1"
+            },
+            {
+              "A": "5/2",
+              "B": "-5"
+            },
+            {
+              "A": "5",
+              "B": "-9/2"
+            },
+            {
+              "A": "10/3",
+              "B": "-4"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "2",
+            "B": "-1/2"
+          },
+          {
+            "A": "-4",
+            "B": "1"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_05",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": false,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "-7/3",
+              "B": "-4/3"
+            },
+            {
+              "A": "-13/3",
+              "B": "-3/2"
+            },
+            {
+              "A": "2/3",
+              "B": "1/3"
+            },
+            {
+              "A": "-5/6",
+              "B": "-14/3"
+            },
+            {
+              "A": "-5/2",
+              "B": "-10/3"
+            },
+            {
+              "A": "-7/6",
+              "B": "-4/3"
+            }
+          ],
+          [
+            {
+              "A": "-3/2",
+              "B": "-17/6"
+            },
+            {
+              "A": "-7/2",
+              "B": "-3"
+            },
+            {
+              "A": "4",
+              "B": "2"
+            },
+            {
+              "A": "5/2",
+              "B": "-3"
+            },
+            {
+              "A": "-3",
+              "B": "-4"
+            },
+            {
+              "A": "-5/3",
+              "B": "-2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-1/3",
+            "B": "-1"
+          },
+          {
+            "A": "-3/2",
+            "B": "-1"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_06",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "7/3",
+              "B": "-6"
+            },
+            {
+              "A": "-13/6",
+              "B": "-6"
+            },
+            {
+              "A": "5/3",
+              "B": "8/3"
+            },
+            {
+              "A": "1/3",
+              "B": "3"
+            },
+            {
+              "A": "-7/2",
+              "B": "3"
+            },
+            {
+              "A": "5/2",
+              "B": "3"
+            }
+          ],
+          [
+            {
+              "A": "5/2",
+              "B": "3"
+            },
+            {
+              "A": "-2",
+              "B": "3"
+            },
+            {
+              "A": "-1/3",
+              "B": "-1/3"
+            },
+            {
+              "A": "-5/3",
+              "B": "0"
+            },
+            {
+              "A": "-6",
+              "B": "3"
+            },
+            {
+              "A": "0",
+              "B": "3"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "0",
+            "B": "-2"
+          },
+          {
+            "A": "2",
+            "B": "-1"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    },
+    {
+      "analytic": null,
+      "deadlines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generation_family": "positive_choice_additive",
+      "given_cut": null,
+      "id": "seed_positive_choice_additive_07",
+      "known_lexicographic_expectation": null,
+      "origin": "seeded",
+      "problem": {
+        "availability": [
+          {
+            "A": true,
+            "B": true
+          },
+          {
+            "A": true,
+            "B": true
+          }
+        ],
+        "c": [
+          [
+            {
+              "A": "0",
+              "B": "-9/2"
+            },
+            {
+              "A": "2",
+              "B": "-3/2"
+            },
+            {
+              "A": "3/2",
+              "B": "7/2"
+            },
+            {
+              "A": "3",
+              "B": "5/2"
+            },
+            {
+              "A": "0",
+              "B": "-1"
+            },
+            {
+              "A": "7/2",
+              "B": "-4/3"
+            }
+          ],
+          [
+            {
+              "A": "-9/2",
+              "B": "-2"
+            },
+            {
+              "A": "-5/2",
+              "B": "1"
+            },
+            {
+              "A": "-17/6",
+              "B": "4/3"
+            },
+            {
+              "A": "-4/3",
+              "B": "1/3"
+            },
+            {
+              "A": "-17/6",
+              "B": "7/3"
+            },
+            {
+              "A": "2/3",
+              "B": "2"
+            }
+          ]
+        ],
+        "d": [
+          {
+            "A": "-5",
+            "B": "0"
+          },
+          {
+            "A": "3/2",
+            "B": "-5/2"
+          }
+        ],
+        "requirements": [
+          3,
+          3
+        ],
+        "robot_skills": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "runs": [
+          {
+            "length": 1,
+            "type": "A"
+          },
+          {
+            "length": 1,
+            "type": "B"
+          },
+          {
+            "length": 1,
+            "type": "A"
+          }
+        ]
+      },
+      "seed": 20261014,
+      "tags": [
+        "positive_choice_additive",
+        "signed_rational",
+        "two_types"
+      ]
+    }
+  ],
+  "fixed_count": 15,
+  "protocol": "raw-e2e-20261014-v1",
+  "seed": 20261014,
+  "seeded_count": 24
+}

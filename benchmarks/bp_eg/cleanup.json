@@ -1,0 +1,1 @@
+{"scope":"Owned processes whose cwd or executable is within this dedicated experiment root; excludes inspection process and its parent chain.","lingering_count":0,"processes":[],"tmp_files":0,"utc":"2026-12-09T08:54:36.641795+00:00"}

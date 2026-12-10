@@ -1,0 +1,4 @@
+g++ -O3 -std=c++20 -I"../cpp" robust_rf.cpp -lboost_json -o robust_rf
+python3 wide_headers.py "../cpp" build/wide
+touch build/wide/headers.stamp
+g++ -O3 -std=c++20 -DROBUST_WIDE -Ibuild/wide robust_rf.cpp -lboost_json -o robust_rf_wide

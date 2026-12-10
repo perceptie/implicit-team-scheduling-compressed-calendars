@@ -1,0 +1,55 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmp32ugx2rj/f8f0aa8244a247f19e33e357d0890db5-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmp32ugx2rj/f8f0aa8244a247f19e33e357d0890db5-pulp.mst -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 410922 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmp32ugx2rj/f8f0aa8244a247f19e33e357d0890db5-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 1282 COLUMNS
+At line 7156 RHS
+At line 8434 BOUNDS
+At line 9195 ENDATA
+Problem MODEL has 1277 rows, 760 columns and 3908 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmp32ugx2rj/f8f0aa8244a247f19e33e357d0890db5-pulp.mst.
+MIPStart values read for 760 variables.
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 410922
+Continuous objective value is -18 - 0.02 seconds
+Cgl0003I 84 fixed, 0 tightened bounds, 88 strengthened rows, 1608 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 35 strengthened rows, 245 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 153 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 85 strengthened rows, 6 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 20 strengthened rows, 75 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 20 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 0 strengthened rows, 44 substitutions
+Cgl0004I processed model has 345 rows, 280 columns (280 integer (280 of which binary)) and 1396 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost -12
+Cbc0012I Integer solution of -12 found by Reduced search after 0 iterations and 0 nodes (0.19 seconds)
+Cbc0012I Integer solution of -18 found by DiveCoefficient after 0 iterations and 0 nodes (0.19 seconds)
+Cbc0001I Search completed - best objective -18, took 0 iterations and 0 nodes (0.20 seconds)
+Cbc0035I Maximum depth 0, 91 variables fixed on reduced cost
+Cuts at root node changed objective from -18 to -18
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                -18.00000000
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             0.21
+Time (Wallclock seconds):       0.22
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.22   (Wallclock seconds):       0.23
+

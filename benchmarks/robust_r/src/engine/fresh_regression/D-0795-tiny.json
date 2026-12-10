@@ -1,0 +1,332 @@
+[
+ {
+  "id": "D-0795-tiny",
+  "model": "r1",
+  "g": 0,
+  "examined_plans": 1024,
+  "brute": [
+   120,
+   120
+  ],
+  "dp": [
+   120,
+   120
+  ],
+  "cbc": 120,
+  "cbc_status": "optimal",
+  "cpp": [
+   120,
+   120
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r1",
+  "g": 1,
+  "examined_plans": 1024,
+  "brute": [
+   120,
+   120
+  ],
+  "dp": [
+   120,
+   120
+  ],
+  "cbc": 120,
+  "cbc_status": "optimal",
+  "cpp": [
+   120,
+   120
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r1",
+  "g": 2,
+  "examined_plans": 1024,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r1",
+  "g": 3,
+  "examined_plans": 1024,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r1",
+  "g": 5,
+  "examined_plans": 1024,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r2",
+  "g": 0,
+  "examined_plans": 1024,
+  "brute": [
+   120,
+   120
+  ],
+  "dp": [
+   120,
+   120
+  ],
+  "cbc": 120,
+  "cbc_status": "optimal",
+  "cpp": [
+   120,
+   120
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r2",
+  "g": 1,
+  "examined_plans": 1024,
+  "brute": [
+   131,
+   121
+  ],
+  "dp": [
+   131,
+   121
+  ],
+  "cbc": 131,
+  "cbc_status": "optimal",
+  "cpp": [
+   131,
+   121
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r2",
+  "g": 2,
+  "examined_plans": 1024,
+  "brute": [
+   141,
+   121
+  ],
+  "dp": [
+   141,
+   121
+  ],
+  "cbc": 141,
+  "cbc_status": "optimal",
+  "cpp": [
+   141,
+   121
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r2",
+  "g": 3,
+  "examined_plans": 1024,
+  "brute": [
+   148,
+   121
+  ],
+  "dp": [
+   148,
+   121
+  ],
+  "cbc": 148,
+  "cbc_status": "optimal",
+  "cpp": [
+   148,
+   121
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "r2",
+  "g": 5,
+  "examined_plans": 1024,
+  "brute": [
+   151,
+   120
+  ],
+  "dp": [
+   151,
+   120
+  ],
+  "cbc": 151,
+  "cbc_status": "optimal",
+  "cpp": [
+   151,
+   120
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "multi",
+  "g": 0,
+  "examined_plans": 1024,
+  "brute": [
+   120,
+   120
+  ],
+  "dp": [
+   120,
+   120
+  ],
+  "cbc": 120,
+  "cbc_status": "optimal",
+  "cpp": [
+   120,
+   120
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "multi",
+  "g": 1,
+  "examined_plans": 1024,
+  "brute": [
+   131,
+   121
+  ],
+  "dp": [
+   131,
+   121
+  ],
+  "cbc": 131,
+  "cbc_status": "optimal",
+  "cpp": [
+   131,
+   121
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "multi",
+  "g": 2,
+  "examined_plans": 1024,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "multi",
+  "g": 3,
+  "examined_plans": 1024,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "D-0795-tiny",
+  "model": "multi",
+  "g": 5,
+  "examined_plans": 1024,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ }
+]

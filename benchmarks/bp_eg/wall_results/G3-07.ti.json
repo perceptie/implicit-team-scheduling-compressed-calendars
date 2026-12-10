@@ -1,0 +1,22 @@
+{
+  "status": "TIME_LIMIT",
+  "cbc_clock_stop": true,
+  "elapsed_seconds": 60.17537229601294,
+  "variables": 11070,
+  "cbc_allocated_s": 56.906003866984975,
+  "cutoff_log_bytes": 10056,
+  "clock_stop_delta_s": 0.0001914320164360106,
+  "method": "ti",
+  "instance": "G3-07",
+  "cpu": [
+    24
+  ],
+  "budget_s": 60,
+  "wall_s": 60.175686620990746,
+  "input_plant_sha256": "ac4981b51b9ad8fdad0694e872e9a4cd60ebf55e829c37f0557bd73bfbeb3a09",
+  "cbc_result": null,
+  "logged_incumbents": [
+    "113"
+  ],
+  "clock_cutoff": true
+}
