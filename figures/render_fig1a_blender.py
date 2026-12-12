@@ -15,16 +15,16 @@ scene = bpy.context.scene
 # Render engine: Cycles CPU (deterministic, clean studio contact shadows, transparent RGBA)
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.cycles.samples = 64
+scene.cycles.samples = 36
 scene.cycles.use_denoising = True
 scene.cycles.max_bounces = 4
 scene.cycles.diffuse_bounces = 2
 scene.cycles.glossy_bounces = 2
 scene.cycles.transparent_max_bounces = 4
-scene.cycles.seed = 20261209
+scene.cycles.seed = 2718
 
-scene.render.resolution_x = 1800
-scene.render.resolution_y = 1240
+scene.render.resolution_x = 1620
+scene.render.resolution_y = 1340
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = "PNG"
@@ -68,15 +68,15 @@ def make_matte_mat(name, hex_color, roughness=0.72, specular=0.25):
     return mat
 
 
-# P1 Classic Elsevier OR palette + sculpted architectural cool-gray neutrals
+# Inspection palette + sculpted architectural cool-gray neutrals
 mat_station_base = make_matte_mat("StationBase", "#B8C2CE", roughness=0.78, specular=0.18)
 mat_station_top = make_matte_mat("StationTop", "#D8DFE8", roughness=0.72, specular=0.18)
 mat_station_trim = make_matte_mat("StationTrim", "#6C7887", roughness=0.68, specular=0.25)
 mat_body_light = make_matte_mat("BodyLight", "#B5C0CC", roughness=0.66, specular=0.26)
-mat_navy = make_matte_mat("P1Navy", "#1B3457", roughness=0.62, specular=0.28)
+mat_navy = make_matte_mat("P1Navy", "#203F5A", roughness=0.62, specular=0.28)
 mat_slate = make_matte_mat("P1Slate", "#404852", roughness=0.72, specular=0.22)
-mat_ochre = make_matte_mat("P1Ochre", "#BF842F", roughness=0.64, specular=0.26)
-mat_teal = make_matte_mat("P1Teal", "#298981", roughness=0.62, specular=0.28)
+mat_ochre = make_matte_mat("P1Ochre", "#CF592E", roughness=0.64, specular=0.26)
+mat_teal = make_matte_mat("P1Teal", "#007D78", roughness=0.62, specular=0.28)
 mat_wheel = make_matte_mat("WheelDark", "#252B33", roughness=0.82, specular=0.12)
 mat_floor_pad = make_matte_mat("FloorPad", "#CFD7E0", roughness=0.86, specular=0.06)
 
@@ -208,25 +208,38 @@ def build_robot_q(name, cx, cy, rot_z=-0.18):
     probe.parent = parent
 
 
-# Place all 5 objects cleanly with generous separation for isometric clarity
-build_station_u(-1.32, 0.85)
-build_station_v(1.32, 0.85)
 
-build_robot_p("Robot_p1", -1.62, -0.82, is_backup=False, rot_z=0.15)
-build_robot_p("Robot_p2", -0.05, -1.02, is_backup=True, rot_z=0.02)
-build_robot_q("Robot_q1", 1.62, -0.78, rot_z=-0.20)
-
+# Two facing inspection bays and a shared reserve on a marked apron.
+for i,(x,station,band) in enumerate([(-1.1,build_station_u,mat_navy),(1.1,build_station_v,mat_teal)]):
+    add_beveled_box(f"Bay_{i}", (x,0.16,0.008), (2.06,3.14,0.035), mat_station_top, bevel=0.016)
+    station(x,0.82)
+    for y in (-0.9,-0.54,-0.18):
+        for offset in (-0.55,0.55):
+            add_beveled_box(f"DockMark_{i}", (x+offset,y,0.031), (0.040,0.25,0.015), band, bevel=0.003)
+    add_beveled_box(f"ServiceLine_{i}", (x,-1.26,0.042), (1.12,0.048,0.022), band, bevel=0.006)
+    for a in (-0.82,0.82):
+        add_cylinder("Post", (x+a,1.4,0.185),0.055,0.32,mat_station_trim)
+        add_cylinder("Light", (x+a,1.4,0.365),0.057,0.065,band)
+add_beveled_box("Reserve pad", (0,-1.62,0.020), (1.12,0.94,0.045),mat_station_base,bevel=0.018)
+add_beveled_box("Reserve line", (0,-2.02,0.056), (0.97,0.045,0.018),mat_ochre,bevel=0.006)
+build_robot_p("Robot_p1", -1.1, -0.54, rot_z=0)
+build_robot_p("Robot_p2", 0, -1.6, is_backup=True, rot_z=0)
+build_robot_q("Robot_q1", 1.1, -0.54, rot_z=0)
+for obj in bpy.context.collection.objects:
+    if obj.type == 'EMPTY':
+        obj.location.z = 0.045
+        obj.scale *= 1.18
 
 # Orthographic isometric studio camera
 cam_data = bpy.data.cameras.new("IsoCam")
 cam_data.type = "ORTHO"
-cam_data.ortho_scale = 5.75
+cam_data.ortho_scale = 5.16
 cam_obj = bpy.data.objects.new("IsoCam", cam_data)
 bpy.context.collection.objects.link(cam_obj)
 scene.camera = cam_obj
 
-cam_pos = Vector((6.2, -7.2, 6.6))
-target = Vector((0.02, 0.08, 0.36))
+cam_pos = Vector((2.35, -9.2, 8.4))
+target = Vector((0.0, 0.0, 0.34))
 cam_obj.location = cam_pos
 direction = target - cam_pos
 cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()

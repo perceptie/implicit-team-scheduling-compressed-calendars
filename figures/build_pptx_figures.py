@@ -1,618 +1,244 @@
-"""
-Native PowerPoint Vector Figure Builder (Figs. 1, 2, 3).
-Produces editable .pptx masters (exact 6.50 in = 468.0 pt width, Times New Roman)
-and exports them cleanly to vector PDF via LibreOffice Impress headless.
+"""Edit the four method exhibits in PowerPoint or regenerate them here.
+Coordinates are physical PDF points on a 6.5 inch artboard.
 """
 import os
-import shutil
+import json
+import re
 import subprocess
+import tempfile
+from pathlib import Path
 from pptx import Presentation
-from pptx.util import Inches, Pt
+from pptx.util import Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
 from pptx.oxml.xmlchemy import OxmlElement
 
-from pathlib import Path
-OUT_DIR = str(Path(__file__).resolve().parent)
-PDF_DIR = os.path.join(OUT_DIR, "pdf")
-os.makedirs(PDF_DIR, exist_ok=True)
-SOFFICE = os.environ.get("SOFFICE_BIN", shutil.which("soffice") or "/Applications/LibreOffice.app/Contents/MacOS/soffice")
-SCENE_PNG = os.path.join(OUT_DIR, "fig1a_scene.png")
-
-# P1 Classic Elsevier OR Palette (identical to Figs. 4-7)
-NAVY = RGBColor(0x1B, 0x34, 0x57)
-SLATE = RGBColor(0x40, 0x48, 0x52)
-OCHRE = RGBColor(0xBF, 0x84, 0x2F)
-TEAL = RGBColor(0x29, 0x89, 0x81)
-CRIMSON = RGBColor(0xA6, 0x4A, 0x59)
-INK = RGBColor(0x20, 0x21, 0x24)
-MUTED = RGBColor(0x5F, 0x67, 0x70)
-BORDER = RGBColor(0xB8, 0xC2, 0xCC)
-BG_NAVY = RGBColor(0xEB, 0xF0, 0xF6)
-BG_SLATE = RGBColor(0xF3, 0xF5, 0xF7)
-BG_OCHRE = RGBColor(0xFB, 0xF3, 0xE4)
-BG_TEAL = RGBColor(0xE8, 0xF4, 0xF2)
-BG_CRIMSON = RGBColor(0xFA, 0xEC, 0xEE)
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-FONT_NAME = "Times New Roman"
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "pdf" if (ROOT / "pdf").exists() else ROOT
+INK, BLUE, TEAL, RUST = "192D40", "203F5A", "00736F", "AF431E"
+PALE, MINT, SAND, WHITE = "E8F0F6", "DFF2EE", "FAE9DF", "FFFFFF"
+GREY, LIGHT = "506578", "B2C2CC"
+rgb = RGBColor.from_string
 
 
-def new_deck(height_in):
-    prs = Presentation()
-    prs.slide_width = Inches(6.50)
-    prs.slide_height = Inches(height_in)
-    blank_layout = prs.slide_layouts[6]
-    slide = prs.slides.add_slide(blank_layout)
-    bg = slide.background
-    fill = bg.fill
-    fill.solid()
-    fill.fore_color.rgb = WHITE
-    return prs, slide
+class Exhibit:
+    def __init__(self, name, h):
+        self.name = name
+        self.p = Presentation()
+        self.p.slide_width, self.p.slide_height = Pt(468), Pt(h)
+        self.p.core_properties.author = "Zixi Wang and Weimin Wu"
+        self.p.core_properties.title = name.replace("_", " ")
+        self.p.core_properties.comments = ""
+        self.sh = self.p.slides.add_slide(self.p.slide_layouts[6]).shapes
 
-
-def disable_shadow(shape):
-    shape.shadow.inherit = False
-    spPr = shape._element.spPr
-    effectLst = spPr.find("{http://schemas.openxmlformats.org/drawingml/2006/main}effectLst")
-    if effectLst is not None:
-        spPr.remove(effectLst)
-    spPr.append(OxmlElement("a:effectLst"))
-    # Zero out theme effectRef so LibreOffice Impress never adds drop shadows
-    style = shape._element.find("{http://schemas.openxmlformats.org/presentationml/2006/main}style")
-    if style is not None:
-        eff = style.find("{http://schemas.openxmlformats.org/drawingml/2006/main}effectRef")
-        if eff is not None:
-            eff.set("idx", "0")
-
-
-def set_line_dash(shape, dash_val):
-    """dash_val: 'dash', 'sysDot', 'dashDot', 'solid'."""
-    ln = shape.line._get_or_add_ln()
-    prst = OxmlElement("a:prstDash")
-    prst.set("val", dash_val)
-    ln.append(prst)
-
-
-def set_arrow(connector, tail=True, head=False, size="med"):
-    """Attach clean triangular arrowhead to connector."""
-    ln = connector.line._get_or_add_ln()
-    if tail:
-        t = OxmlElement("a:tailEnd")
-        t.set("type", "triangle")
-        t.set("w", size)
-        t.set("len", size)
-        ln.append(t)
-    if head:
-        h = OxmlElement("a:headEnd")
-        h.set("type", "triangle")
-        h.set("w", size)
-        h.set("len", size)
-        ln.append(h)
-
-
-def add_text(slide, x, y, w, h, lines, size=8.0, bold=False, italic=False,
-             color=INK, align=PP_ALIGN.LEFT, valign=MSO_ANCHOR.MIDDLE,
-             margin=(0.02, 0.02, 0.01, 0.01)):
-    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    tf.vertical_anchor = valign
-    tf.margin_left = Inches(margin[0])
-    tf.margin_right = Inches(margin[1])
-    tf.margin_top = Inches(margin[2])
-    tf.margin_bottom = Inches(margin[3])
-    if isinstance(lines, str):
-        lines = [lines]
-    for idx, spec in enumerate(lines):
-        p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
-        p.alignment = align
-        p.space_before = Pt(0)
-        p.space_after = Pt(0)
-        if isinstance(spec, str):
-            r = p.add_run()
-            r.text = spec
-            r.font.name = FONT_NAME
-            r.font.size = Pt(size)
-            r.font.bold = bold
-            r.font.italic = italic
-            r.font.color.rgb = color
-        else:
-            # list of run dicts: [{"text":..., "bold":..., "italic":..., "color":..., "size":...}]
-            for rd in spec:
+    def text(self, x, y, w, h, label, pt=9, color=INK, bold=False, left=False, italic=False):
+        shape = self.sh.add_textbox(Pt(x), Pt(y), Pt(w), Pt(h))
+        shape.name = label
+        f = shape.text_frame
+        f.word_wrap = False
+        f.auto_size = MSO_AUTO_SIZE.NONE
+        f.vertical_anchor = MSO_ANCHOR.MIDDLE
+        f.margin_left = f.margin_top = f.margin_right = f.margin_bottom = 0
+        for i, line in enumerate(label.splitlines()):
+            p = f.add_paragraph() if i else f.paragraphs[0]
+            p.alignment = PP_ALIGN.LEFT if left else PP_ALIGN.CENTER
+            p.space_before = p.space_after = Pt(0)
+            for word in re.split(r"(\b[uvxpqK]\b)", line):
+                if not word:
+                    continue
                 r = p.add_run()
-                r.text = rd["text"]
-                r.font.name = FONT_NAME
-                r.font.size = Pt(rd.get("size", size))
-                r.font.bold = rd.get("bold", bold)
-                r.font.italic = rd.get("italic", italic)
-                r.font.color.rgb = rd.get("color", color)
-    return tb
-
-
-def add_box(slide, x, y, w, h, lines=None, fill=WHITE, edge=SLATE, lw=0.75,
-            shape_type=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.08, dash=None,
-            size=8.0, bold=False, color=INK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE,
-            margin=(0.04, 0.04, 0.02, 0.02)):
-    sh = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
-    disable_shadow(sh)
-    if shape_type == MSO_SHAPE.ROUNDED_RECTANGLE and len(sh.adjustments) > 0:
-        sh.adjustments[0] = radius
-    if fill is None:
-        sh.fill.background()
-    else:
-        sh.fill.solid()
-        sh.fill.fore_color.rgb = fill
-    if edge is None:
-        sh.line.fill.background()
-    else:
-        sh.line.color.rgb = edge
-        sh.line.width = Pt(lw)
-        if dash:
-            set_line_dash(sh, dash)
-    if lines is not None:
-        tf = sh.text_frame
-        tf.word_wrap = True
-        tf.vertical_anchor = valign
-        tf.margin_left = Inches(margin[0])
-        tf.margin_right = Inches(margin[1])
-        tf.margin_top = Inches(margin[2])
-        tf.margin_bottom = Inches(margin[3])
-        if isinstance(lines, str):
-            lines = [lines]
-        for idx, spec in enumerate(lines):
-            p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
-            p.alignment = align
-            p.space_before = Pt(0)
-            p.space_after = Pt(0)
-            if isinstance(spec, str):
-                r = p.add_run()
-                r.text = spec
-                r.font.name = FONT_NAME
-                r.font.size = Pt(size)
+                r.text = word
+                r.font.name = "Arial"
+                r.font.size = Pt(pt)
+                r.font.color.rgb = rgb(color)
                 r.font.bold = bold
-                r.font.color.rgb = color
-            else:
-                for rd in spec:
-                    r = p.add_run()
-                    r.text = rd["text"]
-                    r.font.name = FONT_NAME
-                    r.font.size = Pt(rd.get("size", size))
-                    r.font.bold = rd.get("bold", bold)
-                    r.font.italic = rd.get("italic", False)
-                    r.font.color.rgb = rd.get("color", color)
-    return sh
-
-
-def add_line(slide, x1, y1, x2, y2, color=SLATE, lw=0.85, arrow_end=False, arrow_start=False, dash=None, arrow_size="sm"):
-    c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
-    disable_shadow(c)
-    c.line.color.rgb = color
-    c.line.width = Pt(lw)
-    if dash:
-        set_line_dash(c, dash)
-    if arrow_end or arrow_start:
-        set_arrow(c, tail=arrow_end, head=arrow_start, size=arrow_size)
-    return c
-
-
-def add_polyline_arrow(slide, pts, color=SLATE, lw=0.80, dash=None, arrow_end=True, arrow_size="sm"):
-    """Draw orthogonal routed arrow from sequence of (x, y) inch points."""
-    for i in range(len(pts) - 1):
-        x1, y1 = pts[i]
-        x2, y2 = pts[i + 1]
-        is_last = (i == len(pts) - 2)
-        add_line(slide, x1, y1, x2, y2, color=color, lw=lw, dash=dash,
-                 arrow_end=(arrow_end and is_last), arrow_size=arrow_size)
-
-
-def export_pdf_and_png(pptx_path, pdf_stem):
-    subprocess.run(
-        [SOFFICE, "--headless", "--convert-to", "pdf:impress_pdf_Export", "--outdir", PDF_DIR, pptx_path],
-        check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-    )
-    generated_pdf = os.path.join(PDF_DIR, os.path.splitext(os.path.basename(pptx_path))[0] + ".pdf")
-    target_pdf = os.path.join(PDF_DIR, f"{pdf_stem}.pdf")
-    if generated_pdf != target_pdf:
-        os.replace(generated_pdf, target_pdf)
-    print(f"Exported {target_pdf}")
-
-
-# ==============================================================================
-# FIG. 1 (Option 1A): Blender 3D Studio Scene + Native PPTX Theorem 1(a) Mechanism
-# ==============================================================================
-def build_fig1():
-    prs, slide = new_deck(2.42)
-
-    # Panel Titles (9 pt bold Times New Roman, 0-based slot h = 0 for H = 1)
-    add_text(slide, 0.08, 0.04, 2.95, 0.22, [
-        [{"text": "(a) Synchronized mission (single slot ", "bold": True},
-         {"text": "h", "bold": True, "italic": True},
-         {"text": " = 0)", "bold": True}],
-    ], size=9.0, color=INK)
-    add_text(slide, 3.16, 0.04, 3.26, 0.22, "(b) Eligibility path and physical-copy costs (Theorem 1a)",
-             size=9.0, bold=True, color=INK)
-
-    # Subtle vertical divider between panels
-    add_line(slide, 3.06, 0.08, 3.06, 2.34, color=BORDER, lw=0.55)
-
-    # --- Panel (a): Embed Blender 3D Scene (1800 x 1240 => aspect 1.4516) ---
-    # Width 2.84 in -> Height 1.956 in placed cleanly at (0.10, 0.34)
-    slide.shapes.add_picture(SCENE_PNG, Inches(0.10), Inches(0.36), width=Inches(2.84))
-
-    # Crisp minimal callouts over white margins of Blender scene (zero silhouette overlap!)
-    # Top bracket "Same slot h = 1" spanning both stations
-    add_line(slide, 1.00, 0.36, 2.52, 0.36, color=NAVY, lw=0.65)
-    add_line(slide, 1.00, 0.36, 1.00, 0.42, color=NAVY, lw=0.65)
-    add_line(slide, 2.52, 0.36, 2.52, 0.42, color=NAVY, lw=0.65)
-    add_box(slide, 1.38, 0.26, 0.76, 0.19, "Same slot", fill=WHITE, edge=None, size=8.0, bold=True, color=NAVY, margin=(0.01,0.01,0.0,0.0))
-
-    # Station labels with crisp leader stubs
-    add_text(slide, 0.10, 0.43, 0.94, 0.34, [
-        [{"text": "Station ", "bold": True}, {"text": "u", "bold": True, "italic": True}],
-        [{"text": "needs ", "color": MUTED}, {"text": "p", "bold": True, "italic": True, "color": NAVY}],
-    ], size=8.0, color=INK)
-    add_line(slide, 0.88, 0.60, 1.12, 0.68, color=SLATE, lw=0.55)
-
-    add_text(slide, 2.02, 0.43, 1.00, 0.34, [
-        [{"text": "Station ", "bold": True}, {"text": "v", "bold": True, "italic": True}],
-        [{"text": "needs ", "color": MUTED}, {"text": "p", "bold": True, "italic": True, "color": NAVY}, {"text": " or ", "color": MUTED}, {"text": "q", "bold": True, "italic": True, "color": TEAL}],
-    ], size=8.0, align=PP_ALIGN.RIGHT, color=INK)
-    add_line(slide, 2.45, 0.78, 2.34, 0.98, color=SLATE, lw=0.55)
-
-    # Robot copy labels positioned cleanly beneath each robot in open white floor space
-    add_text(slide, 0.08, 1.56, 0.88, 0.34, [
-        [{"text": "p₁", "bold": True, "color": NAVY}],
-        [{"text": "fee = 0", "color": MUTED}],
-    ], size=8.0, align=PP_ALIGN.CENTER)
-
-    add_text(slide, 0.78, 1.94, 0.88, 0.34, [
-        [{"text": "p₂", "bold": True, "color": OCHRE}],
-        [{"text": "fee = K", "color": OCHRE, "bold": True}],
-    ], size=8.0, align=PP_ALIGN.CENTER)
-
-    add_text(slide, 1.88, 1.98, 0.95, 0.34, [
-        [{"text": "q₁", "bold": True, "color": TEAL}],
-        [{"text": "fee = 1", "color": TEAL, "bold": True}],
-    ], size=8.0, align=PP_ALIGN.CENTER)
-
-    # --- Panel (b) Top: Crisp Undirected Bipartite Eligibility Path u — p — v — q ---
-    add_text(slide, 3.18, 0.28, 3.20, 0.18, "Eligibility graph (tasks = squares, profiles = circles):",
-             size=8.0, color=MUTED)
-
-    cy = 0.67
-    xs = [3.50, 4.35, 5.20, 6.05]
-    # Undirected edges first (behind nodes)
-    add_line(slide, xs[0] + 0.16, cy, xs[1] - 0.16, cy, color=SLATE, lw=0.90)
-    add_line(slide, xs[1] + 0.16, cy, xs[2] - 0.16, cy, color=SLATE, lw=0.90)
-    add_line(slide, xs[2] + 0.16, cy, xs[3] - 0.16, cy, color=SLATE, lw=0.90)
-
-    # Nodes: u (square), p (circle), v (square), q (circle)
-    add_box(slide, xs[0] - 0.16, cy - 0.16, 0.32, 0.32, [[{"text": "u", "bold": True, "italic": True}]],
-            fill=BG_SLATE, edge=SLATE, lw=0.85, shape_type=MSO_SHAPE.RECTANGLE, size=8.5, color=INK)
-    add_box(slide, xs[1] - 0.16, cy - 0.16, 0.32, 0.32, [[{"text": "p", "bold": True, "italic": True, "color": WHITE}]],
-            fill=NAVY, edge=NAVY, lw=0.85, shape_type=MSO_SHAPE.OVAL, size=8.5)
-    add_box(slide, xs[2] - 0.16, cy - 0.16, 0.32, 0.32, [[{"text": "v", "bold": True, "italic": True}]],
-            fill=BG_SLATE, edge=SLATE, lw=0.85, shape_type=MSO_SHAPE.RECTANGLE, size=8.5, color=INK)
-    add_box(slide, xs[3] - 0.16, cy - 0.16, 0.32, 0.32, [[{"text": "q", "bold": True, "italic": True, "color": WHITE}]],
-            fill=TEAL, edge=TEAL, lw=0.85, shape_type=MSO_SHAPE.OVAL, size=8.5)
-
-    # Micro annotations under profiles
-    add_text(slide, xs[1] - 0.38, 0.85, 0.76, 0.16, "2 copies", size=8.0, color=NAVY, align=PP_ALIGN.CENTER)
-    add_text(slide, xs[3] - 0.38, 0.85, 0.76, 0.16, "1 copy", size=8.0, color=TEAL, align=PP_ALIGN.CENTER)
-
-    # --- Panel (b) Bottom: Side-by-Side Physical-Copy Occupancy Table ---
-    tx, ty = 3.18, 1.07
-    col_ws = [1.14, 1.04, 1.04]
-    row_hs = [0.24, 0.25, 0.25, 0.25, 0.27]
-
-    # Header bar
-    headers = ["Physical copy (fee)", "Team-first (v→p)", "Joint (v→q)"]
-    hdr_colors = [INK, CRIMSON, NAVY]
-    cx = tx
-    for cw, htxt, hcol in zip(col_ws, headers, hdr_colors):
-        add_box(slide, cx, ty, cw, row_hs[0], htxt, fill=BG_SLATE, edge=None,
-                shape_type=MSO_SHAPE.RECTANGLE, size=8.0, bold=True, color=hcol, margin=(0.02,0.02,0.0,0.0))
-        cx += cw
-    add_line(slide, tx, ty, tx + sum(col_ws), ty, color=INK, lw=0.85)
-    add_line(slide, tx, ty + row_hs[0], tx + sum(col_ws), ty + row_hs[0], color=SLATE, lw=0.65)
-
-    # Data rows
-    rows_data = [
-        ("p₁  (fee = 0)", "u  (0)", "u  (0)", WHITE, WHITE, INK, INK),
-        ("p₂  (fee = K)", "v  (K)", "—", BG_OCHRE, WHITE, OCHRE, MUTED),
-        ("q₁  (fee = 1)", "—", "v  (1)", WHITE, BG_TEAL, MUTED, TEAL),
-    ]
-    ry = ty + row_hs[0]
-    for idx, (c0, c1, c2, f1, f2, col1, col2) in enumerate(rows_data):
-        rh = row_hs[idx + 1]
-        add_box(slide, tx, ry, col_ws[0], rh, c0, fill=WHITE, edge=None,
-                shape_type=MSO_SHAPE.RECTANGLE, size=8.0, color=INK, align=PP_ALIGN.LEFT, margin=(0.05,0.02,0.0,0.0))
-        add_box(slide, tx + col_ws[0], ry, col_ws[1], rh, c1, fill=f1, edge=None,
-                shape_type=MSO_SHAPE.RECTANGLE, size=8.0, bold=(f1 != WHITE), color=col1, margin=(0.02,0.02,0.0,0.0))
-        add_box(slide, tx + col_ws[0] + col_ws[1], ry, col_ws[2], rh, c2, fill=f2, edge=None,
-                shape_type=MSO_SHAPE.RECTANGLE, size=8.0, bold=(f2 != WHITE), color=col2, margin=(0.02,0.02,0.0,0.0))
-        ry += rh
-        add_line(slide, tx, ry, tx + sum(col_ws), ry, color=BORDER, lw=0.45)
-
-    # Total row
-    rh = row_hs[4]
-    add_line(slide, tx, ry, tx + sum(col_ws), ry, color=SLATE, lw=0.65)
-    add_box(slide, tx, ry, col_ws[0], rh, "Total cost (K > 1)", fill=WHITE, edge=None,
-            shape_type=MSO_SHAPE.RECTANGLE, size=8.0, bold=True, color=INK, align=PP_ALIGN.LEFT, margin=(0.05,0.02,0.0,0.0))
-    add_box(slide, tx + col_ws[0], ry, col_ws[1], rh, "Cost = K", fill=BG_CRIMSON, edge=None,
-            shape_type=MSO_SHAPE.RECTANGLE, size=8.0, bold=True, color=CRIMSON, margin=(0.02,0.02,0.0,0.0))
-    add_box(slide, tx + col_ws[0] + col_ws[1], ry, col_ws[2], rh, "Cost = 1", fill=BG_NAVY, edge=None,
-            shape_type=MSO_SHAPE.RECTANGLE, size=8.0, bold=True, color=NAVY, margin=(0.02,0.02,0.0,0.0))
-    add_line(slide, tx, ry + rh, tx + sum(col_ws), ry + rh, color=INK, lw=0.85)
-
-    pptx_path = os.path.join(OUT_DIR, "fig1_scenario.pptx")
-    prs.save(pptx_path)
-    export_pdf_and_png(pptx_path, "fig1_scenario")
-
-
-# ==============================================================================
-# FIG. 2 (Option 2A): Exact Forest Pricing Kernel & Certified RF-B&P(1)+CC v2 Loop
-# ==============================================================================
-def build_fig2():
-    prs, slide = new_deck(3.16)
-
-    # Panel headers
-    add_text(slide, 0.08, 0.05, 2.22, 0.22, "(a) Implicit-team forest pricing kernel",
-             size=9.0, bold=True, color=INK)
-    add_text(slide, 2.44, 0.05, 3.98, 0.22, "(b) Certified RF-B&P(1)+CC v2 node loop",
-             size=9.0, bold=True, color=INK)
-    add_line(slide, 2.36, 0.08, 2.36, 3.08, color=BORDER, lw=0.55)
-
-    # --- Panel (a): Vertical Pricing Kernel (x in [0.10, 2.26]) ---
-    px, pw = 0.14, 2.08
-    # 1. Input block
-    add_box(slide, px, 0.42, pw, 0.46, [
-        [{"text": "Block tasks & private-skill", "bold": True}],
-        [{"text": "signatures (implicit team menu)", "color": MUTED}],
-    ], fill=BG_SLATE, edge=SLATE, lw=0.80, size=8.0)
-
-    add_line(slide, px + pw / 2, 0.88, px + pw / 2, 1.08, color=NAVY, lw=0.90, arrow_end=True)
-
-    # 2. Outer Pricing Core Domain
-    add_box(slide, px, 1.08, pw, 1.12, None, fill=BG_NAVY, edge=NAVY, lw=0.85, radius=0.05)
-    add_text(slide, px + 0.04, 1.12, pw - 0.08, 0.20, "Exact forest pricing DP (Theorems 5–6)",
-             size=8.0, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
-    add_text(slide, px + 0.06, 1.33, pw - 0.12, 0.30, "Reduced costs from duals, clique\nprices, and node seat bans",
-             size=8.0, color=INK, align=PP_ALIGN.CENTER)
-    # Level-1 dashed sub-band inside pricing core
-    add_box(slide, px + 0.10, 1.68, pw - 0.20, 0.44, [
-        [{"text": "Level-1 block (", "bold": True, "color": TEAL}, {"text": "τ ≤ 1", "bold": True, "italic": True, "color": TEAL}, {"text": " per block):", "bold": True, "color": TEAL}],
-        [{"text": "condition on ≤1 deletion task", "color": INK}],
-    ], fill=WHITE, edge=TEAL, lw=0.75, dash="dash", size=8.0)
-
-    add_line(slide, px + pw / 2, 2.20, px + pw / 2, 2.40, color=NAVY, lw=0.90, arrow_end=True)
-
-    # 3. Output Physical Schedule Column mini-table
-    add_box(slide, px, 2.40, pw, 0.66, None, fill=WHITE, edge=NAVY, lw=0.80, radius=0.05)
-    add_text(slide, px + 0.04, 2.42, pw - 0.08, 0.19, "Priced physical schedule column",
-             size=8.0, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
-    add_line(slide, px + 0.08, 2.62, px + pw - 0.08, 2.62, color=BORDER, lw=0.55)
-    add_text(slide, px + 0.08, 2.65, pw - 0.16, 0.18, [
-        [{"text": "Task   |   Slot ", "bold": True, "color": SLATE},
-         {"text": "h", "bold": True, "italic": True, "color": SLATE},
-         {"text": "   |   Named copy ", "bold": True, "color": SLATE},
-         {"text": "r", "bold": True, "italic": True, "color": SLATE}],
-    ], size=8.0, align=PP_ALIGN.CENTER)
-    add_text(slide, px + 0.08, 2.83, pw - 0.16, 0.18, [
-        [{"text": "u", "italic": True}, {"text": ", "}, {"text": "v", "italic": True},
-         {"text": "  |  0 ≤ "}, {"text": "h", "italic": True}, {"text": " < "}, {"text": "H", "italic": True},
-         {"text": "  |  p₁, q₁ (cost "}, {"text": "c", "italic": True}, {"text": ")"}],
-    ], size=8.0, color=INK, align=PP_ALIGN.CENTER)
-
-    # --- Panel (b): Certified Node Loop (x in [2.46, 6.40]) ---
-    # Top outer return path sits cleanly BELOW panel title (y=0.40) with single-line badge!
-    y_top = 0.62
-    bh_top = 0.46
-    rmp_x, rmp_w = 2.52, 1.04
-    scl_x, scl_w = 3.74, 0.94
-    prc_x, prc_w = 4.86, 1.28
-
-    add_box(slide, rmp_x, y_top, rmp_w, bh_top, [
-        [{"text": "Node RMP", "bold": True, "color": NAVY}],
-        [{"text": "propose duals", "color": MUTED}],
-    ], fill=BG_NAVY, edge=NAVY, lw=0.85, size=8.0)
-
-    add_box(slide, scl_x, y_top, scl_w, bh_top, [
-        [{"text": "Rationalize", "bold": True}],
-        [{"text": "grid D = 252,000", "color": MUTED}],
-    ], fill=BG_SLATE, edge=SLATE, lw=0.75, size=8.0)
-
-    add_box(slide, prc_x, y_top, prc_w, bh_top, [
-        [{"text": "Exact restricted", "bold": True, "color": WHITE}],
-        [{"text": "block pricing", "bold": True, "color": WHITE}],
-    ], fill=NAVY, edge=NAVY, lw=0.85, size=8.0)
-
-    add_line(slide, rmp_x + rmp_w, y_top + bh_top / 2, scl_x, y_top + bh_top / 2, color=NAVY, lw=0.85, arrow_end=True)
-    add_line(slide, scl_x + scl_w, y_top + bh_top / 2, prc_x, y_top + bh_top / 2, color=NAVY, lw=0.85, arrow_end=True)
-
-    # Top outer return path: priced columns back to RMP (zero collision with panel title!)
-    add_polyline_arrow(
-        slide,
-        [(prc_x + prc_w / 2, y_top), (prc_x + prc_w / 2, 0.42), (rmp_x + rmp_w / 2, 0.42), (rmp_x + rmp_w / 2, y_top)],
-        color=TEAL, lw=0.85, arrow_end=True,
-    )
-    add_box(slide, 3.44, 0.31, 1.72, 0.20, "Negative-RC column → RMP", fill=WHITE, edge=None,
-            size=8.0, bold=True, color=TEAL, margin=(0.01,0.01,0.0,0.0))
-
-    # Downward arrow from Exact Pricing -> Certified Rational Lower Bound
-    add_line(slide, prc_x + prc_w / 2, y_top + bh_top, prc_x + prc_w / 2, 1.28, color=NAVY, lw=0.90, arrow_end=True)
-    add_box(slide, 4.74, 1.28, 1.50, 0.42, [
-        [{"text": "Certified rational LB", "bold": True, "color": NAVY}],
-        [{"text": "replayable dual certificate", "color": MUTED}],
-    ], fill=WHITE, edge=NAVY, lw=0.85, size=8.0)
-
-    # Arrow from Certified LB left into Seat-Conflict Branching
-    add_line(slide, 4.74, 1.49, 4.52, 1.49, color=SLATE, lw=0.85, arrow_end=True)
-
-    # Branching box (shifted slightly right so left feedback arrow has clean vertical lane!)
-    add_box(slide, 2.98, 1.26, 1.54, 0.46, [
-        [{"text": "Seat conflict on (", "bold": True, "color": CRIMSON},
-         {"text": "r", "bold": True, "italic": True, "color": CRIMSON},
-         {"text": ", ", "bold": True, "color": CRIMSON},
-         {"text": "h", "bold": True, "italic": True, "color": CRIMSON},
-         {"text": ")", "bold": True, "color": CRIMSON}],
-        [{"text": "forbid block A  |  forbid block B", "color": INK}],
-    ], fill=BG_CRIMSON, edge=CRIMSON, lw=0.80, size=8.0)
-
-    # Refinement box directly below Branching box
-    add_line(slide, 3.75, 1.72, 3.75, 1.88, color=OCHRE, lw=0.85, arrow_end=True)
-    add_box(slide, 2.90, 1.88, 1.72, 0.44, [
-        [{"text": "Row refinement & cuts", "bold": True, "color": OCHRE}],
-        [{"text": "disaggregate (", "color": INK}, {"text": "r", "italic": True, "color": INK},
-         {"text": ",", "color": INK}, {"text": "h", "italic": True, "color": INK},
-         {"text": ") + clique cuts", "color": INK}],
-    ], fill=BG_OCHRE, edge=OCHRE, lw=0.80, size=8.0)
-
-    # Outer left feedback arrow from Refinement back up to Node RMP (clean lane x=2.52!)
-    add_polyline_arrow(
-        slide,
-        [(2.90, 2.10), (2.52, 2.10), (2.52, 1.08)],
-        color=OCHRE, lw=0.85, arrow_end=True,
-    )
-    add_text(slide, 2.56, 1.38, 0.40, 0.36, "child\nnode", size=8.0, bold=True, color=OCHRE, align=PP_ALIGN.LEFT)
-
-    # Downward arrow from Certified LB -> Dual Certificate Evaluation Footer (generous gap above badges!)
-    add_line(slide, 5.50, 1.70, 5.50, 2.48, color=NAVY, lw=0.85, arrow_end=True)
-    add_text(slide, 5.56, 1.92, 0.84, 0.34, "evaluate\nnode closure", size=8.0, color=MUTED, align=PP_ALIGN.LEFT)
-
-    # Clean teal branch at y=2.39 (0.07 in BELOW Row refinement bottom at 2.32, zero grazing!)
-    add_polyline_arrow(
-        slide,
-        [(5.50, 2.39), (3.44, 2.39), (3.44, 2.48)],
-        color=TEAL, lw=0.80, arrow_end=True,
-    )
-
-    # Bottom dual non-mutually-exclusive certificate badges
-    add_box(slide, 2.48, 2.48, 1.92, 0.58, [
-        [{"text": "child_lp_closed", "bold": True, "color": TEAL}],
-        [{"text": "node primal mix or integer", "color": INK}],
-        [{"text": "matches rational dual LB", "color": MUTED}],
-    ], fill=BG_TEAL, edge=TEAL, lw=0.80, size=8.0, margin=(0.03,0.03,0.01,0.01))
-
-    add_box(slide, 4.48, 2.48, 1.92, 0.58, [
-        [{"text": "child_fathomed_ub", "bold": True, "color": NAVY}],
-        [{"text": "⌈valid rational LB⌉ ≥ global UB", "color": INK}],
-        [{"text": "(both flags may hold jointly)", "color": MUTED}],
-    ], fill=BG_NAVY, edge=NAVY, lw=0.80, size=8.0, margin=(0.03,0.03,0.01,0.01))
-
-    pptx_path = os.path.join(OUT_DIR, "fig2_architecture.pptx")
-    prs.save(pptx_path)
-    export_pdf_and_png(pptx_path, "fig2_architecture")
-
-
-# ==============================================================================
-# FIG. 3 (Option 3A): Dual-Mode Operational Resilience (Shared Event Axis)
-# ==============================================================================
-def build_fig3():
-    prs, slide = new_deck(2.68)
-
-    # Shared vertical event-alignment line (Failure occurs at x = 2.82 in)
-    x_fail = 2.82
-    add_line(slide, x_fail, 0.26, x_fail, 2.34, color=CRIMSON, lw=0.85, dash="dash")
-    add_box(slide, x_fail - 0.56, 0.04, 1.12, 0.22, "×  Failure event", fill=BG_CRIMSON, edge=CRIMSON,
-            lw=0.70, radius=0.10, size=8.0, bold=True, color=CRIMSON, margin=(0.02,0.02,0.0,0.0))
-
-    # --- TOP LANE: REACTIVE INCREMENTAL REPAIR (Theorem 11) ---
-    y1 = 0.42
-    h1 = 0.56
-    add_box(slide, 0.08, y1, 0.86, h1, [
-        [{"text": "Reactive", "bold": True, "color": NAVY}],
-        [{"text": "(Theorem 11)", "color": MUTED}],
-    ], fill=BG_NAVY, edge=NAVY, lw=0.80, size=8.0)
-
-    add_box(slide, 1.06, y1 + 0.04, 1.48, h1 - 0.08, [
-        [{"text": "Active forest schedule", "bold": True}],
-        [{"text": "cached tree DP tables", "color": MUTED}],
-    ], fill=BG_SLATE, edge=SLATE, lw=0.75, size=8.0)
-
-    add_line(slide, 2.54, y1 + h1 / 2, 3.06, y1 + h1 / 2, color=NAVY, lw=0.90, arrow_end=True)
-
-    add_box(slide, x_fail - 0.11, y1 + h1 / 2 - 0.11, 0.22, 0.22, "×", fill=WHITE, edge=CRIMSON,
-            lw=0.85, shape_type=MSO_SHAPE.OVAL, size=8.5, bold=True, color=CRIMSON, margin=(0,0,0,0))
-
-    add_box(slide, 3.06, y1 + 0.04, 1.56, h1 - 0.08, [
-        [{"text": "Ancestor-path refresh", "bold": True, "color": NAVY}],
-        [{"text": "local DP + root merge", "color": MUTED}],
-    ], fill=BG_NAVY, edge=NAVY, lw=0.80, size=8.0)
-
-    add_line(slide, 4.62, y1 + h1 / 2, 4.78, y1 + h1 / 2, color=NAVY, lw=0.90, arrow_end=True)
-
-    add_box(slide, 4.78, y1 + 0.04, 1.62, h1 - 0.08, [
-        [{"text": "Exact re-opt. schedule", "bold": True, "color": TEAL}],
-        [{"text": "slot & team may change", "color": INK}],
-    ], fill=BG_TEAL, edge=TEAL, lw=0.80, size=8.0)
-
-    add_text(slide, 4.30, y1 + h1 + 0.03, 2.12, 0.18, "Suite D repair kernel med.: 0.65 ms",
-             size=8.0, bold=True, color=NAVY, align=PP_ALIGN.RIGHT)
-
-    # Horizontal divider with generous vertical breathing room
-    add_line(slide, 0.08, 1.24, 6.40, 1.24, color=BORDER, lw=0.55)
-
-    # --- BOTTOM LANE: PROACTIVE GAMMA-ROBUSTNESS (Theorems 12-15) ---
-    y2 = 1.58
-    h2 = 0.58
-    add_box(slide, 0.08, y2, 0.86, h2, [
-        [{"text": "Proactive", "bold": True, "color": OCHRE}],
-        [{"text": "(Thms. 12–15)", "color": MUTED}],
-    ], fill=BG_OCHRE, edge=OCHRE, lw=0.80, size=8.0)
-
-    # Crisp single-line Pre-Commitment label cleanly ABOVE amber bracket (zero wrap/collision!)
-    add_text(slide, 0.86, 1.31, 1.88, 0.18, "Pre-commit: fix slots & profiles",
-             size=8.0, bold=True, color=OCHRE, align=PP_ALIGN.CENTER)
-    add_line(slide, 1.06, 1.51, 2.54, 1.51, color=OCHRE, lw=0.85)
-    add_line(slide, 1.06, 1.51, 1.06, 1.57, color=OCHRE, lw=0.85)
-    add_line(slide, 2.54, 1.51, 2.54, 1.57, color=OCHRE, lw=0.85)
-
-    add_box(slide, 1.06, y2 + 0.04, 1.48, h2 - 0.08, [
-        [{"text": "Committed schedule", "bold": True}],
-        [{"text": "slots h & profile teams fixed", "color": MUTED}],
-    ], fill=BG_OCHRE, edge=OCHRE, lw=0.80, size=8.0)
-
-    add_line(slide, 2.54, y2 + h2 / 2, 3.06, y2 + h2 / 2, color=OCHRE, lw=0.90, arrow_end=True)
-
-    add_box(slide, x_fail - 0.11, y2 + h2 / 2 - 0.11, 0.22, 0.22, "×", fill=WHITE, edge=CRIMSON,
-            lw=0.85, shape_type=MSO_SHAPE.OVAL, size=8.5, bold=True, color=CRIMSON, margin=(0,0,0,0))
-
-    # Persistent failure persistence bracket cleanly aligned at y=1.51
-    add_text(slide, 3.04, 1.31, 3.38, 0.18, "Same persistent failure set F (|F| ≤ Γ) holds across horizon",
-             size=8.0, bold=True, color=CRIMSON, align=PP_ALIGN.CENTER)
-    add_line(slide, 3.06, 1.51, 6.40, 1.51, color=CRIMSON, lw=0.80)
-    add_line(slide, 3.06, 1.51, 3.06, 1.57, color=CRIMSON, lw=0.80)
-    add_line(slide, 6.40, 1.51, 6.40, 1.57, color=CRIMSON, lw=0.80)
-
-    add_box(slide, 3.06, y2 + 0.04, 1.56, h2 - 0.08, [
-        [{"text": "Same-slot recourse", "bold": True, "color": OCHRE}],
-        [{"text": "swap to surviving copy", "color": INK}],
-    ], fill=WHITE, edge=OCHRE, lw=0.80, size=8.0)
-
-    add_line(slide, 4.62, y2 + h2 / 2, 4.78, y2 + h2 / 2, color=OCHRE, lw=0.90, arrow_end=True)
-
-    add_box(slide, 4.78, y2 + 0.01, 1.62, h2 - 0.02, [
-        [{"text": "R1", "bold": True, "color": NAVY}, {"text": ": min nom. (survive)", "color": INK}],
-        [{"text": "R2", "bold": True, "color": TEAL}, {"text": ": worst, ≤1/profile", "color": INK}],
-        [{"text": "MULTI", "bold": True, "color": CRIMSON}, {"text": ": worst, multi-loss", "color": INK}],
-    ], fill=BG_SLATE, edge=SLATE, lw=0.75, size=8.0, align=PP_ALIGN.LEFT, margin=(0.06,0.02,0.01,0.01))
-
-    # --- SHARED BOTTOM EVENT-ORDER AXIS ---
-    y_ax = 2.36
-    add_line(slide, 1.06, y_ax, 6.38, y_ax, color=INK, lw=0.75, arrow_end=True, arrow_size="sm")
-    add_text(slide, 1.06, 2.41, 1.48, 0.20, "1. Plan / Commit", size=8.0, bold=True, color=SLATE, align=PP_ALIGN.CENTER)
-    add_text(slide, 2.26, 2.41, 1.12, 0.20, "2. Observe failure", size=8.0, bold=True, color=CRIMSON, align=PP_ALIGN.CENTER)
-    add_text(slide, 3.55, 2.41, 2.70, 0.20, "3. Operational recourse (event order →)", size=8.0, bold=True, color=SLATE, align=PP_ALIGN.CENTER)
-
-    pptx_path = os.path.join(OUT_DIR, "fig3_resilience.pptx")
-    prs.save(pptx_path)
-    export_pdf_and_png(pptx_path, "fig3_resilience")
+                r.font.italic = italic or word in {"u","v","x","p","q","K"}
+        return shape
+
+    def box(self, x,y,w,h, fill, edge=None, circle=False, lw=.8):
+        shape = self.sh.add_shape(MSO_SHAPE.OVAL if circle else MSO_SHAPE.RECTANGLE,
+                                  Pt(x),Pt(y),Pt(w),Pt(h))
+        shape.shadow.inherit = False
+        shape.fill.solid()
+        shape.fill.fore_color.rgb = rgb(fill)
+        if edge:
+            shape.line.color.rgb = rgb(edge)
+            shape.line.width = Pt(lw)
+        else:
+            shape.line.fill.background()
+        return shape
+
+    def line(self,x1,y1,x2,y2,c=GREY,lw=.9,arrow=False,dash=False):
+        edge=self.sh.add_connector(MSO_CONNECTOR.STRAIGHT,Pt(x1),Pt(y1),Pt(x2),Pt(y2))
+        edge.shadow.inherit=False
+        edge.line.width=Pt(lw)
+        edge.line.color.rgb=rgb(c)
+        if dash:
+            edge.line.dash_style=4
+        if arrow:
+            tail=OxmlElement("a:tailEnd")
+            tail.set("type","triangle")
+            edge.line._get_or_add_ln().append(tail)
+        return edge
+
+    def node(self,x,y,t,dim=18,hot=False):
+        profile=t in ("p","q")
+        fill,stroke=(MINT,TEAL) if profile else (PALE,BLUE)
+        if hot:
+            fill,stroke=SAND,RUST
+        self.box(x-dim/2,y-dim/2,dim,dim,fill,stroke,profile,1)
+        self.text(x-dim/2,y-dim/2,dim,dim,t,10,stroke,True,italic=True)
+
+    def header(self,x,w,label):
+        self.text(x,0,w,17,label,10,BLUE,True,left=True)
+        self.line(x,19,x+w,19,LIGHT,.75)
+
+    def save(self):
+        target=ROOT/(self.name+".pptx")
+        # Impress otherwise applies its own shared theme shadow to connectors.
+        for shape in self.sh:
+            for ref in shape._element.xpath(".//a:effectRef"):
+                ref.set("idx","0")
+        self.p.save(target)
+        return target
+
+
+def choice():
+    f=Exhibit("fig1_scenario",171)
+    f.header(2,172,"(a)   Two inspection bays")
+    f.header(188,278,"(b)   Assignments in the only slot")
+    f.sh.add_picture(str(ROOT/"fig1a_scene.png"),Pt(2),Pt(20),width=Pt(172))
+    f.text(22,21,36,14,"u",11,BLUE,True,italic=True)
+    f.text(123,28,34,13,"v",11,TEAL,True,italic=True)
+    f.text(6,123,45,16,"p₁",10,BLUE,True)
+    f.text(118,141,44,14,"q₁",10,TEAL,True)
+    f.text(57,147,44,15,"p₂",10,RUST,True)
+    for x,lab in [(188,"Task"),(268,"Team first"),(372,"Joint choice")]:
+        f.text(x,23,75 if x==188 else 91,17,lab,9,INK,True)
+    for i,(row,first,joint) in enumerate([("u","p₁   (0)","p₁   (0)"),("v","p₂   (K)","q₁   (1)"),("Total cost","K","1")]):
+        y=41+24*i
+        f.text(188,y,75,22,row,9,INK,i==2,italic=i!=2)
+        for j,(item,fill,accent) in enumerate([(first,SAND,RUST),(joint,MINT,TEAL)]):
+            x=268+j*104
+            f.box(x,y,91,22,PALE if i==0 else fill if i==1 else WHITE)
+            f.text(x,y,91,22,item,12 if i==2 else 10,accent if i else INK,i>0)
+    f.line(188,113,466,113,LIGHT,.6)
+    f.text(188,125,88,18,"Eligibility",9,BLUE,True,left=True)
+    f.line(282,134,450,134)
+    for j,t in enumerate("upvq"):
+        f.node(282+j*56,134,t)
+    f.text(188,150,278,15,"Squares denote tasks. Circles denote profiles.",8.5,GREY)
+    return f.save()
+
+
+def forest():
+    f=Exhibit("fig2_forest",171)
+    f.header(2,132,"(a)   Set aside v")
+    f.header(147,134,"(b)   Pass the witness")
+    f.header(294,172,"(c)   Assign the calls")
+    loc={"u":(19,59),"p":(65,59),"q":(119,109),"v":(119,59),"x":(65,109)}
+    for a,b in ["up","pv","px","xq","vq"]:
+        f.line(*loc[a],*loc[b],RUST if "v" in (a,b) else BLUE,1.15,dash="v" in (a,b))
+    for a,xy in loc.items():
+        f.node(*xy,a,19,a=="v")
+    f.text(1,136,134,27,"v keeps slot 0.\nIts team is still open.",9)
+    for a,b in [((210,42),(170,79)),((210,42),(230,79)),((230,79),(230,117))]:
+        f.line(*a,*b,BLUE)
+    for x,y,t in [(210,42,"p"),(170,79,"u"),(230,79,"x"),(230,117,"q")]:
+        f.node(x,y,t)
+    f.line(248,117,248,80,TEAL,1.5,True)
+    f.line(248,75,224,39,TEAL,1.5,True)
+    f.text(252,83,28,18,"{v}",9,TEAL,True,italic=True)
+    f.text(146,136,135,27,"q supplies v.\nx requests p in shift B.",9)
+    for x,w,t in [(335,41,"A"),(377,87,"B")]:
+        f.box(x,31,w,17,SAND if t=="A" else PALE)
+        f.text(x,31,w,17,t,9,INK,True)
+    for i,label in enumerate(["Slot","p₁","q₁"]):
+        y=50+i*23
+        f.text(294,y,35,21,label,9,BLUE,True)
+        for j,item in enumerate([["0","1","2"],["u","x","–"],["v","–","–"]][i]):
+            x=334+44*j
+            f.box(x,y,42,21,WHITE if i==0 else MINT if item!="–" else PALE)
+            f.text(x,y,42,21,item,10,TEAL if i else GREY,i>0)
+    f.line(378,121,461,121,BLUE)
+    f.line(378,117,378,121,BLUE)
+    f.line(461,117,461,121,BLUE)
+    f.text(294,136,172,27,"Either B slot works for x.\nRobot p₁ serves u and x.",9)
+    return f.save()
+
+
+def pricing():
+    f=Exhibit("fig3_architecture",236)
+    f.header(2,464,"(a)   Before cuts, four mutually conflicting tasks with slot fees 0, 0, 1 and 3")
+    for k,(label,bnd,caption) in enumerate([("Two pairs",0,"Each pair uses both free slots"),("Triple and singleton",1,"The triple needs a paid slot"),("One block",4,"Four distinct slots are needed")]):
+        x=3+157*k
+        f.text(x,22,146,17,label,9,BLUE,True)
+        for j in range(4):
+            y=42+11*j
+            f.text(x,y,24,11,"abcd"[j],9,BLUE,True,italic=True)
+            prob=[[.5,.5,0,0],[1/3,1/3,1/3,0],[.25]*4][k if not(k==1 and j==3) else 0]
+            for i,z in enumerate(prob):
+                shade=MINT if z and i<2 else SAND if z else PALE
+                f.box(x+26+i*26,y,25,10,shade)
+                f.text(x+26+i*26,y,25,10,{0:"–",.5:"½",1/3:"⅓",.25:"¼"}[z],8.5,INK)
+        for row,count in [[(0,2),(2,2)],[(0,3),(3,1)],[(0,4)]][k]:
+            f.line(x+22,43+row*11,x+22,40+(row+count)*11,BLUE,2)
+        f.text(x,88,146,15,caption,8.5)
+        f.text(x,104,146,14,"Level %d     Bound %d"%(k,bnd),9.5,TEAL,True)
+    f.line(155,25,155,115,LIGHT,.6)
+    f.line(312,25,312,115,LIGHT,.6)
+    f.text(2,125,464,17,"(b)   Pricing and branching at level 1",10,BLUE,True,left=True)
+    f.line(2,144,466,144,LIGHT,.75)
+    modules=[]
+    for x,w,title,line in [(3,100,"Restricted master","Seat and clique rows"),(166,114,"Exact block pricing","Check rational bound"),(338,127,"Branch on a collision","Ban the seat in block i or j")]:
+        modules.append(f.box(x,161,w,39,MINT if x==166 else PALE))
+        f.text(x,163,w,16,title,9,BLUE,True)
+        f.text(x,180,w,16,line,8.5,INK)
+    for j,(x,end,lab) in enumerate([(103,166,"Dual prices"),(280,338,"If needed")]):
+        arrow=f.line(x,180.5,end,180.5,BLUE,1,True)
+        arrow.begin_connect(modules[j],3)
+        arrow.end_connect(modules[j+1],1)
+        f.text(x,159,end-x,16,lab,8,GREY)
+    f.line(223,200,223,223,TEAL,1).begin_connect(modules[1],2)
+    f.line(223,223,53,223,TEAL,1)
+    f.line(53,223,53,200,TEAL,1,True).end_connect(modules[0],2)
+    f.text(58,203,161,17,"Improving schedule columns",8.5,TEAL)
+    f.text(253,207,211,16,"Prune if the bound rules out improvement.",8.5,GREY)
+    return f.save()
+
+
+def outage():
+    f=Exhibit("fig4_resilience",141)
+    for j,title in enumerate(["(a)   One persistent loss","(b)   A separate loss in each shift"]):
+        x=j*240+2
+        f.header(x,224,title)
+        for i,t in enumerate(["Robot","Morning","Evening"]):
+            f.text(x+68*i+7,23,66,18,t,9,BLUE,True)
+        for row in range(2):
+            y=43+26*row
+            f.text(x+7,y,66,24,["p₁","p₂"][row],10,INK,True)
+            for col in range(2):
+                xx=x+75+68*col
+                failed=(row==0) if not j else (col==row)
+                f.box(xx,y,66,24,PALE if failed else MINT)
+                f.text(xx,y,66,24,str(1 if col==row else 5),11,GREY if failed else TEAL,not failed)
+                if failed:
+                    f.line(xx+9,y+19,xx+57,y+5,RUST,1.4)
+        f.text(x,98,224,20,["5 + 1 = 6","5 + 5 = 10"][j],12,[TEAL,RUST][j],True)
+        f.text(x,120,224,15,["Losing p₂ instead gives 1 + 5 = 6.","The failed identity changes at midday."][j],9,INK)
+    return f.save()
 
 
 if __name__ == "__main__":
-    build_fig1()
-    build_fig2()
-    build_fig3()
-    print("All three native PPTX COR figures exported cleanly.")
+    decks=[choice(),forest(),pricing(),outage()]
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([os.environ.get("SOFFICE_BIN","soffice"),
+            "-env:UserInstallation="+Path(d).as_uri(),"--headless","--convert-to",
+            "pdf:impress_pdf_Export:"+json.dumps({
+                "ReduceImageResolution":{"type":"boolean","value":"false"},
+                "UseLosslessCompression":{"type":"boolean","value":"true"}
+            }, separators=(",",":")),"--outdir",str(OUT),*map(str,decks)],check=True)
+    for p in decks:
+        if not (OUT/(p.stem+".pdf")).is_file():
+            raise RuntimeError(f"Missing PDF for {p.name}")
