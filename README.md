@@ -1,132 +1,199 @@
-# Implicit team scheduling on compressed calendars with shared robots and persistent failures
+# Implicit team scheduling with shared robots on compressed calendars
 
-[Zixi Wang](https://orcid.org/0009-0005-0050-1598) and [Weimin Wu](https://orcid.org/0000-0002-1958-1920)
+[Zixi Wang](https://orcid.org/0009-0005-0050-1598) and [Weimin Wu](https://orcid.org/0000-0002-1958-1920) · Zhejiang University
 
-Zhejiang University
+Two inspections can compete for the same robot in the only available slot. Which teams can meet the deadline at minimum cost? This repository contains solvers, synthetic instances and run records for scheduling tasks specified by skills and for keeping appointments when robots fail across shifts.
 
-A job needs a set of skills at the same time. Choosing the cheapest team for each job in isolation can leave no feasible schedule. This repository contains the solvers, synthetic instances, run records and checks for the paper. The [technical supplement](supplement/Technical_Supplement.pdf) gives the formulations, proofs and per-instance results.
+See the [technical supplement](supplement/Technical_Supplement.pdf) for proofs, instance records (S6) and reproduction instructions (S7). Use separate working directories for [timed runs](#repeat-the-timed-experiments-on-linux) and [new failure instances](#solve-new-failure-instances).
 
-## Start with the paired comparisons
+## Check the archive
 
-Run `python3 -B check_pairs.py` at the repository root with Python 3.10 or newer. The script uses only the standard library and checks the digests of its inputs. It reads the archived runs without invoking a solver. An optional argument selects a different copy of the public `benchmarks` directory.
+Start at the repository root with Python 3.10 or later. Keep assertions enabled (unset `PYTHONOPTIMIZE` and omit `-O`). These read-only checks use the standard library.
 
-| Question | Files and calculation |
+```bash
+python3 -B check_pairs.py
+python3 -B check_structure.py
+python3 -B check_node.py
+python3 -B verify_schedules.py
+python3 -B check_policies.py
+(cd benchmarks/robust_r && python3 -B protocol/verify.py)
+```
+
+| Records | What the checks establish |
 | --- | --- |
-| Did a team choice rule out the deadline? | [Suite A](benchmarks/core_ae/suite_a_exact.csv) separates 73 infeasible fixed assignments, 27 more expensive outcomes and 20 ties. All 73 failures have excess early demand even counting only unique cheapest profiles. |
-| Did a better lower bound yield a certificate? | [Method records](benchmarks/bp_eg/suite_g_metrics.csv) and [pooled bounds](benchmarks/bp_eg/certified_bounds.csv) reproduce Table 4. With the same starting schedules, 30 instances were certified by both methods, 10 only by TI+Start, five only by branch-price-and-cut and nine by neither. Each run had its own 60-second budget. |
-| Why do the paired menu variants have identical root improvements? | The script checks all 22 G4 and G5 inputs. Removing shift-independent, task-private alternatives leaves identical shared problems within each pair. Section S6 explains the cost offset. The resulting values for G5W-02 through G5W-05 are post hoc deductions and never enter the timed counts. |
-| How many copies are needed? | [M1](benchmarks/robust_r/suite_r_managerial_m1.csv) checks the implied depth rule on 480 records, including the 20 cases used to identify the baseline requirements. |
-| Which spare policy costs less? | [M2](benchmarks/robust_r/suite_r_managerial_m2.csv) compares both reference policies under the same realized budget and computes the mean of per-mission percentage savings. A separate sensitivity check changes three of 40 reserve schedules at equal nominal cost. It uses one-loss prices to break ties before comparing larger budgets. At budget three this changes the ordering of the mean bills at the three higher spreads. |
+| [Scheduling and repair](benchmarks/core_ae/) · Table 2, Fig. 6, Tables S2–S3 | In [A](benchmarks/core_ae/suite_a_exact.csv), the residual-forest solver (RF-ITS), time-indexed model (TI) and enumerated-team model (ET) agreed. `check_pairs.py` identifies 73 infeasible fixed-team choices, 27 higher costs and 20 ties. All 73 failures overload the first shift. Of the 1,355 tasks restricted to that shift, 879 have two available profiles. Their cheapest calls cost −7 and −4. |
+| [Forest pricing in E](benchmarks/bp_eg/suite_e_metrics.csv) · Table 3, Table S4 | `check_structure.py` checks the 895 designs and outputs, counts competing suppliers in A, B3-rank, E and G and distinguishes eight TI timeouts with a schedule from 29 external terminations without one. In E the first pricing round after initialization certified all 50 schedules with 550 block evaluations and no restricted master solves. |
+| [Cyclic blocks in G](benchmarks/bp_eg/suite_g_metrics.csv) · Tables 4–5, Fig. 7, Tables S5–S8 | `check_pairs.py` compares proofs and 11 narrow/wide pairs. `verify_schedules.py` checks 9,066 physical calls in 54 reconstructed schedules and compares bounds with optima. `check_node.py` verifies that at G3-04 tree entry 125 the active LP and the LP with individual seats and the same clique rows have values 64 and 68, respectively. |
+| [Persistent losses](benchmarks/robust_r/suite_r_full.csv) · Table 6 | In R-Full the algorithms and the physical-scenario MILP agreed on 208 finite optima and 92 infeasibilities. Across the failure study `protocol/verify.py` replays 1,692 witnesses covering 1,372 plans and 320 policy evaluations. |
+| [Fleet depth](benchmarks/robust_r/suite_r_managerial_m1.csv) and [replacement costs](benchmarks/robust_r/suite_r_managerial_m2.csv) · Table 7, Figs. 8–9, Tables S9–S11 | `check_pairs.py` reprices recorded schedules and tests a tie-breaking rule. `check_policies.py` independently enumerates selective additions and optimal policy cost vectors. |
 
-Suite E uses LNS and TI budgets of 15 and 30 seconds at S1–S2, then 30 and 60 seconds at S3–S5. In Suite G the pooled cost includes a pre-cutoff log value when a schedule at that cost was verified separately. This changes the pooled upper bound for G3-01 and G5W-05, with no effect on proof counts. See Section S6 for the sensitivity check.
+[ARTIFACTS.sha256](ARTIFACTS.sha256) covers the release files outside `benchmarks/` (except the checklist itself), plus the three suite manifests and two nested checklists. The three suite manifests list **6,004 files** (2,199 + 1,576 + 2,229), excluding themselves. Compare the first 32 hexadecimal digits of their digests with **Table S12**. On Linux, substitute `sha256sum` for `shasum -a 256`.
 
-## Repository contents
-
-- [Core schedules and repair](benchmarks/core_ae/) include the C++20 scheduler, reference MILPs, frozen inputs and paired statistics.
-- [Block pricing and search](benchmarks/bp_eg/) include the pricing implementation, rational certificates and independent replay code.
-- [Persistent failures](benchmarks/robust_r/) include the robust engine, physical-scenario MILP and replacement witnesses.
-- [Figures](figures/) include the eight [PDFs](figures/pdf/), four editable PowerPoint exhibits, the Blender scene generator and both figure builders.
-- [Publication checksums](ARTIFACTS.sha256) cover the figure files, supplement and both verification scripts. Verify with `shasum -a 256 -c ARTIFACTS.sha256` or `sha256sum -c ARTIFACTS.sha256` from the root.
-
-## Quick-Start Read-Only Verification
-
-All 6,004 benchmark files are indexed by per-suite `SHA256SUMS` manifests. No compilation or disk mutation is required for integrity checking and archived witness replay:
-
-### 1. Checksum Verification
-Inside each of `benchmarks/core_ae/`, `benchmarks/bp_eg/`, and `benchmarks/robust_r/`:
 ```bash
-shasum -a 256 -c SHA256SUMS        # macOS / BSD
-# or: sha256sum -c SHA256SUMS      # Linux
-```
-The three manifests themselves are not self-listed; their leading 32-hex digests match Table S7 of `supplement/Technical_Supplement.pdf` and can be checked via:
-```bash
-shasum -a 256 benchmarks/*/SHA256SUMS
+(
+  set -e
+  shasum -a 256 -c ARTIFACTS.sha256
+  for d in benchmarks/core_ae benchmarks/bp_eg benchmarks/robust_r; do
+    (cd "$d" && shasum -a 256 -c SHA256SUMS)
+  done
+  shasum -a 256 benchmarks/*/SHA256SUMS
+)
 ```
 
-### 2. Read-Only Suite R & Managerial Cohorts M1–M2 Audit (1,692 Physical Witnesses)
+In `benchmarks/core_ae/results/`, `benchmark_manifest.json` supplies design fields and input digests. Use `fresh_benchmark_manifest.json` for the 895 corresponding raw outputs. Earlier raw-output hashes and build-time digests of sources and manifests belong to the original run history. The release checksums above identify the distributed files.
+
+## Distinguish a bound from a timed proof
+
+In G, forest and level-one root pricing returned identical schedules on all 54 inputs. Retaining cycles raised 44 bounds and increased proofs from zero to ten. Below the root, branch-and-bound inherited prices and branch-and-price reoptimized them. Adding clique cuts to branch-and-price (CC) raised 32 root bounds, gained 15 proofs and lost one.
+
+Each method had to match its own bound with a verified schedule. Given the same initial schedule and separate 60-second budgets, TI+Start proved 40 optima and CC proved 35. Both succeeded on 30 inputs, TI+Start alone on ten and CC alone on five. Nine [pooled intervals](benchmarks/bp_eg/certified_bounds.csv) remained open. For G3-01 and G5W-05 the pooled upper bound uses a cost logged by cutoff with a schedule verified later.
+
+Of 162 method records, 143 have CBC logs and 19 reached the ET menu limit before CBC started. To replay all 162, install PuLP 3.3.2 and run `python3 -B check_pairs.py --replay-cbc`. This uses the in-memory verifier without rerunning the solver. Use `cutoff_log_bytes` from [wall_results](benchmarks/bp_eg/wall_results/) when present, or the whole available log otherwise. In 29 derived records in [wall_verified](benchmarks/bp_eg/wall_verified/), the historical offsets exceed the published log lengths by 88 bytes for TI (15 records) or 132 bytes for TI+Start (14 records). All other fields match the replay, including costs, verified schedules and proof status. The standalone `verify_wall.py` command writes to the benchmark directory, so use it only on a working copy.
+
+### Reconstruct the 54 optima after the runs
+
+`check_projection.py` removes dedicated suppliers and uses variable elimination on the shared calls, independently of timed bounds and paired optima. On G5W-05, CC returned 63 and the pooled interval was [20, 56]. Reconstruction gives 36, agreeing with the narrow optimum of 42 adjusted by −6 in dedicated fees. These post hoc results add no timed proofs.
+
+The [G5 protocol](benchmarks/bp_eg/g5_preregistered.json) excluded structural optimum solvers. Applying one here to the twelve G5 instances goes beyond that protocol. The original comparison and all its time limits and proof counts remain as recorded.
+
+The two root searches attained the same 15 optima. None coincided with the six exact forest bounds. Ten coincided with the 18 exact level-one bounds, all in G1. The CC root bound equaled the optimum in 38 cases, with 15 root proofs. Of 19 CC timeouts, ten lacked only an optimal schedule, three only a matching integer bound and six both.
+
+## Regenerate the analysis files
+
+Use Python 3.12 and NumPy 1.26.4 for the G reconstruction. Choose new output directories outside `benchmarks/` and compare the outputs with [analysis/](analysis/).
+
 ```bash
-cd benchmarks/robust_r
-python3 -B protocol/verify.py
+python3 -B check_structure.py --dump audit_g
+python3 -B check_projection.py benchmarks --dump audit_g
+python3 -B verify_schedules.py benchmarks audit_g
+python3 -B check_policies.py --dump audit_m
 ```
-This checks all preregistration hashes, regression gates, CSV row counts, treatment-isolation invariants, and replays all 1,692 serialized slot-by-slot surviving-copy replacement witnesses in memory without modifying disk state.
 
----
+`audit_g/` contains `structure.csv`, `projection.csv` and `schedules.json`. The policy enumeration writes `targeted.csv`, `policy_ranges.csv` and `policy_witnesses.json` to `audit_m/`.
 
-### 3. Reprice the archived dual vectors
+## Replay the pricing certificates
 
-[verify_certificates.py](verify_certificates.py) checks the block-pricing archive against its manifest, builds the original pricing oracles in a temporary directory and compares fresh reports with the stored JSON. It leaves the archive unchanged. Use Python 3.10 or later, PuLP, a C++20 compiler and Boost.JSON. The verifier uses assertions, so leave Python optimization off. Set `CXX` to the compiler executable if needed. For Homebrew Boost, set `CPATH="$(brew --prefix boost)/include"` and `LIBRARY_PATH="$(brew --prefix boost)/lib"` in the environment if those locations are outside the compiler search path.
+[verify_certificates.py](verify_certificates.py) builds pricing routines in a temporary directory, reprices saved dual vectors and checks branching and active rows against the archived reports. Install PuLP, a C++20 compiler and Boost.JSON. Set `CXX` if needed. For Homebrew Boost outside the compiler search path, export `CPATH="$(brew --prefix boost)/include"` and `LIBRARY_PATH="$(brew --prefix boost)/lib"`.
 
 ```bash
-python3 -B verify_certificates.py --case clique4     # example in Fig. 3
-python3 -B verify_certificates.py --case E-0845 --case G5W-05
-python3 -B verify_certificates.py --jobs 4           # all 109 case reports
+python3 -B verify_certificates.py --case clique4    # four-task example in Fig. 3
+python3 -B verify_certificates.py --jobs 4          # all reports
 ```
 
-The 109 reports cover 54 G instances, 50 E instances and five mechanism tests. Together they contain 246,709 rational certificates and 368,229 search nodes. The replay verifies stored bounds and plans. New timed solves can follow different search paths.
+The 109 reports cover 50 E instances, 54 G instances and five mechanism tests, with 246,709 rational certificates and 368,229 search nodes.
 
-## Fresh Linux Re-Execution (Clean Writable Copy)
+## Read the policy comparisons
 
-For the original batches use a Linux host with logical CPUs 0–47 available, both `python` and `python3` pointing at the same Python environment, NumPy 1.26.4, NetworkX 3.2.1, Matplotlib and the Debian/Ubuntu package metadata for `libboost-json1.83.0` used by the environment recorder. Full benchmark re-runs target Linux with GCC 13.3.0 (`-O3 -std=c++20`), `libboost_json`, `taskset`, Python 3.12, PuLP 3.3.2, CBC 2.10.3, and single-thread numerical settings (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`). Always run fresh experiments in a separate writable copy of each benchmark directory:
+R1 minimizes nominal cost subject to survival. R2 minimizes the worst bill with at most one loss per profile. MULTI permits concentrated losses. The selective additions and comparisons across design ties are post hoc analyses.
 
-### Core Benchmarks (Suites A–F & Suite E Root Diagnostics: `benchmarks/core_ae/`)
-1. In a writable copy, restore only the six files patched by `campaign/prepare.py` (`python/baselines.py`, `verify_suite_f.py`, `h1/diagnostics/root_lp.py`, `h1/diagnostics/dual.py`, `h1/diagnostics/branch.py`, and `results/scripts/benchmark.py`) from `campaign/original/`, keeping the working tree's `--fresh`-enabled `python/analyze_results.py`.
-2. Remove `campaign/original/`, `build/`, `tmp/`, `h1/diagnostics/h1_engine`, `campaign/core_jobs.jsonl`, `campaign/h1_jobs.jsonl`, `campaign/started.txt`, `campaign/core_finished.txt`, `campaign/analysis_finished.txt`, the three root-LP caches (`campaign/root_lp_parallel/`, `campaign/root_lp_serial_65/`, `campaign/root_lp_diagnostic_180/`), prior Suite E diagnostic JSON/CSV outputs in `h1/diagnostics/`, and derived outputs under `results/` while retaining frozen `results/inputs/`, `results/benchmark_manifest.json`, and `results/scripts/`.
-3. Execute in order:
-   ```bash
-   bash campaign/launch.sh        # validates frozen inputs, compiles C++20 engines, runs Suite F & Suites A–E
-   bash campaign/finalize.sh      # primary analysis (--fresh), Suite E certificates & 65 s parallel root LPs
-   bash campaign/repeat_root.sh   # 65 s serial root-LP repeat
-   bash campaign/extended.sh      # 180 s diagnostic root-LP batch (--diagnostic-180)
-   ```
-   *Note:* In the two intermediate 65 s stages (`finalize.sh` and `repeat_root.sh`), `campaign/audit_pairs.py` writes all audit tables and then exits with code `1` on its final censored-root assertion whenever any 65 s root LP hits `WALL_LIMIT`. After confirming that the audit tables were written and missing gaps are solely timeouts, proceed to the next stage; the final `extended.sh` stage must exit with code `0`. Read the new records from `results/` and `h1/diagnostics/`. The copies at the suite root belong to the original archive. Use an intact publication copy for digest checks and figure generation.
+**M1.** Enumeration recovers 317 finite and 163 infeasible outcomes. With three copies per profile and two losses allowed in one profile, seven of ten missions need [one to four additions](analysis/targeted.csv) to restore service. We reoptimize appointments for each fleet and hold them fixed through the losses. Mission 01 needs one addition for service and four to match the minimum worst bill at uniform depth four. Its best bills with one to four additions are 2,301, 2,222, 2,206 and 2,202. With at most one loss per profile, only mission 03 benefits from a fourth copy, saving 18 units at budget two.
 
-### Branch-Price-and-Cut & Polyhedral Benchmarks (`benchmarks/bp_eg/`)
-In a writable copy with empty `results/`, `wall_results/`, `wall_verified/`, `wall_recovery/`, `wall_target/`, `wall_raw_witness/`, and `audits/`:
+**M2.** Ten missions at four price spreads give 40 inputs. Reserve uses R1 with one spare per profile and slot. All-loss uses R2 with a loss at every profile, breaking ties by nominal cost. For each input, both schedules are repriced at budgets 1, 2, 3 and 5 and compared with R2 optimized at each budget. At spread 5 and budget 5 the optimum saves 2.747% against reserve and 0.702% against all-loss, averaging the ten mission-level percentages.
+
+The one-loss optimum ties reserve on nominal cost in 37 of 40 comparisons and lowers the one-loss bill in three of those ties. At spread 5 and budget 3 the recorded mean reserve bill exceeds the mean all-loss bill by 8.6 units. Across [all design ties](analysis/policy_ranges.csv) the minimum and maximum differences are −3.4 and 20.6. Only mission 02 changes the comparison at the tested budgets. At every spread, reserve has the lower mean at one loss and all-loss at five. At three losses either rule can win. Using the one-loss schedule only for a strict one-loss saving at equal nominal cost attains the lower endpoint for all 16 comparisons of mean cost in this cohort. The full enumeration gives a second check. Among 54 reserve cost vectors counted by design, 44 minimize the one-loss bill within their design. Every one also minimizes the bill among reserve optima at all four study budgets. The remaining ties on mission 09 differ at budget seven.
+
+## Solve new failure instances
+
+The frozen R2 solver can return an invalid plan if the loss budget is positive and a required skill has no supplier. The frozen CBC comparator assumes default loss caps. All 150 archived inputs have full coverage and default caps. For new inputs use [build_robust.py](build_robust.py), which checks coverage, validates profile caps and applies them in the comparator.
+
+Choose a new destination outside `benchmarks/`. Install Make, a C++20 compiler, Boost.JSON and PuLP with CBC. For the R2 example below, the archived worst-case and nominal costs at budget two are 280 and 261.
+
 ```bash
-bash build.sh rf && bash build.sh replay && bash build.sh h1 && bash build.sh regression && bash build.sh rmp
-python3 -B batch.py base 16 31
-python3 -B batch.py rf 16 31
-python3 -B batch.py extra 16 31
-python3 -B wall_batch.py main
-python3 -B wall_batch.py recovery
-python3 -B recover_wall.py
-python3 -B verify_wall.py
-./rmp_bench > rmp_bench.csv
-./rmp_bench congested > rmp_congested.csv
-python3 -B audit_batch.py replay 16 31
-python3 -B audit_batch.py baseline 16 31
-python3 -B diagnose.py
-python3 -B environment.py       # refresh local runtime metadata, including private host and account details
-python3 -B seal.py              # after batch processes exit, checks scratch files and writes summaries
+python3 -B build_robust.py checked --cbc --recheck
+checked/src/engine/robust_rf benchmarks/robust_r/src/engine/inputs/RF-A1-0001-full.json r2 2
 ```
-Keep the local runtime record private. *(The trailing two integers passed to `batch.py` and `audit_batch.py` specify the inclusive pinned CPU range.)*
 
-### Proactive Robust Optimization & Managerial Cohorts (`benchmarks/robust_r/`)
-Use a fresh writable copy. Exclude `managerial_inputs/`, `tmp/`, `managerial/results_cpp/`, `src/engine/results_cpp/`, `src/engine/results_cbc/`, `src/engine/fresh_regression/` and `src/engine/build/`. Keep the frozen core inputs, the engine preregistration and the source headers. The make variable is relative to `src/engine/`. The archived Makefile's fallback points outside `src/`.
+The build tests missing skills, protected profiles, replacement charges and multiprecision arithmetic. `--cbc` adds PuLP/CBC tests. `--recheck` re-solves the 1,353 archived C++ cases without timing, comparing status and, for finite solutions, objective and nominal cost. Frozen sources and timings stay intact.
+
+The checked C++ solver accepts integer fees and exact rational strings. The CBC comparator expands the horizon and accepts integer fees only. Use short calendars and a common integer unit within CBC's numerical range, converting both objectives back to the original units afterwards. PuLP 3.3.2 needs a temporary directory whose absolute path contains no whitespace.
+
+## Repeat the timed experiments on Linux
+
+The original runs used GCC 13.3.0 (`-O3 -std=c++20`), Boost.JSON, Python 3.12.3, PuLP 3.3.2, CBC 2.10.3, NumPy 1.26.4, NetworkX 3.2.1 and Matplotlib. Use a writable path without whitespace for the working tree and temporary files. The scripts require Bash, Make, system `g++`, GNU `stdbuf`, `taskset`, access to logical CPUs 0–47 and Debian or Ubuntu package metadata for `libboost-json1.83.0`. Use the same environment for `python` and `python3`. Keep generated environment records private. Times and proof counts can vary.
+
+Run [prepare_runs.py](prepare_runs.py) once with a new destination outside `benchmarks/`. It verifies the files it copies and creates three independent working directories without starting solvers.
+
 ```bash
-make -B -C src/engine FROZEN_CPP=../cpp
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-export TMPDIR="$PWD/tmp"
-taskset -c 32-47 python3 -B protocol/freeze_managerial.py
-taskset -c 32-47 python3 -B protocol/run_suite.py
-python3 -B protocol/physical_review.py
-python3 -B protocol/analyze.py
-python3 -B protocol/verify.py
+python3 -B prepare_runs.py fresh
 ```
 
----
+Run the following blocks from the root in the same shell. Each block uses its own prepared inputs.
 
-## Rebuild figures
+### A–F and the Suite E root diagnostics
 
-Use a writable copy. The Python figure builders require NumPy, pandas, Matplotlib and python-pptx. Set `SOFFICE_BIN` if LibreOffice is not on the search path. The scene render is included. To rebuild it first with Blender 5.2.2, use `blender -b -P figures/render_fig1a_blender.py`.
+Preparation restores the six files patched by the launcher and retains the `--fresh` analysis script. In Suite E, neighborhood search and TI have limits of 15 and 30 seconds at S1–S2, then 30 and 60 at S3–S5. Run each line separately.
+
+```bash
+(cd fresh/core_ae && bash campaign/launch.sh)
+(cd fresh/core_ae && bash campaign/finalize.sh)
+(cd fresh/core_ae && bash campaign/repeat_root.sh)
+(cd fresh/core_ae && bash campaign/extended.sh)
+```
+
+During the parallel or serial 65-second root LP stage, `campaign/audit_pairs.py` can exit 1 on its final assertion. Continue only if all tables were written and `WALL_LIMIT` explains every missing gap. Investigate any other failure. The 180-second diagnostic must exit zero. Within `fresh/core_ae/`, read the A–E tables in `results/`, the Suite F report in `suite_f_verification.json` and the root diagnostics in `h1/diagnostics/`. The parallel, serial and extended root LP records are under `campaign/root_lp_parallel/`, `campaign/root_lp_serial_65/` and `campaign/root_lp_diagnostic_180/`.
+
+### E and G pricing, branching and CBC comparisons
+
+The arguments 16 and 31 specify the inclusive CPU range. The external-clock runs, subsequent witness recovery and certificate replay are separate steps. Run `seal.py` once the batch processes have exited.
+
+```bash
+(
+  set -e
+  cd fresh/bp_eg
+  bash build.sh rf
+  bash build.sh replay
+  bash build.sh h1
+  bash build.sh regression
+  bash build.sh rmp
+  python3 -B batch.py base 16 31
+  python3 -B batch.py rf 16 31
+  python3 -B batch.py extra 16 31
+  python3 -B wall_batch.py main
+  python3 -B wall_batch.py recovery
+  python3 -B recover_wall.py
+  python3 -B verify_wall.py
+  ./rmp_bench > rmp_bench.csv
+  ./rmp_bench congested > rmp_congested.csv
+  python3 -B audit_batch.py replay 16 31
+  python3 -B audit_batch.py baseline 16 31
+  python3 -B diagnose.py
+  python3 -B environment.py
+  python3 -B seal.py
+)
+```
+
+### Persistent failures and cohorts M1 and M2
+
+Keep `fresh/robust_r/tmp` absent until the launcher creates it. The header path is relative to `src/engine/`.
+
+```bash
+(
+  set -e
+  cd fresh/robust_r
+  make -B -C src/engine FROZEN_CPP=../cpp
+  export TMPDIR="$PWD/tmp"
+  taskset -c 32-47 python3 -B protocol/freeze_managerial.py
+  taskset -c 32-47 python3 -B protocol/run_suite.py
+  python3 -B protocol/physical_review.py
+  python3 -B protocol/analyze.py
+  python3 -B protocol/verify.py
+)
+```
+
+## Rebuild the nine figures
+
+Use a writable repository copy with the original `benchmarks/` and `analysis/`. The builders overwrite [figure files](figures/). Install NumPy, pandas, Matplotlib, python-pptx and LibreOffice Impress. Set `SOFFICE_BIN` if `soffice` is outside the search path. Both inspection renders are included. To regenerate them first, run `blender -b -P figures/render_inspection.py` with Blender 5.2.2.
 
 ```bash
 python3 -B figures/build_pptx_figures.py
 python3 -B figures/build_data_figures.py
 ```
 
-The first command creates editable sources for Figs. 1–4 and exports the PDFs with lossless image compression. The second reads the benchmark records for Figs. 5–8, including the paired check for Fig. 6. Set `ITS_DATA_ROOT` to override the benchmark directory. The published builds use Arial. Font substitutions, application versions and document timestamps can change the exported bytes. The checksums identify the distributed files.
+The first command creates five editable PowerPoint files and exports Figs. 1–5 through LibreOffice. Set `SOFFICE_BIN` if `soffice` is outside the search path. The second plots Figs. 6–9 from the records. All nine [PDFs](figures/pdf/) are included. The PowerPoint sources request Arial and Times New Roman. The supplied diagram PDFs embed Liberation Sans and Serif, with DejaVu Sans and Linux Libertine for some symbols. The plots embed Arial and STIX. Fonts, software versions and metadata can change the exported bytes.
+
+The two inspection scenes in Fig. 1 are supplied as rendered PNGs. To regenerate them with Blender 5.2.2, run `blender --background --factory-startup --python figures/render_inspection.py` before the PowerPoint builder. The [scene script](figures/render_inspection.py) uses CPU rendering at a fixed seed. The task graph, prices and layout remain editable in PowerPoint.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT License](LICENSE).

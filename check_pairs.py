@@ -1,7 +1,8 @@
-"""Read-only paired diagnostics for Suites A, G, M1 and M2 (standard library only).
+"""Read-only paired diagnostics for Suites A, G, M1 and M2 (standard library by default).
 
 The transfer of a narrow optimum is post hoc. It never changes timed outcomes.
 Run with an optional argument pointing to the directory containing the suites.
+Use --replay-cbc with PuLP installed to recheck published CBC log records.
 """
 import argparse
 import csv
@@ -54,9 +55,11 @@ def early_requests(p):
     for r, mask in enumerate(p["robot_skills"]):
         copies[mask].append(r)
     forced, prices = Counter(), Counter()
+    restricted = 0
     for u, skill in enumerate(p["requirements"]):
         if {a for a, ok in p["availability"][u].items() if ok} != {first}:
             continue
+        restricted += 1
         # A one-skill task needs exactly one profile. Its execution fee is fixed.
         require(skill > 0 and skill & (skill - 1) == 0, "Multi-skill early task")
         offers = sorted((min(p["c"][u][r][first] for r in rs), mask)
@@ -68,7 +71,7 @@ def early_requests(p):
             forced[offers[0][1]] += 1
     length = p["runs"][0]["length"]
     overload = any(k > len(copies[mask]) * length for mask, k in forced.items())
-    return length, overload, prices
+    return length, overload, prices, restricted
 
 
 def team_first(suite):
@@ -77,6 +80,7 @@ def team_first(suite):
     require(len(ids) == 120, "Suite A size")
     counts, auction, pressure = Counter(), Counter(), defaultdict(Counter)
     prices = defaultdict(Counter)
+    early = 0
     for i in ids:
         r, t, a = (data[i, m] for m in ("RF-ITS", "TF-SS", "Auction-CF"))
         require(r["status"] == "OPTIMAL" and r["verifier_passed"] == "True", i)
@@ -92,7 +96,8 @@ def team_first(suite):
         p = json.loads(gzip.decompress(suite.read(f"results/inputs/{i}.json.gz")))
         require(len(p["requirements"]) == int(t["n"]) and
                 sum(run["length"] for run in p["runs"]) == int(t["H"]), i)
-        length, overloaded, offers = early_requests(p)
+        length, overloaded, offers, count = early_requests(p)
+        early += count
         require(overloaded == (outcome == "infeasible"), f"Early pressure mismatch: {i}")
         pressure[length]["overloaded" if overloaded else "other"] += 1
         prices[length].update(offers)
@@ -101,12 +106,53 @@ def team_first(suite):
         print(regime, *(sum(n for (r, k), n in counts.items() if k == cat and
                             regime in (r, "Total")) for cat in ("infeasible", "higher", "equal")))
     print("A: Auction-CF", dict(auction))
+    print("A: single-skill first-shift tasks", early, "with two offers",
+          sum(sum(v.values()) for v in prices.values()))
     # Run length and restricted demand vary jointly. Report the price pairs separately.
     require(set(pressure) == {1, 2, 3}, "Suite A pressure designs")
     for length, results in sorted(pressure.items()):
         print(f"A: initial run length {length}, "
               f"{results['overloaded']}/{sum(results.values())} unavoidable overloads, "
               f"two-profile price pairs {dict(prices[length])}")
+
+
+def cbc_witnesses(suite):
+    """Replay the published prefixes without invoking a solver or writing derived files.
+
+    Requires PuLP for the archived verifier's imports. Its CLI writes to the
+    benchmark tree, so use the in-memory interface. Check the archived files
+    against the suite manifest before importing the verifier.
+    """
+    import sys
+    require(__debug__, "The CBC verifier needs assertions enabled")
+    for filename in suite.digest:
+        suite.read(filename)
+    sys.path.insert(0, str(suite.path.resolve()))
+    from verify_wall import names, results_for
+    instances = names()
+    require(len(instances) == len(set(instances)) == 54, "G instance set")
+    offsets, sources = Counter(), Counter()
+    for case in instances:
+        for method in ("ti", "start", "et"):
+            key = f"{case}.{method}"
+            original = json.loads(suite.read(f"wall_results/{key}.json"))
+            witness = json.loads(suite.read(f"wall_verified/{key}.json"))
+            replayed = results_for(case, method)
+            if "cutoff_log_bytes" in original:
+                public_length = original["cutoff_log_bytes"]
+                log_bytes = suite.read(f"wall_results/{key}.log")
+                require(0 <= public_length <= len(log_bytes), f"Published log prefix: {key}")
+                require(replayed["cutoff_log_bytes"] == public_length, f"Verifier prefix: {key}")
+                legacy_length = witness["cutoff_log_bytes"]
+                if legacy_length != public_length:
+                    require(legacy_length > len(log_bytes), f"Unexpected legacy offset: {key}")
+                    offsets[method, legacy_length - public_length] += 1
+                    # This comparison copy stays in memory. Keep the historical JSON unchanged.
+                    witness = dict(witness, cutoff_log_bytes=public_length)
+            require(witness == replayed, f"Mismatch in the CBC record: {key}")
+            sources[replayed["incumbent_provenance"]] += 1
+    print("G: CBC records reproduced", sum(sources.values()), "sources", dict(sources))
+    print("G: legacy byte counts by method and excess length", dict(offsets))
 
 
 def timed(suite):
@@ -414,7 +460,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("benchmarks", type=Path, nargs="?",
                         default=Path(__file__).resolve().parent / "benchmarks")
-    root = parser.parse_args().benchmarks
+    parser.add_argument("--replay-cbc", action="store_true",
+                        help="check CBC logs and witness recovery in memory (requires PuLP)")
+    args = parser.parse_args()
+    root = args.benchmarks
     team_first(Suite(root / "core_ae"))
     suite = Suite(root / "bp_eg")
     bounds, runs = timed(suite)
@@ -426,6 +475,8 @@ def main():
                       "id", "model", "g", "role", "evaluated_g")
     capacity(robust, witnesses)
     wear(robust, witnesses)
+    if args.replay_cbc:
+        cbc_witnesses(suite)
 
 
 if __name__ == "__main__":
