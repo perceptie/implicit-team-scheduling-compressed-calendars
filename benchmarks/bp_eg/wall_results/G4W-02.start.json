@@ -1,0 +1,253 @@
+{
+  "status": "TIME_LIMIT",
+  "cbc_clock_stop": true,
+  "elapsed_seconds": 60.03425612405408,
+  "variables": 1990,
+  "start_feasible_in_model": true,
+  "cbc_allocated_s": 59.53035541798454,
+  "cutoff_log_bytes": 3739,
+  "clock_stop_delta_s": 0.00018294801702722907,
+  "method": "start",
+  "instance": "G4W-02",
+  "cpu": [
+    25
+  ],
+  "budget_s": 60,
+  "wall_s": 60.034309303038754,
+  "input_plant_sha256": "71f02c9c8113bc679dabb75f1474eebf25105c19ecc33ad9c179c67d06a3f199",
+  "cbc_result": null,
+  "logged_incumbents": [
+    "-11",
+    "-11",
+    "-16"
+  ],
+  "clock_cutoff": true,
+  "initial_sha256": "71f02c9c8113bc679dabb75f1474eebf25105c19ecc33ad9c179c67d06a3f199",
+  "mipstart_loaded": true,
+  "cbc_start_cost": "-11",
+  "cost": "-11",
+  "makespan": 3,
+  "plan": [
+    {
+      "robots": [
+        0,
+        1,
+        2,
+        27,
+        28,
+        42,
+        59,
+        77
+      ],
+      "slot": 0,
+      "task": 0,
+      "type": "0"
+    },
+    {
+      "robots": [
+        0,
+        3,
+        4,
+        27,
+        28,
+        94,
+        96
+      ],
+      "slot": 1,
+      "task": 1,
+      "type": "0"
+    },
+    {
+      "robots": [
+        1,
+        3,
+        5,
+        27,
+        28,
+        98
+      ],
+      "slot": 2,
+      "task": 2,
+      "type": "1"
+    },
+    {
+      "robots": [
+        2,
+        6,
+        7,
+        8,
+        30,
+        31,
+        100,
+        117,
+        135
+      ],
+      "slot": 1,
+      "task": 3,
+      "type": "0"
+    },
+    {
+      "robots": [
+        4,
+        6,
+        9,
+        10,
+        30,
+        31,
+        152
+      ],
+      "slot": 2,
+      "task": 4,
+      "type": "1"
+    },
+    {
+      "robots": [
+        5,
+        7,
+        9,
+        11,
+        30,
+        31,
+        154,
+        156
+      ],
+      "slot": 0,
+      "task": 5,
+      "type": "0"
+    },
+    {
+      "robots": [
+        8,
+        12,
+        13,
+        14,
+        33,
+        34,
+        158,
+        175,
+        193
+      ],
+      "slot": 0,
+      "task": 6,
+      "type": "0"
+    },
+    {
+      "robots": [
+        10,
+        12,
+        15,
+        16,
+        33,
+        34,
+        210,
+        212
+      ],
+      "slot": 1,
+      "task": 7,
+      "type": "0"
+    },
+    {
+      "robots": [
+        11,
+        13,
+        15,
+        17,
+        33,
+        34,
+        214
+      ],
+      "slot": 2,
+      "task": 8,
+      "type": "1"
+    },
+    {
+      "robots": [
+        14,
+        18,
+        19,
+        20,
+        36,
+        37,
+        216,
+        233,
+        251
+      ],
+      "slot": 1,
+      "task": 9,
+      "type": "0"
+    },
+    {
+      "robots": [
+        16,
+        18,
+        21,
+        22,
+        36,
+        37,
+        268
+      ],
+      "slot": 2,
+      "task": 10,
+      "type": "1"
+    },
+    {
+      "robots": [
+        17,
+        19,
+        21,
+        23,
+        36,
+        37,
+        270,
+        272
+      ],
+      "slot": 0,
+      "task": 11,
+      "type": "0"
+    },
+    {
+      "robots": [
+        20,
+        24,
+        25,
+        39,
+        40,
+        274,
+        291,
+        309
+      ],
+      "slot": 0,
+      "task": 12,
+      "type": "0"
+    },
+    {
+      "robots": [
+        22,
+        24,
+        26,
+        39,
+        40,
+        326,
+        328
+      ],
+      "slot": 1,
+      "task": 13,
+      "type": "0"
+    },
+    {
+      "robots": [
+        23,
+        25,
+        26,
+        39,
+        40,
+        330
+      ],
+      "slot": 2,
+      "task": 14,
+      "type": "1"
+    }
+  ],
+  "incumbent_source": "input_plant",
+  "schedule_verified": true
+}

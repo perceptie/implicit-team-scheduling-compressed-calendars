@@ -1,0 +1,115 @@
+{
+ "time": 1796804838.7607322,
+ "solver_processes": [
+  {
+   "pid": 3812280,
+   "exe": "rf_its",
+   "logical_cpu": 0,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3812645,
+   "exe": "rf_its",
+   "logical_cpu": 11,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3812652,
+   "exe": "cbc",
+   "logical_cpu": 6,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": "0"
+  },
+  {
+   "pid": 3813224,
+   "exe": "rf_its",
+   "logical_cpu": 12,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3813237,
+   "exe": "rf_its",
+   "logical_cpu": 4,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3813268,
+   "exe": "rf_its",
+   "logical_cpu": 9,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3813295,
+   "exe": "rf_its",
+   "logical_cpu": 1,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3813422,
+   "exe": "rf_its",
+   "logical_cpu": 10,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": null
+  },
+  {
+   "pid": 3813423,
+   "exe": "cbc",
+   "logical_cpu": 3,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": "0"
+  },
+  {
+   "pid": 3813425,
+   "exe": "cbc",
+   "logical_cpu": 7,
+   "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "cbc_threads": "0"
+  }
+ ]
+}

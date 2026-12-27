@@ -1,0 +1,97 @@
+{
+  "start_utc": "2026-12-09T08:23:51.181978+00:00",
+  "host": "linux-workstation",
+  "account": "benchmark",
+  "kernel": "6.11.0-26-generic",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8280L CPU @ 2.60GHz",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-lboost_json"
+  ],
+  "boost_json": "1.83.0-2.1ubuntu3.1",
+  "python": "python3",
+  "python_version": "3.12.3",
+  "numpy": "1.26.4",
+  "pulp": "3.3.2",
+  "cbc": "<venv>/lib/python3.12/site-packages/pulp/solverdir/cbc/linux/i64/cbc",
+  "cbc_version": [
+    "Welcome to the CBC MILP Solver ",
+    "Version: 2.10.3 ",
+    "Build Date: Dec 15 2019 ",
+    ""
+  ],
+  "cbc_sha256": "2e17077752aa52b06385ad248c9e90bb4f1ce34038c34c94e1012ca6adea5cc7",
+  "solver_affinities": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "cbc_threads": 0,
+  "cbc_total_seconds": 60,
+  "cpp_seconds": 120,
+  "h3_reference_cbc_seconds": 30,
+  "horizon_guard": 200,
+  "cpu_siblings": {
+    "32": "32,88",
+    "33": "33,89",
+    "34": "34,90",
+    "35": "35,91",
+    "36": "36,92",
+    "37": "37,93",
+    "38": "38,94",
+    "39": "39,95",
+    "40": "40,96",
+    "41": "41,97",
+    "42": "42,98",
+    "43": "43,99",
+    "44": "44,100",
+    "45": "45,101",
+    "46": "46,102",
+    "47": "47,103"
+  },
+  "preflight_load": [
+    14.19482421875,
+    14.73779296875,
+    26.13232421875
+  ],
+  "robust_rf_sha256": "6becc9beda4415b21dc5af4f209b6c6d7b8676bb98c89e6233735dd401fa7905",
+  "robust_rf_wide_sha256": "fbb8f5e6fdad8a7ceefe83940b889dd6cd83ea018810d083a88d0690403b17bb",
+  "headers": {
+    "oracle.hpp": "5dc526e6afd55874f43fc62c36a8092a930ae366d39c5d20f38732c4370943e6",
+    "forest.hpp": "1d0b1a3e6a9f092597dbb7b063b4e307686a26644281626898af7dd0a8193a72",
+    "repair.hpp": "c603a450962100157e8e25dab318992cdfd4e3f83c40dcb31d746d985808fcd1",
+    "model.hpp": "8597c7b57438244445666fbe399b0d933d3c891595397315a0e3b273efeca83d",
+    "local_cli.hpp": "b51819d0b89504eb45e8f15c8acc31b0e114ba80e41fd96bbfae8280ae97cc05",
+    "heuristics.hpp": "f535b2360503e01ecbb84637fe6d790ca0b33c21942e91f2c13712c1419730ae",
+    "cut.hpp": "36545524ea2dbb030eaddff08e56b4f2b3f98c85e28203e0d9c68dfdcf103410"
+  },
+  "runner_sha256": "69b1628ef4b37614e4175bb8d48955e70c393b928b8b33369c5f9958142c8c18",
+  "engine_sources": {
+    "mission.hpp": "018ec16b399920c113f84de61fd47d33885809a8093daea23e3f665562830b8b",
+    "epigraph.hpp": "713a4b9d4421246ffc2cd23a1ee81045d947da1f4aa3280c1cadaa364a16c95c",
+    "threshold.hpp": "c7a55a6fdb7409514e634147f56bb844c311a0046a6c6faeb609a227ad96ef5b",
+    "minimax.hpp": "2a974bcdb8a64b2bec80b2dadeccf17ec3ecb0a8fc068ca1780b327ffe0d711b",
+    "robust_rf.cpp": "5cd553d49d4f22ba62b256301caa6990509ec65e5755e84cdb29ec18fdd26c57",
+    "Makefile": "0f51c8a4f5a16063d6423c1ad420eff58e31837444c2fb99739e568762a0c0f3"
+  }
+}

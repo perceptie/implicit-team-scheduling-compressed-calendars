@@ -1,0 +1,1 @@
+{"id":"D-0796-deep","suite":"reg","model":"multi","g":2,"core":36,"started_utc":"2026-12-09T08:23:51.440869+00:00","status":"optimal","objective":119,"nominal":93,"plan":[[2,[2,0]],[0,[0]],[1,[0]],[3,[0]]],"copies":[[17,5],[0],[0],[5]],"pareto":[[93,103,119]],"route":"budget-vector","cut":[],"sec":0.008187818981241435}

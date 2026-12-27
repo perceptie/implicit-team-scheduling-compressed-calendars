@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-09T16:59:23+08:00",
+  "remote_root": "<repo_root>/benchmarks/core_ae",
+  "scope": "Current uid; cwd, executable, argument path or TMPDIR within this campaign; excludes this audit and its SSH ancestors.",
+  "lingering_processes": [],
+  "lingering_process_count": 0,
+  "scratch_deleted": {
+    ".mps": 50,
+    ".sol": 4
+  },
+  "scratch_bytes_deleted": 8624893021,
+  "remaining_pulp_scratch": [],
+  "inputs_preserved": 895,
+  "original_cpp_files_preserved": 8,
+  "remaining_mps_in_remote_root": []
+}

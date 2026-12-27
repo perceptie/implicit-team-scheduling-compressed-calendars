@@ -1,0 +1,2 @@
+2026-12-09T08:24:05.776906+00:00 regression_gate {'fresh_h3': {'passed': 105, 'count': 105}, 'frozen_h3': {'passed': 105, 'count': 105}, 'local': {'passed': 94, 'count': 94}, 'pareto': {'passed': 35, 'count': 35}, 'rational': {'passed': 4, 'count': 4}, 'wide': {'passed': 20, 'count': 20}}
+2026-12-09T08:25:46.510845+00:00 completed 1248 groups

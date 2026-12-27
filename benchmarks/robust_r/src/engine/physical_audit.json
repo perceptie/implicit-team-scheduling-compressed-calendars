@@ -1,0 +1,14 @@
+{
+  "finite_audited": {
+    "cpp": 479,
+    "cbc": 336
+  },
+  "errors": [],
+  "witness_schema": [
+    "task",
+    "physical_slot",
+    "profile",
+    "nominal_local_copy",
+    "surviving_local_copy"
+  ]
+}

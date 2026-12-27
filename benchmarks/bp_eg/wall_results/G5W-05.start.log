@@ -1,0 +1,35 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpzh_j_q8v/204c0af3970f4edfb1114017a05293ea-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmpzh_j_q8v/204c0af3970f4edfb1114017a05293ea-pulp.mst -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 734907 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpzh_j_q8v/204c0af3970f4edfb1114017a05293ea-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 16383 COLUMNS
+At line 91450 RHS
+At line 107829 BOUNDS
+At line 112002 ENDATA
+Problem MODEL has 16378 rows, 4172 columns and 63968 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmpzh_j_q8v/204c0af3970f4edfb1114017a05293ea-pulp.mst.
+MIPStart values read for 4172 variables.
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 734907
+Continuous objective value is -102 - 0.53 seconds
+Cgl0003I 208 fixed, 0 tightened bounds, 2770 strengthened rows, 2172 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 1938 strengthened rows, 110 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4498 strengthened rows, 44 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5379 strengthened rows, 48 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5907 strengthened rows, 30 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6133 strengthened rows, 16 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6215 strengthened rows, 24 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6124 strengthened rows, 26 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5916 strengthened rows, 12 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5769 strengthened rows, 0 substitutions
+Cgl0004I processed model has 12754 rows, 3468 columns (3468 integer (3468 of which binary)) and 106672 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost 71
+Cbc0012I Integer solution of 71 found by Reduced search after 0 iterations and 0 nodes (11.36 seconds)
+Cbc0038I Full problem 12754 rows 3468 columns, reduced to 1460 rows 470 columns

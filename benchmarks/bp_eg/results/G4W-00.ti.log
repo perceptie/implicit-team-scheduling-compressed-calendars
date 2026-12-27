@@ -1,0 +1,63 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpx32chibp/ec12e259bbbb40b982db127e5ad9ab03-pulp.mps -sec 59.65484762197593 -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 410920 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpx32chibp/ec12e259bbbb40b982db127e5ad9ab03-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 6379 COLUMNS
+At line 35723 RHS
+At line 42098 BOUNDS
+At line 43685 ENDATA
+Problem MODEL has 6374 rows, 1586 columns and 25156 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 59.6548
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 410920
+Continuous objective value is -62.5 - 0.03 seconds
+Cgl0003I 66 fixed, 0 tightened bounds, 1891 strengthened rows, 805 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2003 strengthened rows, 26 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2587 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2669 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2703 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2678 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2627 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2575 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2440 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 2248 strengthened rows, 0 substitutions
+Cgl0004I processed model has 4925 rows, 1376 columns (1376 integer (1376 of which binary)) and 46259 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0038I Initial state - 38 integers unsatisfied sum - 19
+Cbc0038I Pass   1: (5.51 seconds) suminf.    8.00000 (24) obj. -52.3333 iterations 453
+Cbc0038I Pass   2: (5.54 seconds) suminf.    0.00000 (0) obj. -55 iterations 30
+Cbc0038I Solution found of -55
+Cbc0038I Before mini branch and bound, 1320 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 4925 rows 1376 columns, reduced to 76 rows 30 columns
+Cbc0038I Mini branch and bound improved solution from -55 to -58 (5.58 seconds)
+Cbc0038I After 5.58 seconds - Feasibility pump exiting with objective of -58 - took 0.13 seconds
+Cbc0012I Integer solution of -58 found by feasibility pump after 0 iterations and 0 nodes (5.58 seconds)
+Cbc0001I Search completed - best objective -58, took 0 iterations and 0 nodes (5.64 seconds)
+Cbc0035I Maximum depth 0, 644 variables fixed on reduced cost
+Cuts at root node changed objective from -58.5 to -58.5
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                -58.00000000
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             5.45
+Time (Wallclock seconds):       5.76
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       5.50   (Wallclock seconds):       5.83
+

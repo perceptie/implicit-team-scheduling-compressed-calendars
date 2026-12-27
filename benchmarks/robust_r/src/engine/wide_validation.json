@@ -1,0 +1,122 @@
+[
+ {
+  "fixture": "short_huge.json",
+  "mode": "r1",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "short_huge.json",
+  "mode": "r2",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "short_huge.json",
+  "mode": "r2-mip",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "short_huge.json",
+  "mode": "multi",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "short_tiny.json",
+  "mode": "r1",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "short_tiny.json",
+  "mode": "r2",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "short_tiny.json",
+  "mode": "r2-mip",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "short_tiny.json",
+  "mode": "multi",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "long_huge.json",
+  "mode": "r1",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "long_huge.json",
+  "mode": "r2",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "long_huge.json",
+  "mode": "r2-mip",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "long_huge.json",
+  "mode": "multi",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "long_tiny.json",
+  "mode": "r1",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "long_tiny.json",
+  "mode": "r2",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "long_tiny.json",
+  "mode": "r2-mip",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "long_tiny.json",
+  "mode": "multi",
+  "arithmetic": "128-bit",
+  "match": true
+ },
+ {
+  "fixture": "wide_local_tiny.json",
+  "mode": "local-dp",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "wide_local_tiny.json",
+  "mode": "local-mip",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "wide_local_huge.json",
+  "mode": "local-dp",
+  "arithmetic": "multiprecision",
+  "match": true
+ },
+ {
+  "fixture": "wide_local_huge.json",
+  "mode": "local-mip",
+  "arithmetic": "multiprecision",
+  "match": true
+ }
+]

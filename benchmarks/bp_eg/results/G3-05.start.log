@@ -1,0 +1,61 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmp3qpqt08t/4c5eeb43dcf640fca7e53bc6272ebfda-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmp3qpqt08t/4c5eeb43dcf640fca7e53bc6272ebfda-pulp.mst -sec 54.1334337759763 -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260306 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmp3qpqt08t/4c5eeb43dcf640fca7e53bc6272ebfda-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 83723 COLUMNS
+At line 466718 RHS
+At line 550437 BOUNDS
+At line 566988 ENDATA
+Problem MODEL has 83718 rows, 16550 columns and 340052 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmp3qpqt08t/4c5eeb43dcf640fca7e53bc6272ebfda-pulp.mst.
+MIPStart values read for 16550 variables.
+seconds was changed from 1e+100 to 54.1334
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260306
+Continuous objective value is -87 - 10.69 seconds
+Cgl0003I 142 fixed, 0 tightened bounds, 2698 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 19572 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 4655 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5890 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6296 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7257 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7743 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8686 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8581 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 9399 strengthened rows, 0 substitutions
+Cgl0004I processed model has 70831 rows, 16408 columns (16408 integer (16408 of which binary)) and 405742 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost 237
+Cbc0012I Integer solution of 237 found by Reduced search after 0 iterations and 0 nodes (45.02 seconds)
+Cbc0020I Exiting on maximum time
+Cbc0005I Partial search - best objective 237 (best possible -87), took 0 iterations and 0 nodes (45.63 seconds)
+Cbc0035I Maximum depth 0, 0 variables fixed on reduced cost
+Cuts at root node changed objective from -87 to -87
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Stopped on time limit
+
+Objective value:                237.00000000
+Lower bound:                    -87.000
+Gap:                            3.72
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             45.17
+Time (Wallclock seconds):       47.72
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       46.21   (Wallclock seconds):       48.84
+

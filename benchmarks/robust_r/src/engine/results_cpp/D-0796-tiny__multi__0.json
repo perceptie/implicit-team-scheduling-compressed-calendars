@@ -1,0 +1,1 @@
+{"id":"D-0796-tiny","suite":"reg","model":"multi","g":0,"core":47,"started_utc":"2026-12-09T08:23:51.452103+00:00","status":"optimal","objective":93,"nominal":93,"plan":[[2,[2,0]],[0,[0]],[1,[0]],[3,[0]]],"copies":[[6,1],[0],[0],[1]],"pareto":[[93]],"route":"budget-vector","cut":[],"sec":0.007098812027834356}

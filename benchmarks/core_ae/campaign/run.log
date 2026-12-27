@@ -1,0 +1,19 @@
+Frozen input hashes, design, seeds and budgets verified: 895
+Isolated run-specific harness prepared.
+or3 {'passed': True, 'elapsed_seconds': 0.6730248740059324}
+s3 {'passed': True, 'elapsed_seconds': 0.2991968960268423}
+deep {'passed': True, 'elapsed_seconds': 3.0689572009723634}
+stress 10 /120
+stress 20 /120
+stress 30 /120
+stress 40 /120
+stress 50 /120
+stress 60 /120
+stress 70 /120
+stress 80 /120
+stress 90 /120
+stress 100 /120
+stress 110 /120
+stress 120 /120
+stress {'passed': True, 'elapsed_seconds': 121.9970560889924}
+repair {'passed': True, 'elapsed_seconds': 0.22404644294874743}

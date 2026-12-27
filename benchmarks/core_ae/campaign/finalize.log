@@ -1,0 +1,12 @@
+Fresh primary and supplemental analysis 3308 110 104
+Design audit passed {'A1': 40, 'A2': 40, 'A3': 40, 'B1': 80, 'B2_cost': 180, 'B2_forest': 40, 'B3_forced': 50, 'B3_copies': 50, 'B3_rank': 50, 'C1': 60, 'C2_e2e': 45, 'C2_micro': 120, 'D': 50, 'E': 50} {'RF-LNS': 50, 'MS-LS': 50}
+audited 50 and counted 50
+Certificates, root LPs, verified paired arms: 50 Counter({'Optimal': 15, 'WALL_LIMIT': 10}) 30
+Traceback (most recent call last):
+  File "<repo_root>/benchmarks/core_ae/campaign/audit_pairs.py", line 73, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<repo_root>/benchmarks/core_ae/campaign/audit_pairs.py", line 72, in main
+    assert all(r['objective_available'] for r in roots.values()),'Some root LPs are censored, see raw statuses'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Some root LPs are censored, see raw statuses

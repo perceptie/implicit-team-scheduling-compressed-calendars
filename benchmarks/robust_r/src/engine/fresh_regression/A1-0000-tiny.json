@@ -1,0 +1,332 @@
+[
+ {
+  "id": "A1-0000-tiny",
+  "model": "r1",
+  "g": 0,
+  "examined_plans": 40,
+  "brute": [
+   99,
+   99
+  ],
+  "dp": [
+   99,
+   99
+  ],
+  "cbc": 99,
+  "cbc_status": "optimal",
+  "cpp": [
+   99,
+   99
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r1",
+  "g": 1,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r1",
+  "g": 2,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r1",
+  "g": 3,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r1",
+  "g": 5,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r2",
+  "g": 0,
+  "examined_plans": 40,
+  "brute": [
+   99,
+   99
+  ],
+  "dp": [
+   99,
+   99
+  ],
+  "cbc": 99,
+  "cbc_status": "optimal",
+  "cpp": [
+   99,
+   99
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r2",
+  "g": 1,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r2",
+  "g": 2,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r2",
+  "g": 3,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "r2",
+  "g": 5,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "multi",
+  "g": 0,
+  "examined_plans": 40,
+  "brute": [
+   99,
+   99
+  ],
+  "dp": [
+   99,
+   99
+  ],
+  "cbc": 99,
+  "cbc_status": "optimal",
+  "cpp": [
+   99,
+   99
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "multi",
+  "g": 1,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "multi",
+  "g": 2,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "multi",
+  "g": 3,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ },
+ {
+  "id": "A1-0000-tiny",
+  "model": "multi",
+  "g": 5,
+  "examined_plans": 40,
+  "brute": [
+   null,
+   null
+  ],
+  "dp": [
+   null,
+   null
+  ],
+  "cbc": null,
+  "cbc_status": "infeasible",
+  "cpp": [
+   null,
+   null
+  ],
+  "match": true,
+  "core": 44
+ }
+]

@@ -1,0 +1,71 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmpf3axeamn/dfad504c3ba341f5b12468e4ed0bb9c4-pulp.mps -mipstart <repo_root>/benchmarks/bp_eg/tmp/tmpf3axeamn/dfad504c3ba341f5b12468e4ed0bb9c4-pulp.mst -sec 57.855478006997146 -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260304 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmpf3axeamn/dfad504c3ba341f5b12468e4ed0bb9c4-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 28043 COLUMNS
+At line 156400 RHS
+At line 184439 BOUNDS
+At line 190030 ENDATA
+Problem MODEL has 28038 rows, 5590 columns and 113732 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file <repo_root>/benchmarks/bp_eg/tmp/tmpf3axeamn/dfad504c3ba341f5b12468e4ed0bb9c4-pulp.mst.
+MIPStart values read for 5590 variables.
+seconds was changed from 1e+100 to 57.8555
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260304
+Continuous objective value is -25 - 0.84 seconds
+Cgl0003I 62 fixed, 0 tightened bounds, 3068 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8328 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5185 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5984 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6317 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6870 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7328 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7736 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8475 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 9147 strengthened rows, 0 substitutions
+Cgl0004I processed model has 23529 rows, 5528 columns (5528 integer (5528 of which binary)) and 175876 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0045I MIPStart provided solution with cost 81
+Cbc0012I Integer solution of 81 found by Reduced search after 0 iterations and 0 nodes (22.40 seconds)
+Cbc0038I Full problem 23529 rows 5528 columns, reduced to 2068 rows 653 columns
+Cbc0031I 323 added rows had average density of 51.448916
+Cbc0013I At root node, 323 cuts changed objective from -24 to 24.046357 in 8 passes
+Cbc0014I Cut generator 0 (Probing) - 281 row cuts average 7.9 elements, 0 column cuts (56 active)  in 2.316 seconds - new frequency is 1
+Cbc0014I Cut generator 1 (Gomory) - 562 row cuts average 75.8 elements, 0 column cuts (0 active)  in 3.902 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.189 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 232 row cuts average 3.7 elements, 0 column cuts (0 active)  in 0.288 seconds - new frequency is 1
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.348 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.051 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 1095 row cuts average 47.7 elements, 0 column cuts (0 active)  in 4.134 seconds - new frequency is 1
+Cbc0020I Exiting on maximum time
+Cbc0005I Partial search - best objective 81 (best possible 24.046357), took 3403 iterations and 0 nodes (38.55 seconds)
+Cbc0035I Maximum depth 0, 0 variables fixed on reduced cost
+Cuts at root node changed objective from -24 to 24.0464
+Probing was tried 8 times and created 281 cuts of which 56 were active after adding rounds of cuts (2.316 seconds)
+Gomory was tried 8 times and created 562 cuts of which 0 were active after adding rounds of cuts (3.902 seconds)
+Knapsack was tried 8 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.189 seconds)
+Clique was tried 8 times and created 232 cuts of which 0 were active after adding rounds of cuts (0.288 seconds)
+MixedIntegerRounding2 was tried 8 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.348 seconds)
+FlowCover was tried 8 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.051 seconds)
+TwoMirCuts was tried 8 times and created 1095 cuts of which 0 were active after adding rounds of cuts (4.134 seconds)
+ZeroHalf was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (1.260 seconds)
+
+Result - Stopped on time limit
+
+Objective value:                81.00000000
+Lower bound:                    24.046
+Gap:                            2.37
+Enumerated nodes:               0
+Total iterations:               3403
+Time (CPU seconds):             37.56
+Time (Wallclock seconds):       39.33
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       37.84   (Wallclock seconds):       39.64
+

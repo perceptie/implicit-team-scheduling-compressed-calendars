@@ -1,0 +1,332 @@
+[
+ {
+  "id": "D-0796-deep",
+  "model": "r1",
+  "g": 0,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r1",
+  "g": 1,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r1",
+  "g": 2,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r1",
+  "g": 3,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r1",
+  "g": 5,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r2",
+  "g": 0,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r2",
+  "g": 1,
+  "examined_plans": 512,
+  "brute": [
+   103,
+   93
+  ],
+  "dp": [
+   103,
+   93
+  ],
+  "cbc": 103,
+  "cbc_status": "optimal",
+  "cpp": [
+   103,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r2",
+  "g": 2,
+  "examined_plans": 512,
+  "brute": [
+   109,
+   93
+  ],
+  "dp": [
+   109,
+   93
+  ],
+  "cbc": 109,
+  "cbc_status": "optimal",
+  "cpp": [
+   109,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r2",
+  "g": 3,
+  "examined_plans": 512,
+  "brute": [
+   109,
+   93
+  ],
+  "dp": [
+   109,
+   93
+  ],
+  "cbc": 109,
+  "cbc_status": "optimal",
+  "cpp": [
+   109,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "r2",
+  "g": 5,
+  "examined_plans": 512,
+  "brute": [
+   109,
+   93
+  ],
+  "dp": [
+   109,
+   93
+  ],
+  "cbc": 109,
+  "cbc_status": "optimal",
+  "cpp": [
+   109,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "multi",
+  "g": 0,
+  "examined_plans": 512,
+  "brute": [
+   93,
+   93
+  ],
+  "dp": [
+   93,
+   93
+  ],
+  "cbc": 93,
+  "cbc_status": "optimal",
+  "cpp": [
+   93,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "multi",
+  "g": 1,
+  "examined_plans": 512,
+  "brute": [
+   103,
+   93
+  ],
+  "dp": [
+   103,
+   93
+  ],
+  "cbc": 103,
+  "cbc_status": "optimal",
+  "cpp": [
+   103,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "multi",
+  "g": 2,
+  "examined_plans": 512,
+  "brute": [
+   119,
+   93
+  ],
+  "dp": [
+   119,
+   93
+  ],
+  "cbc": 119,
+  "cbc_status": "optimal",
+  "cpp": [
+   119,
+   93
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "multi",
+  "g": 3,
+  "examined_plans": 512,
+  "brute": [
+   130,
+   100
+  ],
+  "dp": [
+   130,
+   100
+  ],
+  "cbc": 130,
+  "cbc_status": "optimal",
+  "cpp": [
+   130,
+   100
+  ],
+  "match": true,
+  "core": 45
+ },
+ {
+  "id": "D-0796-deep",
+  "model": "multi",
+  "g": 5,
+  "examined_plans": 512,
+  "brute": [
+   150,
+   100
+  ],
+  "dp": [
+   150,
+   100
+  ],
+  "cbc": 150,
+  "cbc_status": "optimal",
+  "cpp": [
+   150,
+   100
+  ],
+  "match": true,
+  "core": 45
+ }
+]

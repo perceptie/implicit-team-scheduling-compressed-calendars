@@ -1,0 +1,295 @@
+{
+  "status": "TIME_LIMIT",
+  "cbc_clock_stop": true,
+  "elapsed_seconds": 60.08007159596309,
+  "variables": 5590,
+  "start_feasible_in_model": true,
+  "cbc_allocated_s": 58.312605691025965,
+  "cutoff_log_bytes": 2332,
+  "clock_stop_delta_s": 0.0001774979755282402,
+  "method": "start",
+  "instance": "G3-03",
+  "cpu": [
+    20
+  ],
+  "budget_s": 60,
+  "wall_s": 60.080209409992676,
+  "input_plant_sha256": "f61138f4a8c88a345737716e423800e1dac9c0c0bfdba5c8f3dfc377a9678855",
+  "cbc_result": null,
+  "logged_incumbents": [
+    "81",
+    "81"
+  ],
+  "clock_cutoff": true,
+  "initial_sha256": "f61138f4a8c88a345737716e423800e1dac9c0c0bfdba5c8f3dfc377a9678855",
+  "mipstart_loaded": true,
+  "cbc_start_cost": "81",
+  "cost": "81",
+  "makespan": 4,
+  "plan": [
+    {
+      "robots": [
+        0,
+        1,
+        2,
+        31,
+        48,
+        66
+      ],
+      "slot": 0,
+      "task": 0,
+      "type": "0"
+    },
+    {
+      "robots": [
+        0,
+        3,
+        4,
+        83,
+        100,
+        118
+      ],
+      "slot": 1,
+      "task": 1,
+      "type": "0"
+    },
+    {
+      "robots": [
+        1,
+        3,
+        5,
+        24,
+        135,
+        152,
+        170
+      ],
+      "slot": 2,
+      "task": 2,
+      "type": "1"
+    },
+    {
+      "robots": [
+        2,
+        4,
+        5,
+        187,
+        204,
+        222
+      ],
+      "slot": 3,
+      "task": 3,
+      "type": "2"
+    },
+    {
+      "robots": [
+        6,
+        7,
+        8,
+        239,
+        256,
+        274
+      ],
+      "slot": 0,
+      "task": 4,
+      "type": "0"
+    },
+    {
+      "robots": [
+        6,
+        9,
+        10,
+        25,
+        30,
+        291,
+        308,
+        326
+      ],
+      "slot": 1,
+      "task": 5,
+      "type": "0"
+    },
+    {
+      "robots": [
+        7,
+        9,
+        11,
+        343,
+        360,
+        378
+      ],
+      "slot": 2,
+      "task": 6,
+      "type": "1"
+    },
+    {
+      "robots": [
+        8,
+        10,
+        11,
+        24,
+        27,
+        395,
+        412,
+        430
+      ],
+      "slot": 3,
+      "task": 7,
+      "type": "2"
+    },
+    {
+      "robots": [
+        12,
+        13,
+        14,
+        28,
+        447,
+        464,
+        482
+      ],
+      "slot": 0,
+      "task": 8,
+      "type": "0"
+    },
+    {
+      "robots": [
+        12,
+        15,
+        16,
+        499,
+        516,
+        534
+      ],
+      "slot": 1,
+      "task": 9,
+      "type": "0"
+    },
+    {
+      "robots": [
+        13,
+        15,
+        17,
+        25,
+        551,
+        568,
+        586
+      ],
+      "slot": 2,
+      "task": 10,
+      "type": "1"
+    },
+    {
+      "robots": [
+        14,
+        16,
+        17,
+        26,
+        603,
+        620,
+        638
+      ],
+      "slot": 3,
+      "task": 11,
+      "type": "2"
+    },
+    {
+      "robots": [
+        18,
+        19,
+        20,
+        26,
+        655,
+        672,
+        690
+      ],
+      "slot": 0,
+      "task": 12,
+      "type": "0"
+    },
+    {
+      "robots": [
+        18,
+        21,
+        22,
+        707,
+        724,
+        742
+      ],
+      "slot": 1,
+      "task": 13,
+      "type": "0"
+    },
+    {
+      "robots": [
+        19,
+        21,
+        23,
+        759,
+        776,
+        794
+      ],
+      "slot": 2,
+      "task": 14,
+      "type": "1"
+    },
+    {
+      "robots": [
+        20,
+        22,
+        23,
+        811,
+        828,
+        846
+      ],
+      "slot": 3,
+      "task": 15,
+      "type": "2"
+    },
+    {
+      "robots": [
+        27,
+        29,
+        863,
+        880,
+        898
+      ],
+      "slot": 0,
+      "task": 16,
+      "type": "0"
+    },
+    {
+      "robots": [
+        28,
+        915,
+        932,
+        950
+      ],
+      "slot": 1,
+      "task": 17,
+      "type": "0"
+    },
+    {
+      "robots": [
+        29,
+        967,
+        984,
+        1002
+      ],
+      "slot": 2,
+      "task": 18,
+      "type": "1"
+    },
+    {
+      "robots": [
+        30,
+        1019,
+        1036,
+        1054
+      ],
+      "slot": 3,
+      "task": 19,
+      "type": "2"
+    }
+  ],
+  "incumbent_source": "input_plant",
+  "schedule_verified": true
+}

@@ -1,0 +1,56 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - <venv>/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc <repo_root>/benchmarks/bp_eg/tmp/tmp64jbpkp_/16ba131fc1c44c429a1afbcc62be776a-pulp.mps -sec 56.49213775998214 -threads 0 -timeMode elapsed -ratio 0 -allow 0 -randomSeed 260305 -solve -printingOptions all -solution <repo_root>/benchmarks/bp_eg/tmp/tmp64jbpkp_/16ba131fc1c44c429a1afbcc62be776a-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 55775 COLUMNS
+At line 311288 RHS
+At line 367059 BOUNDS
+At line 378070 ENDATA
+Problem MODEL has 55770 rows, 11010 columns and 226580 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 56.4921
+Option for timeMode changed from cpu to elapsed
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+randomSeed was changed from 1234567 to 260305
+Continuous objective value is -2 - 6.63 seconds
+Cgl0003I 90 fixed, 0 tightened bounds, 2686 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15883 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 5352 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6258 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 6647 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7014 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 7405 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 8347 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 9322 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 10097 strengthened rows, 0 substitutions
+Cgl0004I processed model has 47047 rows, 10920 columns (10920 integer (10920 of which binary)) and 294693 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0020I Exiting on maximum time
+Cbc0005I Partial search - best objective 1e+50 (best possible -2), took 0 iterations and 0 nodes (34.63 seconds)
+Cbc0035I Maximum depth 0, 0 variables fixed on reduced cost
+Cuts at root node changed objective from -2 to -2
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Stopped on time limit
+
+No feasible solution found
+Lower bound:                    -2.000
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             32.70
+Time (Wallclock seconds):       34.65
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       33.33   (Wallclock seconds):       35.33
+

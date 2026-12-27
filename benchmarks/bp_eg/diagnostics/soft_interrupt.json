@@ -1,0 +1,10 @@
+{
+  "purpose": "Check whether SIGINT yields a recoverable CBC solution at a controlled cutoff before choosing the primary external clock.",
+  "adopted_primary": "Hard stop at 60 seconds and accept only objectives acknowledged in the log prefix and supported by a raw feasible schedule.",
+  "probes": [
+    {"instance":"G5W-05","start":"matched","budget_s":10,"stop_delta_s":0.00016621995018795133,"wall_including_grace_s":18.052578725968488,"exported_solution":false},
+    {"instance":"G5W-05","start":"native","budget_s":60,"stop_delta_s":0.00024877500254660845,"wall_including_grace_s":68.044,"exported_solution":false},
+    {"instance":"G3-07","start":"native","budget_s":60,"stop_delta_s":0.00019932101713493466,"wall_including_grace_s":68.098,"exported_solution":false}
+  ]
+}
+
